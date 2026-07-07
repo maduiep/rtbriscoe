@@ -47,7 +47,10 @@ export default function HeroSection() {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const id = setInterval(() => setActive((i) => (i + 1) % SLIDES.length), 6000);
+    const id = setInterval(
+      () => setActive((i) => (i + 1) % SLIDES.length),
+      6000,
+    );
     return () => clearInterval(id);
   }, []);
 
@@ -173,16 +176,10 @@ export default function HeroSection() {
           </p>
 
           <div style={{ display: "flex", gap: "0.875rem", flexWrap: "wrap" }}>
-            <Link
-              to={slide.cta1.to}
-              className="btn btn--white btn--lg"
-            >
+            <Link to={slide.cta1.to} className="btn btn--white btn--lg">
               {slide.cta1.label} &rarr;
             </Link>
-            <Link
-              to={slide.cta2.to}
-              className="btn btn--outline-white btn--lg"
-            >
+            <Link to={slide.cta2.to} className="btn btn--outline-white btn--lg">
               {slide.cta2.label}
             </Link>
           </div>
@@ -208,9 +205,7 @@ export default function HeroSection() {
                   cursor: "pointer",
                   padding: 0,
                   background:
-                    i === active
-                      ? "var(--gold)"
-                      : "rgba(255,255,255,0.3)",
+                    i === active ? "var(--gold)" : "rgba(255,255,255,0.3)",
                   transition: "all 0.35s ease",
                 }}
               />

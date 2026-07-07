@@ -62,11 +62,11 @@ const BUSINESSES = [
 ];
 
 const PRIMARY_NAV = [
-  { to: "/about", label: "About" },
-  { to: "dropdown", label: "Businesses", dropdown: true },
-  { to: "/news", label: "News" },
-  { to: "/sustainability", label: "Sustainability" },
-  { to: "/investors", label: "Investors" },
+  { to: "/about",       label: "About" },
+  { to: "dropdown",     label: "Businesses", dropdown: true },
+  { to: "/products",    label: "Products" },
+  { to: "/news",        label: "News" },
+  { to: "/investors",   label: "Investors" },
 ];
 
 /* ─── Chevron icon ───────────────────────────────────── */
@@ -439,63 +439,23 @@ export default function Navbar() {
           </nav>
 
           {/* ── Desktop CTA ── */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.75rem",
-              flexShrink: 0,
-            }}
-            className="nav-desktop-cta"
-          >
-            <a
-              href="tel:+2348093936657"
-              style={{
-                fontSize: "0.82rem",
-                fontWeight: 500,
-                color: transparent ? "rgba(255,255,255,0.8)" : "#64748b",
-                textDecoration: "none",
-                display: "flex",
-                alignItems: "center",
-                gap: "0.3rem",
-              }}
-            >
-              <svg
-                width="13"
-                height="13"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z" />
-              </svg>
-              +234 809 393 6657
-            </a>
-            <Link
-              to="/contact"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.4rem",
-                padding: "0.5rem 1.25rem",
-                borderRadius: 8,
-                background: "#1F3172",
-                color: "#fff",
-                fontSize: "0.875rem",
-                fontWeight: 600,
-                textDecoration: "none",
-                transition: "all 0.2s ease",
-                boxShadow: transparent
-                  ? "none"
-                  : "0 1px 4px rgba(31,49,114,0.2)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = "#162861";
-                e.currentTarget.style.transform = "translateY(-1px)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = "#1F3172";
-                e.currentTarget.style.transform = "translateY(0)";
-              }}
+          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexShrink: 0 }} className="nav-desktop-cta">
+            <Link to="/products" style={{ fontSize: "0.82rem", fontWeight: 600, color: transparent ? "rgba(255,255,255,0.75)" : "#64748b", textDecoration: "none", padding: "0.4rem 0.6rem", borderRadius: 6, whiteSpace: "nowrap" }}>
+              Products
+            </Link>
+            <Link to="/booking" style={{ fontSize: "0.82rem", fontWeight: 600, color: transparent ? "rgba(255,255,255,0.75)" : "#64748b", textDecoration: "none", padding: "0.4rem 0.6rem", borderRadius: 6, whiteSpace: "nowrap" }}>
+              Book Service
+            </Link>
+            <Link to="/payment" style={{ fontSize: "0.82rem", fontWeight: 600, color: transparent ? "rgba(255,255,255,0.75)" : "#64748b", textDecoration: "none", padding: "0.4rem 0.6rem", borderRadius: 6, whiteSpace: "nowrap" }}>
+              Pay Invoice
+            </Link>
+            <Link to="/account" style={{ display: "inline-flex", alignItems: "center", gap: "0.3rem", padding: "0.4rem 0.75rem", borderRadius: 6, background: transparent ? "rgba(255,255,255,0.1)" : "var(--grey-100)", color: transparent ? "#fff" : "var(--navy)", fontSize: "0.82rem", fontWeight: 600, textDecoration: "none" }}>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              My Account
+            </Link>
+            <Link to="/contact" style={{ display: "inline-flex", alignItems: "center", padding: "0.5rem 1.1rem", borderRadius: 8, background: "#1F3172", color: "#fff", fontSize: "0.85rem", fontWeight: 600, textDecoration: "none", transition: "background 0.2s", whiteSpace: "nowrap" }}
+              onMouseEnter={e => e.currentTarget.style.background = "#162861"}
+              onMouseLeave={e => e.currentTarget.style.background = "#1F3172"}
             >
               Contact Us
             </Link>

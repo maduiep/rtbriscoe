@@ -90,10 +90,7 @@ function SectionHeader({ tag, title, desc, light = false }) {
       }}
     >
       {" "}
-      <span
-        className={`sec-tag${light ? " sec-tag--white" : ""}`}
-          style={{}}
-      >
+      <span className={`sec-tag${light ? " sec-tag--white" : ""}`} style={{}}>
         {tag}
       </span>{" "}
       <h2
@@ -814,16 +811,9 @@ export default function HomePage() {
             backgroundSize: "60px 60px",
           }}
         />{" "}
-        <div
-          className="container"
-          style={{ position: "relative" }}
-        >
+        <div className="container" style={{ position: "relative" }}>
           {" "}
-          <span
-            className="sec-tag sec-tag--white"
-          >
-            Ready to Start?
-          </span>{" "}
+          <span className="sec-tag sec-tag--white">Ready to Start?</span>{" "}
           <h2
             style={{
               fontSize: "clamp(1.5rem, 4vw, 2.5rem)",
