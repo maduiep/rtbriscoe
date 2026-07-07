@@ -21,10 +21,10 @@ const UNITS = [
 ];
 
 const WHY = [
-  { n: "67+",  label: "Years in Business",     icon: "⭐", desc: "Established 1957 — one of Nigeria's oldest and most trusted industrial groups." },
-  { n: "400K+",label: "Customers Served",       icon: "👥", desc: "Customer-first philosophy across all four business units since inception." },
-  { n: "250+", label: "Specialist Employees",   icon: "👷", desc: "Factory-trained engineers, certified technicians and dedicated service teams." },
-  { n: "4",    label: "Business Units",          icon: "🏢", desc: "Motors · Material Handling · Air Compressors · Property — all under one group." },
+  { n: "67+",  label: "Years in Business",     img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80", desc: "Established 1957 — one of Nigeria's oldest and most trusted industrial groups." },
+  { n: "400K+",label: "Customers Served",       img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80", desc: "Customer-first philosophy across all four business units since inception." },
+  { n: "250+", label: "Specialist Employees",   img: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80", desc: "Factory-trained engineers, certified technicians and dedicated service teams." },
+  { n: "4",    label: "Business Units",          img: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=600&q=80", desc: "Motors · Material Handling · Air Compressors · Property — all under one group." },
 ];
 
 const PROCESS = [
@@ -148,24 +148,25 @@ export default function HomePage() {
       {/* ━━━━ QUICK LINKS STRIP ━━━━━━━━━━━━━━━━━━━━ */}
       <section style={{ background: "#fff", borderTop: "1px solid var(--grey-100)", borderBottom: "1px solid var(--grey-100)", padding: "0" }}>
         <div className="container">
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%,200px),1fr))", gap: "0" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "0" }}>
             {[
-              { icon: "🛒", label: "Products Catalogue",   to: "/products",  desc: "Browse Toyota, MHE & ELGi" },
-              { icon: "💳", label: "Pay Invoice Online",   to: "/payment",   desc: "Secure Paystack payment" },
-              { icon: "📅", label: "Book Appointment",     to: "/booking",   desc: "Calendar booking system" },
-              { icon: "👤", label: "My Account",           to: "/account",   desc: "Orders, bookings, receipts" },
-            ].map(({ icon, label, to, desc }, i) => (
+              { svg: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>, label: "Products Catalogue",   to: "/products",  desc: "Browse Toyota, MHE & ELGi" },
+              { svg: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>, label: "Pay Invoice Online",   to: "/payment",   desc: "Secure Paystack payment" },
+              { svg: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>, label: "Book Appointment",     to: "/booking",   desc: "Calendar booking system" },
+              { svg: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>, label: "My Account",           to: "/account",   desc: "Orders, bookings, receipts" },
+            ].map(({ svg, label, to, desc }, i) => (
               <Link key={to} to={to} style={{
                 display: "flex", gap: "1rem", alignItems: "center",
-                padding: "1.5rem", textDecoration: "none",
-                borderRight: "1px solid var(--grey-100)",
-                borderBottom: "3px solid transparent",
+                padding: "1.75rem 1.5rem", textDecoration: "none",
+                borderRight:  i % 2 === 0 ? "1px solid var(--grey-100)" : "none",
+                borderBottom: i < 2      ? "1px solid var(--grey-100)" : "none",
+                borderLeft:   "3px solid transparent",
                 transition: "all 0.2s",
               }}
-                onMouseEnter={e => { e.currentTarget.style.background = "var(--grey-50)"; e.currentTarget.style.borderBottomColor = "var(--navy)"; }}
-                onMouseLeave={e => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.borderBottomColor = "transparent"; }}
+                onMouseEnter={e => { e.currentTarget.style.background = "var(--grey-50)"; e.currentTarget.style.borderLeftColor = "var(--navy)"; }}
+                onMouseLeave={e => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.borderLeftColor = "transparent"; }}
               >
-                <span style={{ fontSize: "1.75rem", flexShrink: 0 }}>{icon}</span>
+                <span style={{ flexShrink: 0, width: 40, height: 40, background: "var(--grey-100)", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>{svg}</span>
                 <div>
                   <div style={{ fontWeight: 700, fontSize: "0.875rem", color: "var(--navy)" }}>{label}</div>
                   <div style={{ fontSize: "0.75rem", color: "var(--grey-400)", marginTop: "0.15rem" }}>{desc}</div>
@@ -184,12 +185,25 @@ export default function HomePage() {
             Four Reasons Nigeria Trusts RT Briscoe
           </h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%,220px),1fr))", gap: "1.25rem" }}>
-            {WHY.map(({ n, label, icon, desc }) => (
-              <div key={n} style={{ background: "#fff", padding: "2rem", borderRadius: 6, borderTop: "3px solid var(--navy)", boxShadow: "0 2px 12px rgba(15,30,74,0.06)" }}>
-                <div style={{ fontSize: "2rem", marginBottom: "1rem" }}>{icon}</div>
-                <div style={{ fontSize: "2rem", fontWeight: 700, color: "var(--navy)", lineHeight: 1, marginBottom: "0.25rem" }}>{n}</div>
-                <div style={{ fontSize: "0.75rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--gold)", marginBottom: "0.75rem" }}>{label}</div>
-                <p style={{ fontSize: "0.875rem", color: "var(--grey-600)", lineHeight: 1.7 }}>{desc}</p>
+            {WHY.map(({ n, label, img, desc }) => (
+              <div key={n} style={{ background: "#fff", borderRadius: 6, overflow: "hidden", boxShadow: "0 2px 12px rgba(15,30,74,0.06)", transition: "transform 0.25s, box-shadow 0.25s" }}
+                onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-4px)"; e.currentTarget.style.boxShadow = "0 12px 32px rgba(15,30,74,0.12)"; }}
+                onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "0 2px 12px rgba(15,30,74,0.06)"; }}
+              >
+                {/* Photo header */}
+                <div style={{ position: "relative", height: 140, overflow: "hidden" }}>
+                  <img src={img} alt={label} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(10,18,40,0.7) 0%, rgba(10,18,40,0.2) 100%)" }} />
+                  <div style={{ position: "absolute", bottom: "0.875rem", left: "1rem" }}>
+                    <div style={{ fontSize: "clamp(1.5rem,2.5vw,1.875rem)", fontWeight: 700, color: "#fff", lineHeight: 1, letterSpacing: "-0.02em" }}>{n}</div>
+                  </div>
+                  <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: "var(--navy)" }} />
+                </div>
+                {/* Card body */}
+                <div style={{ padding: "1.25rem 1rem" }}>
+                  <div style={{ fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--gold)", marginBottom: "0.5rem" }}>{label}</div>
+                  <p style={{ fontSize: "0.85rem", color: "var(--grey-600)", lineHeight: 1.7 }}>{desc}</p>
+                </div>
               </div>
             ))}
           </div>
