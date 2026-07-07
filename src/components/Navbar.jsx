@@ -62,11 +62,11 @@ const BUSINESSES = [
 ];
 
 const PRIMARY_NAV = [
-  { to: "/about",       label: "About" },
-  { to: "dropdown",     label: "Businesses", dropdown: true },
-  { to: "/products",    label: "Products" },
-  { to: "/news",        label: "News" },
-  { to: "/investors",   label: "Investors" },
+  { to: "/about", label: "About" },
+  { to: "dropdown", label: "Businesses", dropdown: true },
+  { to: "/products", label: "Products" },
+  { to: "/news", label: "News" },
+  { to: "/investors", label: "Investors" },
 ];
 
 /* ─── Chevron icon ───────────────────────────────────── */
@@ -439,23 +439,109 @@ export default function Navbar() {
           </nav>
 
           {/* ── Desktop CTA ── */}
-          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexShrink: 0 }} className="nav-desktop-cta">
-            <Link to="/products" style={{ fontSize: "0.82rem", fontWeight: 600, color: transparent ? "rgba(255,255,255,0.75)" : "#64748b", textDecoration: "none", padding: "0.4rem 0.6rem", borderRadius: 6, whiteSpace: "nowrap" }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "0.5rem",
+              flexShrink: 0,
+            }}
+            className="nav-desktop-cta"
+          >
+            <Link
+              to="/products"
+              style={{
+                fontSize: "0.82rem",
+                fontWeight: 600,
+                color: transparent ? "rgba(255,255,255,0.75)" : "#64748b",
+                textDecoration: "none",
+                padding: "0.4rem 0.6rem",
+                borderRadius: 6,
+                whiteSpace: "nowrap",
+              }}
+            >
               Products
             </Link>
-            <Link to="/booking" style={{ fontSize: "0.82rem", fontWeight: 600, color: transparent ? "rgba(255,255,255,0.75)" : "#64748b", textDecoration: "none", padding: "0.4rem 0.6rem", borderRadius: 6, whiteSpace: "nowrap" }}>
+            <Link
+              to="/booking"
+              style={{
+                fontSize: "0.82rem",
+                fontWeight: 600,
+                color: transparent ? "rgba(255,255,255,0.75)" : "#64748b",
+                textDecoration: "none",
+                padding: "0.4rem 0.6rem",
+                borderRadius: 6,
+                whiteSpace: "nowrap",
+              }}
+            >
               Book Service
             </Link>
-            <Link to="/payment" style={{ fontSize: "0.82rem", fontWeight: 600, color: transparent ? "rgba(255,255,255,0.75)" : "#64748b", textDecoration: "none", padding: "0.4rem 0.6rem", borderRadius: 6, whiteSpace: "nowrap" }}>
+            <Link
+              to="/payment"
+              style={{
+                fontSize: "0.82rem",
+                fontWeight: 600,
+                color: transparent ? "rgba(255,255,255,0.75)" : "#64748b",
+                textDecoration: "none",
+                padding: "0.4rem 0.6rem",
+                borderRadius: 6,
+                whiteSpace: "nowrap",
+              }}
+            >
               Pay Invoice
             </Link>
-            <Link to="/account" style={{ display: "inline-flex", alignItems: "center", gap: "0.3rem", padding: "0.4rem 0.75rem", borderRadius: 6, background: transparent ? "rgba(255,255,255,0.1)" : "var(--grey-100)", color: transparent ? "#fff" : "var(--navy)", fontSize: "0.82rem", fontWeight: 600, textDecoration: "none" }}>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <Link
+              to="/account"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.3rem",
+                padding: "0.4rem 0.75rem",
+                borderRadius: 6,
+                background: transparent
+                  ? "rgba(255,255,255,0.1)"
+                  : "var(--grey-100)",
+                color: transparent ? "#fff" : "var(--navy)",
+                fontSize: "0.82rem",
+                fontWeight: 600,
+                textDecoration: "none",
+              }}
+            >
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
               My Account
             </Link>
-            <Link to="/contact" style={{ display: "inline-flex", alignItems: "center", padding: "0.5rem 1.1rem", borderRadius: 8, background: "#1F3172", color: "#fff", fontSize: "0.85rem", fontWeight: 600, textDecoration: "none", transition: "background 0.2s", whiteSpace: "nowrap" }}
-              onMouseEnter={e => e.currentTarget.style.background = "#162861"}
-              onMouseLeave={e => e.currentTarget.style.background = "#1F3172"}
+            <Link
+              to="/contact"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                padding: "0.5rem 1.1rem",
+                borderRadius: 8,
+                background: "#1F3172",
+                color: "#fff",
+                fontSize: "0.85rem",
+                fontWeight: 600,
+                textDecoration: "none",
+                transition: "background 0.2s",
+                whiteSpace: "nowrap",
+              }}
+              onMouseEnter={(e) =>
+                (e.currentTarget.style.background = "#162861")
+              }
+              onMouseLeave={(e) =>
+                (e.currentTarget.style.background = "#1F3172")
+              }
             >
               Contact Us
             </Link>

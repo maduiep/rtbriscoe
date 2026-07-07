@@ -136,9 +136,34 @@ h4,
 h5 {
   font-family: var(--font);
   color: var(--text-dark);
-  font-weight: 600; /* Semibold for ALL headings */
+  font-weight: 600;
   line-height: 1.2;
   margin: 0;
+}
+
+/* ── Force white headings in ALL dark/navy contexts ───────────
+ * Overrides the global h1-h5 { color: var(--text-dark) } rule
+ * so headings are always white on navy/dark backgrounds.
+ * ────────────────────────────────────────────────────────────── */
+.page-hero h1,
+.page-hero h2,
+.page-hero h3,
+.page-hero h4,
+.page-hero h5 {
+  color: #fff;
+}
+
+/* Keep desc/breadcrumb at their own opacity — do NOT override p/span globally */
+.page-hero__breadcrumb,
+.page-hero__breadcrumb a {
+  color: rgba(255,255,255,0.55);
+}
+
+.section--dark h1,
+.section--dark h2,
+.section--dark h3,
+.section--dark h4 {
+  color: #fff;
 }
 
 /* ─── TYPOGRAPHY SCALE ──────────────────────
@@ -530,6 +555,7 @@ h5 {
 .page-hero__title {
   font-size: clamp(1.5rem, 4vw, 2.5rem);
   font-weight: 600;
+  color: #fff;          /* always white on dark hero */
   margin-bottom: 1rem;
   line-height: 1.15;
 }

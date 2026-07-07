@@ -64,22 +64,25 @@ export default function App() {
       </a>
       <main id="main-content" style={{ flex: 1 }} tabIndex={-1}>
         <Routes>
-          <Route path="/"                    element={<HomePage />} />
-          <Route path="/about"               element={<AboutPage />} />
-          <Route path="/businesses"          element={<BusinessesPage />} />
-          <Route path="/motors"              element={<MotorsPage />} />
-          <Route path="/material-handling"   element={<MaterialHandlingPage />} />
-          <Route path="/technical-services"  element={<TechnicalServicesPage />} />
-          <Route path="/properties"          element={<PropertiesPage />} />
-          <Route path="/sustainability"      element={<SustainabilityPage />} />
-          <Route path="/news"                element={<NewsPage />} />
-          <Route path="/investors"           element={<InvestorPage />} />
-          <Route path="/contact"             element={<ContactPage />} />
-          <Route path="/payment"             element={<PaymentPage />} />
-          <Route path="/booking"             element={<BookingPage />} />
-          <Route path="/products"            element={<ProductsPage />} />
-          <Route path="/admin"               element={<AdminPage />} />
-          <Route path="/account"             element={<AccountPage />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/businesses" element={<BusinessesPage />} />
+          <Route path="/motors" element={<MotorsPage />} />
+          <Route path="/material-handling" element={<MaterialHandlingPage />} />
+          <Route
+            path="/technical-services"
+            element={<TechnicalServicesPage />}
+          />
+          <Route path="/properties" element={<PropertiesPage />} />
+          <Route path="/sustainability" element={<SustainabilityPage />} />
+          <Route path="/news" element={<NewsPage />} />
+          <Route path="/investors" element={<InvestorPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/payment" element={<PaymentPage />} />
+          <Route path="/booking" element={<BookingPage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/account" element={<AccountPage />} />
         </Routes>
       </main>
       <Footer />
