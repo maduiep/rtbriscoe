@@ -110,18 +110,23 @@ export default function HeroSection() {
         }}
       />
 
-      {/* Content — two-column grid on desktop: text left, photo right */}
+      {/* Content — same left padding as navbar so text aligns with logo */}
       <div
-        className="container"
         style={{
+          maxWidth: 1280,
+          margin: "0 auto",
+          paddingLeft: "1.5rem",
+          paddingRight: "1.5rem",
+          paddingTop: "calc(68px + 3.5rem)",
+          paddingBottom: "4rem",
           flex: 1,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          paddingTop: "calc(68px + 3.5rem)",
-          paddingBottom: "4rem",
           position: "relative",
           zIndex: 3,
+          width: "100%",
+          boxSizing: "border-box",
         }}
       >
         <div style={{ maxWidth: 520, width: "100%" }}>
@@ -225,11 +230,16 @@ export default function HeroSection() {
         }}
       >
         <div
-          className="container"
           style={{
+            maxWidth: 1280,
+            margin: "0 auto",
+            paddingLeft: "1.5rem",
+            paddingRight: "1.5rem",
             display: "grid",
             gridTemplateColumns: "repeat(4, 1fr)",
-            padding: "1.25rem 2rem",
+            padding: "1.25rem 1.5rem",
+            width: "100%",
+            boxSizing: "border-box",
           }}
         >
           {STATS.map(({ num, label }) => (
