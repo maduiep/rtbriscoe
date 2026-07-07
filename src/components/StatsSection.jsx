@@ -1,0 +1,164 @@
+import { useEffect, useRef, useState } from "react";
+
+const STATS = [
+  {
+    num: 60,
+    suffix: "+",
+    label: "Years of Excellence",
+    desc: "Incorporated in 1957 with a legacy of trust.",
+  },
+  {
+    num: 3,
+    suffix: "",
+    label: "Business Units",
+    desc: "Group, Material Handling & Technical Services.",
+  },
+  {
+    num: 500,
+    suffix: "+",
+    label: "Clients & Partners",
+    desc: "Serving businesses large and small.",
+  },
+  {
+    num: 100,
+    suffix: "+",
+    label: "Products & Services",
+    desc: "Across all our business divisions.",
+  },
+  {
+    num: 36,
+    suffix: "",
+    label: "States Covered",
+    desc: "Nationwide presence across Nigeria.",
+  },
+  {
+    num: 200,
+    suffix: "+",
+    label: "Trained Technicians",
+    desc: "Expert engineers and service specialists.",
+  },
+];
+
+function Counter({ target, suffix }) {
+  const [count, setCount] = useState(0);
+  const ref = useRef(null);
+  const started = useRef(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !started.current) {
+          started.current = true;
+          let start = 0;
+          const duration = 1800;
+          const step = Math.ceil(target / (duration / 16));
+          const timer = setInterval(() => {
+            start = Math.min(start + step, target);
+            setCount(start);
+            if (start >= target) clearInterval(timer);
+          }, 16);
+        }
+      },
+      { threshold: 0.4 },
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [target]);
+
+  return (
+    <span ref={ref}>
+      {count}
+      {suffix}
+    </span>
+  );
+}
+
+export default function StatsSection() {
+  return (
+    <section
+      className="section--sm"
+      style={{
+        background: "var(--navy)",
+        position: "relative",
+        overflow: "hidden",
+      }}
+    >
+      {/* Background grid */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          opacity: 0.04,
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
+          backgroundSize: "60px 60px",
+        }}
+      />
+
+      <div className="container" style={{ position: "relative" }}>
+        <div style={{ textAlign: "center", marginBottom: "3rem" }}>
+          <span className="sec-tag sec-tag--white">By the Numbers</span>
+          <h2 className="sec-title sec-title--white">RT Briscoe at a Glance</h2>
+          <div className="divider divider--white divider--center" />
+        </div>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+            gap: "0",
+          }}
+        >
+          {STATS.map(({ num, suffix, label, desc }, i) => (
+            <div
+              key={label}
+              style={{
+                padding: "2rem 1.5rem",
+                textAlign: "center",
+                borderRight:
+                  i < STATS.length - 1
+                    ? "1px solid rgba(255,255,255,0.07)"
+                    : "none",
+                borderBottom: "1px solid rgba(255,255,255,0.07)",
+              }}
+            >
+              <div
+                style={{
+                  fontSize: "clamp(2.5rem, 4vw, 3.5rem)",
+                  fontWeight: 900,
+                  color: "#fff",
+                  letterSpacing: "-0.03em",
+                  lineHeight: 1,
+                  marginBottom: "0.5rem",
+                }}
+              >
+                <Counter target={num} suffix={suffix} />
+              </div>
+              <div
+                style={{
+                  fontSize: "0.88rem",
+                  fontWeight: 700,
+                  color: "var(--gold)",
+                  textTransform: "uppercase",
+                  letterSpacing: "0.08em",
+                  marginBottom: "0.4rem",
+                }}
+              >
+                {label}
+              </div>
+              <div
+                style={{
+                  fontSize: "0.8rem",
+                  color: "rgba(255,255,255,0.45)",
+                  lineHeight: 1.6,
+                }}
+              >
+                {desc}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
