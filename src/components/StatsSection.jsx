@@ -97,10 +97,10 @@ export default function StatsSection() {
       />
 
       <div className="container" style={{ position: "relative" }}>
-        <div style={{ textAlign: "center", marginBottom: "3rem" }}>
+        <div style={{ textAlign: "left", marginBottom: "3rem" }}>
           <span className="sec-tag sec-tag--white">By the Numbers</span>
           <h2 className="sec-title sec-title--white">RT Briscoe at a Glance</h2>
-          <div className="divider divider--white divider--center" />
+          <div className="divider divider--white" />
         </div>
 
         <div
@@ -115,7 +115,7 @@ export default function StatsSection() {
               key={label}
               style={{
                 padding: "2rem 1.5rem",
-                textAlign: "center",
+                textAlign: "left",
                 borderRight:
                   i < STATS.length - 1
                     ? "1px solid rgba(255,255,255,0.07)"

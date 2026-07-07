@@ -1,42 +1,36 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
 
-/* ── Unsplash hero images — full-bleed with overlay ─────────────────── */
 const SLIDES = [
   {
-    img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=85",
+    img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80",
     tag: "Established 1957 · Lagos, Nigeria",
-    title: "Engineering Nigeria's Future",
-    subtitle: "Since 1957",
+    title: "Engineering Nigeria's Future Since 1957",
     desc: "Four world-class business units — Automotive, Material Handling, Air Compression and Property — trusted by 400,000+ customers across Nigeria and West Africa.",
     cta1: { label: "Explore Our Businesses", to: "/businesses" },
     cta2: { label: "Contact Us", to: "/contact" },
   },
   {
-    img: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=85",
+    img: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=80",
     tag: "Briscoe MHE — Material Handling Equipment",
-    title: "Raising Productivity",
-    subtitle: "Across Every Sector",
-    desc: "Toyota Forklift and MHE solutions — forklifts, stackers, pallet trucks, order pickers and racking systems delivering safe, productive warehousing and logistics.",
+    title: "Raising Productivity Across Every Sector",
+    desc: "Toyota Forklift and MHE solutions — forklifts, stackers, pallet trucks and racking systems delivering safe, productive warehousing and logistics.",
     cta1: { label: "View Equipment", to: "/material-handling" },
     cta2: { label: "Request a Quote", to: "/contact" },
   },
   {
-    img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=85",
+    img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80",
     tag: "Briscoe Motors — Authorised Toyota Dealer",
-    title: "Drive Excellence",
-    subtitle: "With Toyota",
-    desc: "Nigeria's authorised Toyota dealer. Hilux, Land Cruiser, Prado, Corolla, Camry, Hiace and more — backed by certified workshop service and genuine OEM parts.",
+    title: "Your Authorised Toyota Dealer in Nigeria",
+    desc: "The full Toyota range — Hilux, Land Cruiser, Prado, Corolla, Camry, Hiace and more — backed by certified workshop service and genuine OEM parts.",
     cta1: { label: "View Vehicles", to: "/motors" },
     cta2: { label: "Book a Test Drive", to: "/contact" },
   },
   {
-    img: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1920&q=85",
+    img: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1920&q=80",
     tag: "Briscoe Elgi — ELGi Air Compressors",
-    title: "Precision Compressed Air",
-    subtitle: "Trusted by Industry",
-    desc: "Authorised ELGi distributor — 2 million+ installations across 70+ countries. Oil-lubricated, oil-free, and portable compressors with full technical support.",
+    title: "Precision Compressed Air. Trusted by Industry.",
+    desc: "Authorised ELGi distributor — over 2 million installations across 70+ countries. Oil-lubricated, oil-free and portable compressors with full technical support.",
     cta1: { label: "View Products", to: "/technical-services" },
     cta2: { label: "Book a Service", to: "/contact" },
   },
@@ -53,10 +47,7 @@ export default function HeroSection() {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const id = setInterval(
-      () => setActive((i) => (i + 1) % SLIDES.length),
-      6000,
-    );
+    const id = setInterval(() => setActive((i) => (i + 1) % SLIDES.length), 6000);
     return () => clearInterval(id);
   }, []);
 
@@ -64,55 +55,59 @@ export default function HeroSection() {
 
   return (
     <section
-      aria-label="Hero — R.T. Briscoe Group"
+      aria-label="RT Briscoe Group Hero"
       style={{
         position: "relative",
         minHeight: "100vh",
-        background:
-          "linear-gradient(150deg, var(--navy-dark) 0%, var(--navy) 55%, var(--navy-light) 100%)",
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
+        background: "var(--navy-dark)",
       }}
     >
-      {/* Background pattern */}
+      {/* Background photo crossfade */}
+      {SLIDES.map((s, i) => (
+        <div
+          key={i}
+          style={{
+            position: "absolute",
+            inset: 0,
+            backgroundImage: `url(${s.img})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            opacity: i === active ? 1 : 0,
+            transition: "opacity 1.2s ease",
+            zIndex: 0,
+          }}
+        />
+      ))}
+
+      {/* Dark gradient overlay */}
       <div
         style={{
           position: "absolute",
           inset: 0,
-          opacity: 0.04,
-          backgroundImage: `radial-gradient(circle, #ffffff 1px, transparent 1px)`,
-          backgroundSize: "40px 40px",
+          zIndex: 1,
+          background:
+            "linear-gradient(105deg, rgba(10,18,40,0.93) 0%, rgba(10,18,40,0.78) 50%, rgba(10,18,40,0.45) 80%, rgba(10,18,40,0.2) 100%)",
         }}
       />
 
-      {/* Diagonal accent line */}
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          right: 0,
-          width: "45%",
-          height: "100%",
-          background: `linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.02) 100%)`,
-          borderLeft: `1px solid rgba(255,255,255,0.05)`,
-        }}
-      />
-
-      {/* Gold left accent bar */}
+      {/* Gold left accent */}
       <div
         style={{
           position: "absolute",
           left: 0,
-          top: "20%",
-          bottom: "20%",
-          width: 3,
+          top: "18%",
+          bottom: "18%",
+          width: 4,
           background: "var(--gold)",
-          borderRadius: "0 2px 2px 0",
+          zIndex: 2,
+          borderRadius: "0 3px 3px 0",
         }}
       />
 
-      {/* Content — 68px top padding for fixed navbar */}
+      {/* Content */}
       <div
         className="container"
         style={{
@@ -120,32 +115,43 @@ export default function HeroSection() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          paddingTop: "calc(68px + 4rem)",
-          paddingBottom: "80px",
+          paddingTop: "calc(68px + 3.5rem)",
+          paddingBottom: "4rem",
           position: "relative",
-          zIndex: 2,
+          zIndex: 3,
         }}
       >
-        <div style={{ maxWidth: 720 }}>
+        <div style={{ maxWidth: 680 }}>
           <span
             style={{
-              display: "inline-block",
-              marginBottom: "1rem",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "0.6rem",
+              marginBottom: "1.25rem",
               fontSize: "0.72rem",
               fontWeight: 700,
-              letterSpacing: "0.18em",
+              letterSpacing: "0.2em",
               textTransform: "uppercase",
               color: "var(--gold-light)",
             }}
           >
-            ◆ {slide.tag}
+            <span
+              style={{
+                width: 20,
+                height: 2,
+                background: "var(--gold)",
+                display: "block",
+                borderRadius: 1,
+              }}
+            />
+            {slide.tag}
           </span>
 
           <h1
             style={{
-              fontSize: "clamp(1.75rem, 5vw, 3rem)" /* 48px = 3rem max */,
-              fontWeight: 600 /* semibold */,
-              lineHeight: 1.12,
+              fontSize: "clamp(2rem, 5vw, 3rem)",
+              fontWeight: 600,
+              lineHeight: 1.15,
               color: "#fff",
               marginBottom: "1.25rem",
               letterSpacing: "-0.02em",
@@ -156,44 +162,60 @@ export default function HeroSection() {
 
           <p
             style={{
-              fontSize: "clamp(1rem, 1.5vw, 1.2rem)",
-              color: "rgba(255,255,255,0.75)",
-              lineHeight: 1.75,
-              marginBottom: "2.5rem",
-              maxWidth: 600,
+              fontSize: "clamp(1rem, 1.5vw, 1.1rem)",
+              color: "rgba(255,255,255,0.78)",
+              lineHeight: 1.8,
+              marginBottom: "2.25rem",
+              maxWidth: 560,
             }}
           >
             {slide.desc}
           </p>
 
-          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-            <Link to={slide.cta1.to} className="btn btn--primary btn--lg">
-              {slide.cta1.label} →
+          <div style={{ display: "flex", gap: "0.875rem", flexWrap: "wrap" }}>
+            <Link
+              to={slide.cta1.to}
+              className="btn btn--white btn--lg"
+            >
+              {slide.cta1.label} &rarr;
             </Link>
-            <Link to={slide.cta2.to} className="btn btn--outline-white btn--lg">
+            <Link
+              to={slide.cta2.to}
+              className="btn btn--outline-white btn--lg"
+            >
               {slide.cta2.label}
             </Link>
           </div>
-        </div>
 
-        {/* Slide indicators */}
-        <div style={{ display: "flex", gap: "0.5rem", marginTop: "3rem" }}>
-          {SLIDES.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setActive(i)}
-              style={{
-                width: i === active ? 28 : 8,
-                height: 4,
-                borderRadius: 2,
-                border: "none",
-                cursor: "pointer",
-                background:
-                  i === active ? "var(--gold)" : "rgba(255,255,255,0.25)",
-                transition: "all 0.4s ease",
-              }}
-            />
-          ))}
+          <div
+            style={{
+              display: "flex",
+              gap: "0.5rem",
+              marginTop: "2.5rem",
+              alignItems: "center",
+            }}
+          >
+            {SLIDES.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setActive(i)}
+                aria-label={`Go to slide ${i + 1}`}
+                style={{
+                  width: i === active ? 28 : 7,
+                  height: 4,
+                  borderRadius: 2,
+                  border: "none",
+                  cursor: "pointer",
+                  padding: 0,
+                  background:
+                    i === active
+                      ? "var(--gold)"
+                      : "rgba(255,255,255,0.3)",
+                  transition: "all 0.35s ease",
+                }}
+              />
+            ))}
+          </div>
         </div>
       </div>
 
@@ -201,10 +223,10 @@ export default function HeroSection() {
       <div
         style={{
           position: "relative",
-          zIndex: 2,
-          background: "rgba(0,0,0,0.35)",
-          backdropFilter: "blur(10px)",
-          borderTop: "1px solid rgba(255,255,255,0.06)",
+          zIndex: 3,
+          background: "rgba(10,18,40,0.85)",
+          backdropFilter: "blur(12px)",
+          borderTop: "1px solid rgba(255,255,255,0.08)",
         }}
       >
         <div
@@ -212,7 +234,6 @@ export default function HeroSection() {
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(4, 1fr)",
-            gap: "0",
             padding: "1.25rem 2rem",
           }}
         >
@@ -221,8 +242,8 @@ export default function HeroSection() {
               key={label}
               style={{
                 textAlign: "center",
-                borderRight: "1px solid rgba(255,255,255,0.08)",
-                padding: "0.5rem 0.5rem",
+                borderRight: "1px solid rgba(255,255,255,0.07)",
+                padding: "0.4rem 0.5rem",
               }}
             >
               <div
@@ -238,7 +259,7 @@ export default function HeroSection() {
               </div>
               <div
                 style={{
-                  fontSize: "0.7rem",
+                  fontSize: "0.68rem",
                   fontWeight: 500,
                   color: "rgba(255,255,255,0.5)",
                   marginTop: "0.25rem",
@@ -252,12 +273,6 @@ export default function HeroSection() {
           ))}
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 640px) {
-          .hero-stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
-        }
-      `}</style>
     </section>
   );
 }
