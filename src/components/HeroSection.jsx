@@ -85,14 +85,14 @@ export default function HeroSection() {
         />
       ))}
 
-      {/* Dark gradient overlay */}
+      {/* Dark gradient — strong left for text legibility, fades out to the right */}
       <div
         style={{
           position: "absolute",
           inset: 0,
           zIndex: 1,
           background:
-            "linear-gradient(105deg, rgba(10,18,40,0.93) 0%, rgba(10,18,40,0.78) 50%, rgba(10,18,40,0.45) 80%, rgba(10,18,40,0.2) 100%)",
+            "linear-gradient(100deg, rgba(10,18,40,0.95) 0%, rgba(10,18,40,0.82) 38%, rgba(10,18,40,0.5) 60%, rgba(10,18,40,0.15) 100%)",
         }}
       />
 
@@ -110,7 +110,7 @@ export default function HeroSection() {
         }}
       />
 
-      {/* Content */}
+      {/* Content — two-column grid on desktop: text left, photo right */}
       <div
         className="container"
         style={{
@@ -124,7 +124,7 @@ export default function HeroSection() {
           zIndex: 3,
         }}
       >
-        <div style={{ maxWidth: 680 }}>
+        <div style={{ maxWidth: 520, width: "100%" }}>
           <span
             style={{
               display: "inline-flex",

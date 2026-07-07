@@ -156,7 +156,7 @@ h5 {
 /* Keep desc/breadcrumb at their own opacity — do NOT override p/span globally */
 .page-hero__breadcrumb,
 .page-hero__breadcrumb a {
-  color: rgba(255,255,255,0.55);
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .section--dark h1,
@@ -555,7 +555,7 @@ h5 {
 .page-hero__title {
   font-size: clamp(1.5rem, 4vw, 2.5rem);
   font-weight: 600;
-  color: #fff;          /* always white on dark hero */
+  color: #fff; /* always white on dark hero */
   margin-bottom: 1rem;
   line-height: 1.15;
 }
