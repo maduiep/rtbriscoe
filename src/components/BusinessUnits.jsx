@@ -1,225 +1,118 @@
 import { Link } from "react-router-dom";
 
+/* All four cards use the same navy dark — gold accent system */
 const UNITS = [
   {
-    id: "group",
-    tag: "Corporate",
-    title: "R.T. Briscoe Group",
-    desc: "The holding group overseeing all business units — focused on governance, strategy, investment and corporate responsibility across Nigeria and West Africa.",
-    to: "/",
-    color: "#CC1A1A",
-    icon: "🏢",
-    items: [
-      "Corporate Governance",
-      "Strategic Investments",
-      "Sustainability",
-      "Investor Relations",
-    ],
-    bg: "linear-gradient(135deg, #0A1628, #1A3A6B)",
+    id: "motors",
+    tag: "Toyota Franchise Dealer",
+    title: "Briscoe Motors",
+    desc: "Authorised Toyota dealer in Nigeria — sedans, SUVs, CUVs, pickups, buses and light trucks, backed by Toyota-certified workshop and after-sales service.",
+    to: "/motors",
+    icon: "🚗",
+    items: ["Toyota Hilux, Land Cruiser, Prado", "Corolla, Camry, RAV4", "Hiace Buses & Dyna Trucks", "Workshop & Certified Service"],
   },
   {
     id: "material",
     tag: "Equipment & Solutions",
-    title: "Briscoe Material Handling",
-    desc: "Supplying and servicing world-class material handling equipment — forklifts, telehandlers, pallet trucks and warehouse solutions from globally trusted brands.",
+    title: "Briscoe MHE",
+    desc: "Toyota Forklift & MHE solutions — stackers, electric forklifts, order pickers, pallet trucks and racking systems for productive, safe warehousing.",
     to: "/material-handling",
-    color: "#1E72BE",
     icon: "🏗️",
-    items: [
-      "Forklifts & Telehandlers",
-      "Pallet Trucks & Stackers",
-      "Warehouse Systems",
-      "After-Sales Service",
-    ],
-    bg: "linear-gradient(135deg, #0d2040, #1A4480)",
+    items: ["Toyota Forklifts & Stackers", "Electric & LPG Forklifts", "Pallet Trucks & Order Pickers", "Racking & Warehouse Systems"],
   },
   {
-    id: "technical",
-    tag: "Products & Engineering",
-    title: "Briscoe Technical Products",
-    desc: "Distributing premium technical products including ELGi air compressors, industrial tools and providing expert engineering services and technical support.",
+    id: "elgi",
+    tag: "Air Compressors & Technical",
+    title: "Briscoe Elgi",
+    desc: "Authorised ELGi distributor — a leading air compressor manufacturer with 2 million+ users in 70+ countries, with full installation and maintenance support.",
     to: "/technical-services",
-    color: "#C9920A",
     icon: "⚙️",
-    items: [
-      "Air Compressors (ELGi)",
-      "Industrial Equipment",
-      "Technical Support",
-      "Maintenance Contracts",
-    ],
-    bg: "linear-gradient(135deg, #151008, #3d2800)",
+    items: ["ELGi Oil-Lubricated Compressors", "ELGi Oil-Free Compressors", "Portable Compressors", "Installation & Maintenance"],
+  },
+  {
+    id: "properties",
+    tag: "Property Development & FM",
+    title: "Briscoe Properties",
+    desc: "Top-notch property development and facility management — developers of upscale residential and mixed-use properties across Nigeria.",
+    to: "/properties",
+    icon: "🏢",
+    items: ["Residential Development", "Mixed-Use Properties", "Facility Management", "Property & Estate Agency"],
   },
 ];
 
+/* Consistent card — same navy background, gold accent for all */
+function UnitCard({ unit }) {
+  return (
+    <div
+      style={{
+        background: "linear-gradient(150deg, var(--navy-dark) 0%, var(--navy) 100%)",
+        borderRadius: 16, overflow: "hidden", color: "#fff",
+        display: "flex", flexDirection: "column",
+        border: "1px solid rgba(255,255,255,0.06)",
+        transition: "transform 0.3s ease, box-shadow 0.3s ease",
+      }}
+      onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-6px)"; e.currentTarget.style.boxShadow = "0 20px 48px rgba(15,30,74,0.35)"; }}
+      onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}
+    >
+      {/* Gold top stripe */}
+      <div style={{ height: 3, background: "var(--gold)" }} />
+
+      <div style={{ padding: "1.75rem", flex: 1, display: "flex", flexDirection: "column" }}>
+        <div style={{ fontSize: "2rem", marginBottom: "1rem" }}>{unit.icon}</div>
+
+        <span style={{
+          fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.14em",
+          textTransform: "uppercase", color: "var(--gold)", marginBottom: "0.4rem",
+          display: "block",
+        }}>{unit.tag}</span>
+
+        <h3 style={{ fontSize: "1.2rem", fontWeight: 800, marginBottom: "0.75rem", lineHeight: 1.25 }}>
+          {unit.title}
+        </h3>
+
+        <p style={{ fontSize: "0.88rem", color: "rgba(255,255,255,0.65)", lineHeight: 1.75, marginBottom: "1.5rem" }}>
+          {unit.desc}
+        </p>
+
+        <ul style={{ marginBottom: "1.75rem", display: "flex", flexDirection: "column", gap: "0.35rem" }}>
+          {unit.items.map(item => (
+            <li key={item} style={{ fontSize: "0.82rem", color: "rgba(255,255,255,0.6)", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+              <span style={{ color: "var(--gold)", fontSize: "0.7rem" }}>▶</span>
+              {item}
+            </li>
+          ))}
+        </ul>
+
+        <div style={{ marginTop: "auto" }}>
+          <Link to={unit.to} className="btn btn--gold btn--sm">
+            Explore →
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function BusinessUnits() {
   return (
-    <section className="section" style={{ background: "#f7f8fa" }}>
+    <section className="section" style={{ background: "var(--grey-50)" }}>
       <div className="container">
-        {/* Header */}
-        <div
-          style={{
-            textAlign: "center",
-            maxWidth: 680,
-            margin: "0 auto 3.5rem",
-          }}
-        >
+        <div style={{ textAlign: "center", maxWidth: 640, margin: "0 auto 3.5rem" }}>
           <span className="sec-tag">Our Businesses</span>
-          <h2 className="sec-title">Three Businesses. One Group Vision.</h2>
+          <h2 className="sec-title">Four Businesses. One Trusted Group.</h2>
           <div className="divider divider--center" />
-          <p
-            className="sec-desc"
-            style={{ margin: "0 auto", textAlign: "center", maxWidth: 560 }}
-          >
-            R.T. Briscoe Group operates three independently managed but
-            strategically aligned businesses serving industrial, commercial and
-            corporate markets across Nigeria.
+          <p className="sec-desc" style={{ margin: "0 auto", textAlign: "center", maxWidth: 560 }}>
+            R.T. Briscoe Group operates four independently managed business units serving
+            automotive, industrial, technical and property markets across Nigeria.
           </p>
         </div>
 
-        {/* Cards */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-            gap: "2rem",
-          }}
-        >
-          {UNITS.map((unit) => (
-            <div
-              key={unit.id}
-              style={{
-                background: unit.bg,
-                borderRadius: 16,
-                overflow: "hidden",
-                color: "#fff",
-                position: "relative",
-                display: "flex",
-                flexDirection: "column",
-                transition: "transform 0.35s ease, box-shadow 0.35s ease",
-                boxShadow: "0 8px 32px rgba(0,0,0,0.15)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-8px)";
-                e.currentTarget.style.boxShadow =
-                  "0 24px 64px rgba(0,0,0,0.28)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.boxShadow = "0 8px 32px rgba(0,0,0,0.15)";
-              }}
-            >
-              {/* Top accent line */}
-              <div style={{ height: 4, background: unit.color }} />
-
-              <div
-                style={{
-                  padding: "2rem",
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: "2rem",
-                    marginBottom: "1rem",
-                    display: "block",
-                  }}
-                >
-                  {unit.icon}
-                </span>
-
-                <span
-                  style={{
-                    fontSize: "0.7rem",
-                    fontWeight: 700,
-                    letterSpacing: "0.15em",
-                    textTransform: "uppercase",
-                    color: unit.color,
-                    marginBottom: "0.5rem",
-                  }}
-                >
-                  {unit.tag}
-                </span>
-
-                <h3
-                  style={{
-                    fontSize: "1.35rem",
-                    fontWeight: 800,
-                    color: "#fff",
-                    marginBottom: "0.85rem",
-                    lineHeight: 1.25,
-                  }}
-                >
-                  {unit.title}
-                </h3>
-
-                <p
-                  style={{
-                    fontSize: "0.9rem",
-                    color: "rgba(255,255,255,0.68)",
-                    lineHeight: 1.75,
-                    marginBottom: "1.5rem",
-                  }}
-                >
-                  {unit.desc}
-                </p>
-
-                <ul
-                  style={{
-                    marginBottom: "2rem",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "0.4rem",
-                  }}
-                >
-                  {unit.items.map((item) => (
-                    <li
-                      key={item}
-                      style={{
-                        fontSize: "0.82rem",
-                        color: "rgba(255,255,255,0.7)",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "0.5rem",
-                      }}
-                    >
-                      <span style={{ color: unit.color, fontWeight: 700 }}>
-                        ›
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-
-                <div style={{ marginTop: "auto" }}>
-                  <Link
-                    to={unit.to}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "0.4rem",
-                      padding: "0.7rem 1.5rem",
-                      background: unit.color,
-                      color: "#fff",
-                      borderRadius: 6,
-                      fontWeight: 700,
-                      fontSize: "0.82rem",
-                      letterSpacing: "0.04em",
-                      textTransform: "uppercase",
-                      transition: "all 0.2s",
-                    }}
-                    onMouseEnter={(e) =>
-                      (e.currentTarget.style.opacity = "0.85")
-                    }
-                    onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
-                  >
-                    Explore →
-                  </Link>
-                </div>
-              </div>
-            </div>
-          ))}
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+          gap: "1.5rem",
+        }}>
+          {UNITS.map(unit => <UnitCard key={unit.id} unit={unit} />)}
         </div>
 
         <div style={{ textAlign: "center", marginTop: "3rem" }}>

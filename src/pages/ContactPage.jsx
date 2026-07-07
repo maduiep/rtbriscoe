@@ -15,26 +15,26 @@ const SERVICES_BOOK = [
 const OFFICES = [
   {
     city: "Lagos (Head Office)",
-    address: "7A Creek Road, Apapa, Lagos",
-    phone: "+234 1 448 0815",
-    email: "info@rtbriscoe.com",
-    hours: "Mon–Fri: 8am – 5pm",
+    address: "18 Fatai Atere Way, Matori, Oshodi, Lagos State",
+    phone: "+234 809 393 6657",
+    email: "briscoemail@rtbriscoe.com",
+    hours: "Mon–Fri: 8:00am – 5:00pm",
     icon: "🏢",
   },
   {
-    city: "Abuja",
-    address: "Plot 1234 Central Business District, Abuja",
-    phone: "+234 9 876 5432",
-    email: "abuja@rtbriscoe.com",
-    hours: "Mon–Fri: 8am – 5pm",
-    icon: "🏛️",
+    city: "Lagos (Workshop)",
+    address: "R.T. Briscoe Head Office, 18 Fatai Atere Way, Matori",
+    phone: "+234 1 453 7694",
+    email: "briscoemail@rtbriscoe.com",
+    hours: "Mon–Fri: 8:00am – 5:00pm",
+    icon: "🔧",
   },
   {
     city: "Port Harcourt",
     address: "Trans Amadi Industrial Layout, Port Harcourt",
     phone: "+234 84 765 4321",
     email: "ph@rtbriscoe.com",
-    hours: "Mon–Fri: 8am – 5pm",
+    hours: "Mon–Fri: 8:00am – 5:00pm",
     icon: "⚙️",
   },
 ];
@@ -527,7 +527,7 @@ export default function ContactPage() {
           opacity: 0.85,
         }}
       >
-        🗺️ &nbsp; Interactive Map — Lagos Head Office, Apapa
+        🗺️ &nbsp; Interactive Map — 18 Fatai Atere Way, Matori, Oshodi, Lagos
       </div>
     </>
   );

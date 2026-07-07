@@ -1,300 +1,407 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import logoImg from "../assets/r-t-briscoe-plc--600.png";
 
-const NAV = [
-  { to: "/about", label: "About Us" },
-  { to: "/businesses", label: "Our Businesses" },
-  { to: "/material-handling", label: "Material Handling" },
-  { to: "/technical-services", label: "Technical Services" },
+/* ─── Briscoe Logo — uses the actual brand PNG ───────── */
+function BriscoeLogo({ transparent = false }) {
+  return (
+    <div style={{
+      display: "inline-flex", alignItems: "center", justifyContent: "center",
+      background: transparent ? "rgba(255,255,255,0.95)" : "#fff",
+      borderRadius: 8,
+      padding: "4px 10px",
+      boxShadow: transparent ? "0 2px 12px rgba(0,0,0,0.15)" : "none",
+      transition: "background 0.3s ease, box-shadow 0.3s ease",
+    }}>
+      <img
+        src={logoImg}
+        alt="R.T. Briscoe Group"
+        height="36"
+        width="auto"
+        style={{ display: "block", height: 36, width: "auto", objectFit: "contain" }}
+      />
+    </div>
+  );
+}
+
+/* ─── Business units for mega dropdown ──────────────── */
+const BUSINESSES = [
+  { to: "/motors",             icon: "🚗", label: "Briscoe Motors",   sub: "Toyota franchise dealer" },
+  { to: "/material-handling",  icon: "🏗️", label: "Briscoe MHE",      sub: "Material handling equipment" },
+  { to: "/technical-services", icon: "⚙️", label: "Briscoe Elgi",     sub: "ELGi air compressors" },
+  { to: "/properties",         icon: "🏢", label: "Briscoe Properties",sub: "Property development & FM" },
+];
+
+const PRIMARY_NAV = [
+  { to: "/about",    label: "About" },
+  { to: "dropdown",  label: "Businesses", dropdown: true },
+  { to: "/news",     label: "News" },
   { to: "/sustainability", label: "Sustainability" },
-  { to: "/news", label: "News & Media" },
   { to: "/investors", label: "Investors" },
 ];
 
-const s = {
-  topbar: {
-    background: "#050e1a",
-    borderBottom: "1px solid rgba(255,255,255,0.06)",
-    fontSize: "0.75rem",
-    color: "rgba(255,255,255,0.55)",
-    padding: "0.45rem 0",
-  },
-  topbarInner: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: "1rem",
-  },
-  topbarLinks: { display: "flex", alignItems: "center", gap: "1.25rem" },
-  topbarLink: { color: "rgba(255,255,255,0.55)", fontSize: "0.75rem" },
-
-  nav: {
-    position: "fixed",
-    top: 0,
-    left: 0,
-    right: 0,
-    zIndex: 1000,
-    transition: "all 0.3s ease",
-  },
-  navInner: {
-    display: "flex",
-    alignItems: "center",
-    gap: "0",
-    padding: "0",
-  },
-  logo: {
-    display: "flex",
-    alignItems: "center",
-    gap: "0.65rem",
-    textDecoration: "none",
-    flexShrink: 0,
-    marginRight: "auto",
-  },
-  logoMark: {
-    width: 40,
-    height: 40,
-    background: "var(--red)",
-    borderRadius: 6,
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    fontWeight: 900,
-    fontSize: "0.9rem",
-    color: "#fff",
-    letterSpacing: "-0.02em",
-    flexShrink: 0,
-  },
-  logoText: { lineHeight: 1.15 },
-  logoStrong: {
-    display: "block",
-    fontWeight: 800,
-    fontSize: "0.95rem",
-    color: "#fff",
-  },
-  logoSmall: {
-    display: "block",
-    fontSize: "0.65rem",
-    color: "rgba(255,255,255,0.5)",
-    fontWeight: 500,
-    letterSpacing: "0.08em",
-    textTransform: "uppercase",
-  },
-
-  links: {
-    display: "flex",
-    alignItems: "center",
-    gap: "0.15rem",
-    listStyle: "none",
-  },
-
-  cta: { marginLeft: "1.25rem", flexShrink: 0 },
-
-  ham: {
-    display: "none",
-    flexDirection: "column",
-    gap: 5,
-    padding: "0.5rem",
-    cursor: "pointer",
-    background: "none",
-    border: "none",
-  },
-  hamLine: {
-    width: 22,
-    height: 2,
-    background: "#fff",
-    borderRadius: 2,
-    display: "block",
-    transition: "all 0.25s",
-  },
-
-  mobileMenu: {
-    position: "fixed",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    background: "#0A1628",
-    zIndex: 999,
-    display: "flex",
-    flexDirection: "column",
-    padding: "5rem 2rem 2rem",
-    transform: "translateX(100%)",
-    transition: "transform 0.35s cubic-bezier(0.77,0,0.175,1)",
-    overflowY: "auto",
-  },
-  mobileMenuOpen: { transform: "translateX(0)" },
-  mobileLink: {
-    display: "block",
-    padding: "0.9rem 0",
-    borderBottom: "1px solid rgba(255,255,255,0.08)",
-    color: "#fff",
-    fontWeight: 600,
-    fontSize: "1.1rem",
-  },
-};
+/* ─── Chevron icon ───────────────────────────────────── */
+function ChevronDown({ open }) {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+      style={{ transition: "transform 0.2s", transform: open ? "rotate(180deg)" : "rotate(0deg)", display: "block" }}>
+      <polyline points="6 9 12 15 18 9"/>
+    </svg>
+  );
+}
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled]       = useState(false);
+  const [dropOpen, setDropOpen]       = useState(false);
+  const [mobileOpen, setMobileOpen]   = useState(false);
+  const [mobileBizOpen, setMobileBizOpen] = useState(false);
   const { pathname } = useLocation();
+  const dropRef = useRef(null);
 
+  /* Scroll listener */
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 50);
+    const fn = () => setScrolled(window.scrollY > 10);
     window.addEventListener("scroll", fn, { passive: true });
+    fn();
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
+  /* Close on route change */
   useEffect(() => {
-    setMenuOpen(false);
+    setMobileOpen(false);
+    setDropOpen(false);
   }, [pathname]);
 
-  const navStyle = {
-    ...s.nav,
-    paddingTop: scrolled ? 0 : "2.2rem" /* top-bar height offset */,
-    background: scrolled ? "rgba(10,22,40,0.97)" : "transparent",
-    backdropFilter: scrolled ? "blur(12px)" : "none",
-    borderBottom: scrolled ? "1px solid rgba(255,255,255,0.08)" : "none",
-    boxShadow: scrolled ? "0 4px 24px rgba(0,0,0,0.3)" : "none",
-  };
+  /* Close dropdown on outside click */
+  useEffect(() => {
+    const fn = (e) => { if (dropRef.current && !dropRef.current.contains(e.target)) setDropOpen(false); };
+    document.addEventListener("mousedown", fn);
+    return () => document.removeEventListener("mousedown", fn);
+  }, []);
+
+  /* Lock body scroll when mobile menu open */
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [mobileOpen]);
+
+  const isHomePage = pathname === "/";
+  const transparent = isHomePage && !scrolled;
+
+  /* ── Shared text colour ── */
+  const textColor  = transparent ? "rgba(255,255,255,0.9)" : "#1e293b";
+  const textHover  = transparent ? "#fff"                  : "#1F3172";
+  const borderClr  = transparent ? "rgba(255,255,255,0.15)" : "#e2e8f0";
 
   return (
     <>
-      {/* Top bar */}
-      <div
-        style={{
-          ...s.topbar,
-          position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 1001,
-        }}
-      >
-        <div className="container" style={s.topbarInner}>
-          <span>📍 RT Briscoe Group — Lagos, Nigeria</span>
-          <div style={s.topbarLinks}>
-            <a href="tel:+23414480815" style={s.topbarLink}>
-              +234 1 448 0815
-            </a>
-            <span style={{ opacity: 0.3 }}>|</span>
-            <a href="mailto:info@rtbriscoe.com" style={s.topbarLink}>
-              info@rtbriscoe.com
-            </a>
-            <span style={{ opacity: 0.3 }}>|</span>
-            <Link to="/investors" style={s.topbarLink}>
-              Investor Relations
-            </Link>
-          </div>
-        </div>
-      </div>
+      {/* ═══════════════════ MAIN NAV ═══════════════════ */}
+      <header style={{
+        position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000,
+        background: transparent ? "transparent" : "#fff",
+        backdropFilter: transparent ? "none" : "blur(20px)",
+        borderBottom: `1px solid ${transparent ? "transparent" : borderClr}`,
+        boxShadow: scrolled && !transparent ? "0 1px 12px rgba(0,0,0,0.07)" : "none",
+        transition: "background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease",
+      }}>
+        <div style={{
+          maxWidth: 1280, margin: "0 auto", padding: "0 1.5rem",
+          display: "flex", alignItems: "center", height: 68, gap: "2rem",
+        }}>
 
-      {/* Main navbar */}
-      <header style={navStyle}>
-        <div
-          className="container"
-          style={{
-            ...s.navInner,
-            display: "flex",
-            alignItems: "center",
-            padding: "0.85rem 2rem",
-          }}
-        >
-          <Link to="/" style={s.logo}>
-            <div style={s.logoMark}>RTB</div>
-            <div style={s.logoText}>
-              <strong style={s.logoStrong}>R.T. Briscoe</strong>
-              <small style={s.logoSmall}>Group Nigeria</small>
-            </div>
+          {/* ── Logo ── */}
+          <Link to="/" aria-label="R.T. Briscoe Group — home" style={{ display: "flex", alignItems: "center", flexShrink: 0, textDecoration: "none", marginRight: "0.5rem" }}>
+            <BriscoeLogo transparent={transparent} />
           </Link>
 
-          <ul style={s.links} className="nav-desktop-links">
-            {NAV.map(({ to, label }) => (
-              <li key={to}>
-                <NavLink
-                  to={to}
+          {/* ── Desktop Nav ── */}
+          <nav style={{ display: "flex", alignItems: "center", gap: "0.25rem", flex: 1 }} className="nav-desktop">
+            {PRIMARY_NAV.map(({ to, label, dropdown }) =>
+              dropdown ? (
+                /* Businesses dropdown trigger */
+                <div key="dropdown" ref={dropRef} style={{ position: "relative" }}>
+                  <button
+                    onClick={() => setDropOpen(o => !o)}
+                    style={{
+                      display: "flex", alignItems: "center", gap: "5px",
+                      padding: "0.45rem 0.75rem", background: "none", border: "none",
+                      fontSize: "0.9rem", fontWeight: 500, cursor: "pointer",
+                      color: dropOpen ? (transparent ? "#fff" : "#1F3172") : textColor,
+                      borderRadius: 8,
+                      transition: "color 0.15s",
+                    }}
+                    onMouseEnter={e => e.currentTarget.style.color = textHover}
+                    onMouseLeave={e => e.currentTarget.style.color = dropOpen ? (transparent ? "#fff" : "#1F3172") : textColor}
+                  >
+                    {label}
+                    <ChevronDown open={dropOpen} />
+                  </button>
+
+                  {/* ── Mega Dropdown ── */}
+                  {dropOpen && (
+                    <div style={{
+                      position: "absolute", top: "calc(100% + 12px)", left: "50%",
+                      transform: "translateX(-50%)",
+                      width: 440, background: "#fff",
+                      borderRadius: 16, border: "1px solid #e2e8f0",
+                      boxShadow: "0 16px 48px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.06)",
+                      padding: "1rem",
+                      animation: "dropIn 0.18s ease",
+                    }}>
+                      {/* Arrow */}
+                      <div style={{
+                        position: "absolute", top: -8, left: "50%", transform: "translateX(-50%)",
+                        width: 14, height: 14, background: "#fff",
+                        border: "1px solid #e2e8f0", borderRight: "none", borderBottom: "none",
+                        transform: "translateX(-50%) rotate(45deg)",
+                      }} />
+
+                      <p style={{ fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "#94a3b8", padding: "0.25rem 0.5rem 0.75rem" }}>
+                        Our Business Units
+                      </p>
+
+                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.5rem" }}>
+                        {BUSINESSES.map(({ to: bTo, icon, label: bLabel, sub }) => (
+                          <Link key={bTo} to={bTo} onClick={() => setDropOpen(false)}
+                            style={{
+                              display: "flex", gap: "0.75rem", alignItems: "flex-start",
+                              padding: "0.875rem", borderRadius: 10,
+                              background: "#f8fafc", border: "1px solid transparent",
+                              textDecoration: "none", transition: "all 0.15s ease",
+                            }}
+                            onMouseEnter={e => {
+                              e.currentTarget.style.background = "#eff6ff";
+                              e.currentTarget.style.borderColor = "#bfdbfe";
+                            }}
+                            onMouseLeave={e => {
+                              e.currentTarget.style.background = "#f8fafc";
+                              e.currentTarget.style.borderColor = "transparent";
+                            }}
+                          >
+                            <span style={{ fontSize: "1.4rem", lineHeight: 1, flexShrink: 0, marginTop: 1 }}>{icon}</span>
+                            <div>
+                              <div style={{ fontSize: "0.875rem", fontWeight: 600, color: "#0f172a", marginBottom: 2 }}>{bLabel}</div>
+                              <div style={{ fontSize: "0.75rem", color: "#64748b", lineHeight: 1.4 }}>{sub}</div>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+
+                      <div style={{ borderTop: "1px solid #f1f5f9", marginTop: "0.75rem", paddingTop: "0.75rem" }}>
+                        <Link to="/businesses" onClick={() => setDropOpen(false)}
+                          style={{
+                            display: "flex", alignItems: "center", justifyContent: "space-between",
+                            padding: "0.6rem 0.75rem", borderRadius: 8,
+                            fontSize: "0.85rem", fontWeight: 600, color: "#1F3172",
+                            textDecoration: "none", transition: "background 0.15s",
+                          }}
+                          onMouseEnter={e => e.currentTarget.style.background = "#f0f4ff"}
+                          onMouseLeave={e => e.currentTarget.style.background = "transparent"}
+                        >
+                          <span>View all businesses</span>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <NavLink key={to} to={to}
                   style={({ isActive }) => ({
-                    display: "block",
-                    padding: "0.5rem 0.7rem",
-                    fontSize: "0.82rem",
-                    fontWeight: 600,
-                    color: isActive ? "var(--gold)" : "rgba(255,255,255,0.85)",
-                    borderRadius: 4,
-                    borderBottom: isActive
-                      ? "2px solid var(--gold)"
-                      : "2px solid transparent",
-                    transition: "all 0.2s",
+                    display: "block", padding: "0.45rem 0.75rem",
+                    fontSize: "0.9rem", fontWeight: isActive ? 600 : 500,
+                    color: isActive ? (transparent ? "#fff" : "#1F3172") : textColor,
+                    textDecoration: "none", borderRadius: 8,
+                    borderBottom: isActive ? `2px solid ${transparent ? "#fff" : "#1F3172"}` : "2px solid transparent",
+                    transition: "color 0.15s",
                   })}
+                  onMouseEnter={e => e.currentTarget.style.color = textHover}
+                  onMouseLeave={e => { /* NavLink manages active color */ }}
                 >
                   {label}
                 </NavLink>
-              </li>
-            ))}
-          </ul>
+              )
+            )}
+          </nav>
 
-          <div style={s.cta} className="nav-desktop-cta">
-            <Link to="/contact" className="btn btn--primary btn--sm">
+          {/* ── Desktop CTA ── */}
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexShrink: 0 }} className="nav-desktop-cta">
+            <a href="tel:+2348093936657" style={{
+              fontSize: "0.82rem", fontWeight: 500,
+              color: transparent ? "rgba(255,255,255,0.8)" : "#64748b",
+              textDecoration: "none", display: "flex", alignItems: "center", gap: "0.3rem",
+            }}>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+              +234 809 393 6657
+            </a>
+            <Link to="/contact" style={{
+              display: "inline-flex", alignItems: "center", gap: "0.4rem",
+              padding: "0.5rem 1.25rem", borderRadius: 8,
+              background: "#1F3172", color: "#fff",
+              fontSize: "0.875rem", fontWeight: 600,
+              textDecoration: "none", transition: "all 0.2s ease",
+              boxShadow: transparent ? "none" : "0 1px 4px rgba(31,49,114,0.2)",
+            }}
+              onMouseEnter={e => { e.currentTarget.style.background = "#162861"; e.currentTarget.style.transform = "translateY(-1px)"; }}
+              onMouseLeave={e => { e.currentTarget.style.background = "#1F3172"; e.currentTarget.style.transform = "translateY(0)"; }}
+            >
               Contact Us
             </Link>
           </div>
 
+          {/* ── Hamburger — marginLeft:auto pushes it to far right ── */}
           <button
-            style={{ ...s.ham, display: "flex", marginLeft: "auto" }}
             className="nav-ham"
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-label="Toggle menu"
+            onClick={() => setMobileOpen(o => !o)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-drawer"
+            style={{
+              display: "none", flexDirection: "column", gap: 5,
+              padding: "8px", background: "none", border: "none", cursor: "pointer",
+              marginLeft: "auto", borderRadius: 8,
+              transition: "background 0.15s",
+            }}
+            onMouseEnter={e => e.currentTarget.style.background = transparent ? "rgba(255,255,255,0.12)" : "#f1f5f9"}
+            onMouseLeave={e => e.currentTarget.style.background = "transparent"}
           >
-            <span style={s.hamLine} />
-            <span style={s.hamLine} />
-            <span style={s.hamLine} />
+            {mobileOpen ? (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={transparent ? "#fff" : "#1e293b"} strokeWidth="2" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            ) : (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={transparent ? "#fff" : "#1e293b"} strokeWidth="2" strokeLinecap="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            )}
           </button>
         </div>
       </header>
 
-      {/* Mobile menu */}
-      <div style={{ ...s.mobileMenu, ...(menuOpen ? s.mobileMenuOpen : {}) }}>
-        <button
-          onClick={() => setMenuOpen(false)}
-          style={{
-            position: "absolute",
-            top: "1.5rem",
-            right: "1.5rem",
-            color: "#fff",
-            fontSize: "1.5rem",
-            background: "none",
-            border: "none",
-            cursor: "pointer",
-          }}
-        >
-          ✕
-        </button>
-        <Link to="/" style={{ ...s.logo, marginBottom: "2rem" }}>
-          <div style={s.logoMark}>RTB</div>
-          <div style={s.logoText}>
-            <strong style={s.logoStrong}>R.T. Briscoe</strong>
-            <small style={s.logoSmall}>Group Nigeria</small>
-          </div>
-        </Link>
-        {NAV.map(({ to, label }) => (
-          <Link key={to} to={to} style={s.mobileLink}>
-            {label}
+      {/* ═══════════════════ MOBILE DRAWER ═══════════════ */}
+      {/* Backdrop */}
+      <div onClick={() => setMobileOpen(false)} style={{
+        position: "fixed", inset: 0, zIndex: 998,
+        background: "rgba(0,0,0,0.4)",
+        opacity: mobileOpen ? 1 : 0,
+        pointerEvents: mobileOpen ? "all" : "none",
+        transition: "opacity 0.3s ease",
+      }} />
+
+      {/* Drawer panel */}
+      <div style={{
+        position: "fixed", top: 0, right: 0, bottom: 0,
+        width: "min(340px, 90vw)", zIndex: 999,
+        background: "#fff",
+        boxShadow: "-8px 0 32px rgba(0,0,0,0.15)",
+        transform: mobileOpen ? "translateX(0)" : "translateX(100%)",
+        transition: "transform 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
+        display: "flex", flexDirection: "column", overflowY: "auto",
+      }}>
+        {/* Drawer header */}
+        <div style={{
+          display: "flex", alignItems: "center", justifyContent: "space-between",
+          padding: "1.25rem 1.5rem",
+          borderBottom: "1px solid #f1f5f9",
+        }}>
+          <Link to="/" onClick={() => setMobileOpen(false)}>
+            <BriscoeLogo />
           </Link>
-        ))}
-        <div style={{ marginTop: "2rem" }}>
-          <Link to="/contact" className="btn btn--primary">
-            Contact Us
+          <button onClick={() => setMobileOpen(false)} style={{ background: "none", border: "none", cursor: "pointer", padding: "0.25rem", color: "#64748b" }}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        {/* Drawer links */}
+        <nav style={{ flex: 1, padding: "0.75rem" }}>
+          {[
+            { to: "/about",          label: "About Us" },
+            { to: "/news",           label: "News & Media" },
+            { to: "/sustainability", label: "Sustainability" },
+            { to: "/investors",      label: "Investors" },
+          ].map(({ to, label }) => (
+            <Link key={to} to={to}
+              onClick={() => setMobileOpen(false)}
+              style={{
+                display: "block", padding: "0.8rem 1rem",
+                color: "#1e293b", fontWeight: 500, fontSize: "0.95rem",
+                textDecoration: "none", borderRadius: 8,
+                transition: "background 0.15s",
+              }}
+              onMouseEnter={e => e.currentTarget.style.background = "#f8fafc"}
+              onMouseLeave={e => e.currentTarget.style.background = "transparent"}
+            >
+              {label}
+            </Link>
+          ))}
+
+          {/* Mobile businesses accordion */}
+          <div>
+            <button onClick={() => setMobileBizOpen(o => !o)}
+              style={{
+                display: "flex", alignItems: "center", justifyContent: "space-between",
+                width: "100%", padding: "0.8rem 1rem",
+                background: mobileBizOpen ? "#f0f4ff" : "none",
+                border: "none", borderRadius: 8,
+                color: mobileBizOpen ? "#1F3172" : "#1e293b",
+                fontWeight: 600, fontSize: "0.95rem", cursor: "pointer",
+              }}>
+              Our Businesses
+              <ChevronDown open={mobileBizOpen} />
+            </button>
+            {mobileBizOpen && (
+              <div style={{ paddingLeft: "0.75rem", paddingBottom: "0.5rem" }}>
+                {BUSINESSES.map(({ to, icon, label }) => (
+                  <Link key={to} to={to} onClick={() => setMobileOpen(false)}
+                    style={{
+                      display: "flex", alignItems: "center", gap: "0.75rem",
+                      padding: "0.7rem 1rem", color: "#374151",
+                      fontWeight: 500, fontSize: "0.9rem",
+                      textDecoration: "none", borderRadius: 8,
+                      transition: "background 0.15s",
+                    }}
+                    onMouseEnter={e => e.currentTarget.style.background = "#f8fafc"}
+                    onMouseLeave={e => e.currentTarget.style.background = "transparent"}
+                  >
+                    <span style={{ fontSize: "1.1rem" }}>{icon}</span>
+                    {label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </nav>
+
+        {/* Drawer footer */}
+        <div style={{ padding: "1rem 1.5rem", borderTop: "1px solid #f1f5f9", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+          <a href="tel:+2348093936657" style={{ fontSize: "0.85rem", color: "#475569", textDecoration: "none", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#64748b"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+            +234 809 393 6657
+          </a>
+          <Link to="/contact" onClick={() => setMobileOpen(false)} style={{
+            display: "flex", alignItems: "center", justifyContent: "center",
+            padding: "0.75rem", background: "#1F3172", color: "#fff",
+            borderRadius: 10, fontWeight: 600, fontSize: "0.9rem",
+            textDecoration: "none",
+          }}>
+            Contact Us →
           </Link>
         </div>
       </div>
 
+      {/* ─── Dropdown animation ─────────────────────────── */}
       <style>{`
+        @keyframes dropIn {
+          from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+          to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
         @media (min-width: 1025px) {
           .nav-ham { display: none !important; }
         }
         @media (max-width: 1024px) {
-          .nav-desktop-links { display: none !important; }
+          .nav-desktop       { display: none !important; }
           .nav-desktop-cta   { display: none !important; }
+          .nav-ham           { display: flex !important; }
         }
       `}</style>
     </>
   );
 }
+
+

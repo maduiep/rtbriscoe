@@ -1,41 +1,42 @@
 import { useEffect, useRef, useState } from "react";
 
+/* Real RT Briscoe data from their archived website */
 const STATS = [
   {
-    num: 60,
+    num: 67,
     suffix: "+",
     label: "Years of Excellence",
-    desc: "Incorporated in 1957 with a legacy of trust.",
+    desc: "Established as a trading business since 1957.",
   },
   {
-    num: 3,
+    num: 4,
     suffix: "",
     label: "Business Units",
-    desc: "Group, Material Handling & Technical Services.",
+    desc: "Motors, MHE, Elgi & Properties.",
   },
   {
-    num: 500,
-    suffix: "+",
-    label: "Clients & Partners",
-    desc: "Serving businesses large and small.",
+    num: 400,
+    suffix: "K+",
+    label: "Customers Served",
+    desc: "Customer-first philosophy since inception.",
   },
   {
     num: 100,
     suffix: "+",
-    label: "Products & Services",
-    desc: "Across all our business divisions.",
+    label: "Capital Goods Delivered",
+    desc: "To customers with high satisfaction levels.",
   },
   {
-    num: 36,
-    suffix: "",
-    label: "States Covered",
-    desc: "Nationwide presence across Nigeria.",
-  },
-  {
-    num: 200,
+    num: 250,
     suffix: "+",
-    label: "Trained Technicians",
-    desc: "Expert engineers and service specialists.",
+    label: "Employees",
+    desc: "Competent team building a diversified company.",
+  },
+  {
+    num: 70,
+    suffix: "+",
+    label: "Countries (ELGi)",
+    desc: "ELGi compressors trusted in 70+ countries.",
   },
 ];
 

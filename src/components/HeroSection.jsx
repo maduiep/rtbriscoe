@@ -1,41 +1,43 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
+/* All slides use the same navy palette — only text/cta changes */
 const SLIDES = [
   {
-    tag: "Engineering Progress for Africa",
+    tag: "Established 1957 · Lagos, Nigeria",
     title: "Powering Nigeria's Industrial Growth Since 1957",
-    desc: "R.T. Briscoe Group is a leading Nigerian conglomerate delivering world-class material handling equipment, technical products and engineering services across West Africa.",
+    desc: "R.T. Briscoe Group is a leading Nigerian conglomerate delivering world-class automotive, material handling, technical and property solutions across West Africa.",
     cta1: { label: "Explore Our Businesses", to: "/businesses" },
     cta2: { label: "Contact Us", to: "/contact" },
-    bg: "linear-gradient(135deg, #050e1a 0%, #0d2040 45%, #0a3060 100%)",
-    accent: "#CC1A1A",
   },
   {
-    tag: "Material Handling Excellence",
-    title: "Best-in-Class Lifting & Handling Solutions",
-    desc: "From forklifts and telehandlers to pallet trucks and warehouse systems — Briscoe Material Handling delivers productivity and safety to your operations.",
-    cta1: { label: "View Equipment", to: "/material-handling" },
+    tag: "Briscoe MHE — Material Handling",
+    title: "Raising Productivity with Toyota Forklift Solutions",
+    desc: "Forklifts, stackers, pallet trucks, order pickers and warehouse racking systems — Briscoe MHE delivers safe, efficient material handling for your operations.",
+    cta1: { label: "View Equipment",  to: "/material-handling" },
     cta2: { label: "Request a Quote", to: "/contact" },
-    bg: "linear-gradient(135deg, #071428 0%, #0f2a50 45%, #1A3A6B 100%)",
-    accent: "#1E72BE",
   },
   {
-    tag: "Technical Products & Services",
-    title: "Precision Engineering. Reliable Service.",
-    desc: "Briscoe Technical Products provides ELGi air compressors, industrial equipment and expert after-sales technical support across Nigeria and West Africa.",
-    cta1: { label: "Our Services", to: "/technical-services" },
+    tag: "Briscoe Elgi — Air Compressors",
+    title: "Precision Engineering. Reliable Compressed Air.",
+    desc: "Authorised ELGi distributor — over 2 million users in 70+ countries trust ELGi air compressors. Full installation, maintenance and spare parts support.",
+    cta1: { label: "View Products",  to: "/technical-services" },
     cta2: { label: "Book a Service", to: "/contact" },
-    bg: "linear-gradient(135deg, #0a1020 0%, #1a2540 45%, #243050 100%)",
-    accent: "#C9920A",
+  },
+  {
+    tag: "Briscoe Motors — Toyota Dealer",
+    title: "Your Authorised Toyota Dealer in Nigeria",
+    desc: "The full Toyota range — Hilux, Land Cruiser, Prado, Corolla, Camry, Hiace and more — backed by certified workshop service and genuine spare parts.",
+    cta1: { label: "View Vehicles",     to: "/motors" },
+    cta2: { label: "Book a Test Drive", to: "/contact" },
   },
 ];
 
 const STATS = [
-  { num: "60+", label: "Years of Excellence" },
-  { num: "3", label: "Business Units" },
-  { num: "500+", label: "Clients Served" },
-  { num: "36", label: "States Covered" },
+  { num: "67+", label: "Years in Business" },
+  { num: "4",   label: "Business Units" },
+  { num: "400K+", label: "Customers Served" },
+  { num: "250+", label: "Employees" },
 ];
 
 export default function HeroSection() {
@@ -53,11 +55,11 @@ export default function HeroSection() {
 
   return (
     <section
+      aria-label="Hero — R.T. Briscoe Group"
       style={{
         position: "relative",
         minHeight: "100vh",
-        background: slide.bg,
-        transition: "background 1s ease",
+        background: "linear-gradient(150deg, var(--navy-dark) 0%, var(--navy) 55%, var(--navy-light) 100%)",
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
@@ -87,21 +89,14 @@ export default function HeroSection() {
         }}
       />
 
-      {/* Red accent bar left */}
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: "20%",
-          bottom: "20%",
-          width: 4,
-          background: slide.accent,
-          borderRadius: "0 2px 2px 0",
-          transition: "background 1s ease",
-        }}
-      />
+      {/* Gold left accent bar */}
+      <div style={{
+        position: "absolute", left: 0, top: "20%", bottom: "20%",
+        width: 3, background: "var(--gold)",
+        borderRadius: "0 2px 2px 0",
+      }} />
 
-      {/* Content */}
+      {/* Content — 68px top padding for fixed navbar */}
       <div
         className="container"
         style={{
@@ -109,27 +104,19 @@ export default function HeroSection() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          paddingTop: "120px",
+          paddingTop: "calc(68px + 4rem)",
           paddingBottom: "80px",
           position: "relative",
           zIndex: 2,
         }}
       >
         <div style={{ maxWidth: 720 }}>
-          <span
-            style={{
-              display: "inline-block",
-              marginBottom: "1rem",
-              fontSize: "0.72rem",
-              fontWeight: 700,
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
-              color: slide.accent,
-              transition: "color 1s ease",
-            }}
-          >
-            ◆ {slide.tag}
-          </span>
+          <span style={{
+              display: "inline-block", marginBottom: "1rem",
+              fontSize: "0.72rem", fontWeight: 700,
+              letterSpacing: "0.18em", textTransform: "uppercase",
+              color: "var(--gold-light)",
+            }}>◆ {slide.tag}</span>
 
           <h1
             style={{
@@ -178,8 +165,7 @@ export default function HeroSection() {
                 borderRadius: 2,
                 border: "none",
                 cursor: "pointer",
-                background:
-                  i === active ? slide.accent : "rgba(255,255,255,0.25)",
+                background: i === active ? "var(--gold)" : "rgba(255,255,255,0.25)",
                 transition: "all 0.4s ease",
               }}
             />
