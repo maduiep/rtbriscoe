@@ -291,7 +291,7 @@ export default function MaterialHandlingPage() {
             <h2
               style={{
                 fontSize: "clamp(1.75rem,3vw,2.5rem)",
-                fontWeight: 800,
+                fontWeight: 600,
                 color: "#fff",
                 marginBottom: "0.85rem",
               }}
@@ -357,7 +357,7 @@ export default function MaterialHandlingPage() {
             <h3
               style={{
                 fontSize: "1.5rem",
-                fontWeight: 800,
+                fontWeight: 600,
                 marginBottom: "0.75rem",
               }}
             >
@@ -399,7 +399,7 @@ export default function MaterialHandlingPage() {
           <h2
             style={{
               fontSize: "clamp(1.5rem,3vw,2rem)",
-              fontWeight: 800,
+              fontWeight: 600,
               marginBottom: "1rem",
             }}
           >

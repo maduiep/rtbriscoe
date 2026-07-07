@@ -372,7 +372,7 @@ export default function TechnicalServicesPage() {
           <h2
             style={{
               fontSize: "clamp(1.5rem,3vw,2rem)",
-              fontWeight: 800,
+              fontWeight: 600,
               marginBottom: "1rem",
             }}
           >

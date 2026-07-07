@@ -121,7 +121,7 @@ export default function AboutPage() {
               <h3
                 style={{
                   fontSize: "1.25rem",
-                  fontWeight: 800,
+                  fontWeight: 600,
                   color: "var(--navy)",
                   marginBottom: "0.85rem",
                 }}
@@ -219,7 +219,7 @@ export default function AboutPage() {
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
-                          fontWeight: 800,
+                          fontWeight: 600,
                           fontSize: "0.72rem",
                           zIndex: 1,
                           flexShrink: 0,
@@ -244,7 +244,7 @@ export default function AboutPage() {
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
-                          fontWeight: 800,
+                          fontWeight: 600,
                           fontSize: "0.72rem",
                           zIndex: 1,
                           flexShrink: 0,
@@ -310,7 +310,7 @@ export default function AboutPage() {
                     background:
                       "linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%)",
                     color: "#fff",
-                    fontWeight: 800,
+                    fontWeight: 600,
                     fontSize: "1.5rem",
                     display: "flex",
                     alignItems: "center",
@@ -351,7 +351,7 @@ export default function AboutPage() {
           <h2
             style={{
               fontSize: "clamp(1.5rem,3vw,2.25rem)",
-              fontWeight: 800,
+              fontWeight: 600,
               marginBottom: "1rem",
             }}
           >

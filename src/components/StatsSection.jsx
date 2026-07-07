@@ -125,10 +125,10 @@ export default function StatsSection() {
             >
               <div
                 style={{
-                  fontSize: "clamp(2.5rem, 4vw, 3.5rem)",
-                  fontWeight: 900,
+                  fontSize: "clamp(2rem, 3.5vw, 2.75rem)",
+                  fontWeight: 700,
                   color: "#fff",
-                  letterSpacing: "-0.03em",
+                  letterSpacing: "-0.02em",
                   lineHeight: 1,
                   marginBottom: "0.5rem",
                 }}
@@ -137,11 +137,11 @@ export default function StatsSection() {
               </div>
               <div
                 style={{
-                  fontSize: "0.88rem",
-                  fontWeight: 700,
+                  fontSize: "0.75rem",
+                  fontWeight: 600,
                   color: "var(--gold)",
                   textTransform: "uppercase",
-                  letterSpacing: "0.08em",
+                  letterSpacing: "0.1em",
                   marginBottom: "0.4rem",
                 }}
               >

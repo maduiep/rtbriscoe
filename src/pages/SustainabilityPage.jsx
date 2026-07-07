@@ -113,7 +113,7 @@ export default function SustainabilityPage() {
             <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>🌍</div>
             <h3
               style={{
-                fontWeight: 800,
+                fontWeight: 600,
                 fontSize: "1.3rem",
                 marginBottom: "1rem",
               }}
@@ -255,7 +255,7 @@ export default function SustainabilityPage() {
                 <div
                   style={{
                     fontSize: "clamp(1.8rem,3vw,2.5rem)",
-                    fontWeight: 900,
+                    fontWeight: 700,
                     color: "#fff",
                     marginBottom: "0.25rem",
                   }}
@@ -315,7 +315,7 @@ export default function SustainabilityPage() {
         <div className="container">
           <h2
             style={{
-              fontWeight: 800,
+              fontWeight: 600,
               fontSize: "clamp(1.5rem,3vw,2rem)",
               marginBottom: "1rem",
             }}

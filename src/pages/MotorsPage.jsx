@@ -166,7 +166,7 @@ export default function MotorsPage() {
 
       <section style={{ padding: '72px 0', background: '#CC0000', color: '#fff', textAlign: 'center' }}>
         <div className="container">
-          <h2 style={{ fontWeight: 800, fontSize: 'clamp(1.5rem,3vw,2rem)', marginBottom: '1rem' }}>
+          <h2 style={{ fontWeight: 600, fontSize: 'clamp(1.5rem,3vw,2rem)', marginBottom: '1rem' }}>
             Ready to Drive a Toyota?
           </h2>
           <p style={{ opacity: 0.9, marginBottom: '2rem' }}>Book a test drive or request a quote from Briscoe Motors today.</p>

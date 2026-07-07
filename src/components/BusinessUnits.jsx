@@ -66,7 +66,7 @@ function UnitCard({ unit }) {
           display: "block",
         }}>{unit.tag}</span>
 
-        <h3 style={{ fontSize: "1.2rem", fontWeight: 800, marginBottom: "0.75rem", lineHeight: 1.25 }}>
+        <h3 style={{ fontSize: "1.125rem", fontWeight: 600, marginBottom: "0.75rem", lineHeight: 1.3 }}>
           {unit.title}
         </h3>
 

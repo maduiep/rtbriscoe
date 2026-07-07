@@ -198,7 +198,7 @@ export default function HomePage() {
             <h3
               style={{
                 fontSize: "1.4rem",
-                fontWeight: 800,
+                fontWeight: 600,
                 marginBottom: "1rem",
                 lineHeight: 1.3,
               }}
@@ -296,7 +296,7 @@ export default function HomePage() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontWeight: 900,
+                    fontWeight: 700,
                     fontSize: "0.75rem",
                     margin: "0 auto 0.6rem",
                     letterSpacing: "-0.02em",
@@ -365,7 +365,7 @@ export default function HomePage() {
           <h2
             style={{
               fontSize: "clamp(1.75rem,4vw,2.75rem)",
-              fontWeight: 800,
+              fontWeight: 600,
               marginBottom: "1.25rem",
               lineHeight: 1.2,
             }}

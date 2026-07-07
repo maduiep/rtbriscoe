@@ -105,7 +105,7 @@ export default function InvestorPage() {
                 <div
                   style={{
                     fontSize: "1.2rem",
-                    fontWeight: 800,
+                    fontWeight: 600,
                     color: "var(--navy)",
                   }}
                 >
@@ -306,7 +306,7 @@ export default function InvestorPage() {
         <div className="container">
           <h2
             style={{
-              fontWeight: 800,
+              fontWeight: 600,
               fontSize: "clamp(1.5rem,3vw,2rem)",
               marginBottom: "1rem",
             }}

@@ -111,7 +111,7 @@ export default function PropertiesPage() {
 
       <section style={{ padding: '72px 0', background: 'var(--navy)', color: '#fff', textAlign: 'center' }}>
         <div className="container">
-          <h2 style={{ fontWeight: 800, fontSize: 'clamp(1.5rem,3vw,2rem)', marginBottom: '1rem' }}>
+          <h2 style={{ fontWeight: 600, fontSize: 'clamp(1.5rem,3vw,2rem)', marginBottom: '1rem' }}>
             Interested in a Briscoe Property?
           </h2>
           <p style={{ opacity: 0.72, marginBottom: '2rem' }}>Contact our property team or visit briscoeproperties.com for the full portfolio.</p>

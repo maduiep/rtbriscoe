@@ -99,7 +99,7 @@ export default function ContactPage() {
             <h2
               style={{
                 fontSize: "1.5rem",
-                fontWeight: 800,
+                fontWeight: 600,
                 color: "var(--navy)",
                 marginBottom: "0.5rem",
               }}

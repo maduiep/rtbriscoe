@@ -365,7 +365,7 @@ export default function NewsPage() {
         <div className="container">
           <h3
             style={{
-              fontWeight: 800,
+              fontWeight: 600,
               fontSize: "1.5rem",
               marginBottom: "0.75rem",
             }}

@@ -132,7 +132,7 @@ export default function BusinessesPage() {
                   <h2
                     style={{
                       fontSize: "clamp(1.5rem,3vw,2.25rem)",
-                      fontWeight: 800,
+                      fontWeight: 600,
                       color: "var(--navy)",
                       marginBottom: "1rem",
                       lineHeight: 1.2,
@@ -278,7 +278,7 @@ export default function BusinessesPage() {
                     <h3
                       style={{
                         fontSize: "1.5rem",
-                        fontWeight: 800,
+                        fontWeight: 600,
                         marginBottom: "1rem",
                         lineHeight: 1.25,
                       }}
@@ -315,7 +315,7 @@ export default function BusinessesPage() {
           <h2
             style={{
               fontSize: "clamp(1.5rem,3vw,2.25rem)",
-              fontWeight: 800,
+              fontWeight: 600,
               marginBottom: "1rem",
             }}
           >

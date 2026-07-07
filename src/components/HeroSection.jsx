@@ -1,35 +1,44 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
 
-/* All slides use the same navy palette — only text/cta changes */
+/* ── Unsplash hero images — full-bleed with overlay ─────────────────── */
 const SLIDES = [
   {
+    img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=85",
     tag: "Established 1957 · Lagos, Nigeria",
-    title: "Powering Nigeria's Industrial Growth Since 1957",
-    desc: "R.T. Briscoe Group is a leading Nigerian conglomerate delivering world-class automotive, material handling, technical and property solutions across West Africa.",
+    title: "Engineering Nigeria's Future",
+    subtitle: "Since 1957",
+    desc: "Four world-class business units — Automotive, Material Handling, Air Compression and Property — trusted by 400,000+ customers across Nigeria and West Africa.",
     cta1: { label: "Explore Our Businesses", to: "/businesses" },
     cta2: { label: "Contact Us", to: "/contact" },
   },
   {
-    tag: "Briscoe MHE — Material Handling",
-    title: "Raising Productivity with Toyota Forklift Solutions",
-    desc: "Forklifts, stackers, pallet trucks, order pickers and warehouse racking systems — Briscoe MHE delivers safe, efficient material handling for your operations.",
-    cta1: { label: "View Equipment",  to: "/material-handling" },
-    cta2: { label: "Request a Quote", to: "/contact" },
+    img: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=85",
+    tag: "Briscoe MHE — Material Handling Equipment",
+    title: "Raising Productivity",
+    subtitle: "Across Every Sector",
+    desc: "Toyota Forklift and MHE solutions — forklifts, stackers, pallet trucks, order pickers and racking systems delivering safe, productive warehousing and logistics.",
+    cta1: { label: "View Equipment",   to: "/material-handling" },
+    cta2: { label: "Request a Quote",  to: "/contact" },
   },
   {
-    tag: "Briscoe Elgi — Air Compressors",
-    title: "Precision Engineering. Reliable Compressed Air.",
-    desc: "Authorised ELGi distributor — over 2 million users in 70+ countries trust ELGi air compressors. Full installation, maintenance and spare parts support.",
-    cta1: { label: "View Products",  to: "/technical-services" },
-    cta2: { label: "Book a Service", to: "/contact" },
-  },
-  {
-    tag: "Briscoe Motors — Toyota Dealer",
-    title: "Your Authorised Toyota Dealer in Nigeria",
-    desc: "The full Toyota range — Hilux, Land Cruiser, Prado, Corolla, Camry, Hiace and more — backed by certified workshop service and genuine spare parts.",
+    img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=85",
+    tag: "Briscoe Motors — Authorised Toyota Dealer",
+    title: "Drive Excellence",
+    subtitle: "With Toyota",
+    desc: "Nigeria's authorised Toyota dealer. Hilux, Land Cruiser, Prado, Corolla, Camry, Hiace and more — backed by certified workshop service and genuine OEM parts.",
     cta1: { label: "View Vehicles",     to: "/motors" },
     cta2: { label: "Book a Test Drive", to: "/contact" },
+  },
+  {
+    img: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1920&q=85",
+    tag: "Briscoe Elgi — ELGi Air Compressors",
+    title: "Precision Compressed Air",
+    subtitle: "Trusted by Industry",
+    desc: "Authorised ELGi distributor — 2 million+ installations across 70+ countries. Oil-lubricated, oil-free, and portable compressors with full technical support.",
+    cta1: { label: "View Products",  to: "/technical-services" },
+    cta2: { label: "Book a Service", to: "/contact" },
   },
 ];
 
@@ -120,11 +129,11 @@ export default function HeroSection() {
 
           <h1
             style={{
-              fontSize: "clamp(2.25rem, 5.5vw, 4rem)",
-              fontWeight: 900,
-              lineHeight: 1.08,
+              fontSize: "clamp(1.75rem, 5vw, 3rem)", /* 48px = 3rem max */
+              fontWeight: 600,                        /* semibold */
+              lineHeight: 1.12,
               color: "#fff",
-              marginBottom: "1.5rem",
+              marginBottom: "1.25rem",
               letterSpacing: "-0.02em",
             }}
           >
@@ -187,9 +196,9 @@ export default function HeroSection() {
           className="container"
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(4,1fr)",
-            gap: "1rem",
-            padding: "1.5rem 2rem",
+            gridTemplateColumns: "repeat(4, 1fr)",
+            gap: "0",
+            padding: "1.25rem 2rem",
           }}
         >
           {STATS.map(({ num, label }) => (
@@ -198,25 +207,28 @@ export default function HeroSection() {
               style={{
                 textAlign: "center",
                 borderRight: "1px solid rgba(255,255,255,0.08)",
-                padding: "0.25rem 0",
+                padding: "0.5rem 0.5rem",
               }}
             >
               <div
                 style={{
-                  fontSize: "clamp(1.6rem,3vw,2.25rem)",
-                  fontWeight: 900,
+                  fontSize: "clamp(1.25rem, 2.5vw, 1.875rem)",
+                  fontWeight: 700,
                   color: "#fff",
                   lineHeight: 1,
+                  letterSpacing: "-0.01em",
                 }}
               >
                 {num}
               </div>
               <div
                 style={{
-                  fontSize: "0.78rem",
+                  fontSize: "0.7rem",
+                  fontWeight: 500,
                   color: "rgba(255,255,255,0.5)",
-                  marginTop: "0.3rem",
-                  letterSpacing: "0.06em",
+                  marginTop: "0.25rem",
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
                 }}
               >
                 {label}
@@ -227,8 +239,8 @@ export default function HeroSection() {
       </div>
 
       <style>{`
-        @media (max-width: 600px) {
-          .hero-stats { grid-template-columns: repeat(2,1fr) !important; }
+        @media (max-width: 640px) {
+          .hero-stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
         }
       `}</style>
     </section>

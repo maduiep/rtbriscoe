@@ -67,7 +67,7 @@ const s = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    fontWeight: 900,
+    fontWeight: 700,
     fontSize: "0.95rem",
     color: "#fff",
     letterSpacing: "-0.02em",
@@ -75,7 +75,7 @@ const s = {
   },
   brandName: {
     fontSize: "1.15rem",
-    fontWeight: 800,
+    fontWeight: 600,
     color: "#fff",
     display: "block",
     marginBottom: "0.25rem",

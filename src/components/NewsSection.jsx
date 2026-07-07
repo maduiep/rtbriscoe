@@ -65,7 +65,7 @@ export default function NewsSection() {
                   }}>{tag}</span>
                   <span style={{ fontSize: "0.75rem", color: "var(--grey-400)" }}>{date}</span>
                 </div>
-                <h3 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--navy)", marginBottom: "0.6rem", lineHeight: 1.4, flex: 1 }}>{title}</h3>
+                <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--navy)", marginBottom: "0.6rem", lineHeight: 1.4, flex: 1 }}>{title}</h3>
                 <p style={{ fontSize: "0.875rem", color: "var(--text-light)", lineHeight: 1.7, marginBottom: "1.25rem" }}>{desc}</p>
                 <Link to="/news" style={{ fontSize: "0.82rem", fontWeight: 600, color: "var(--navy)", display: "flex", alignItems: "center", gap: "0.3rem" }}>
                   Read More →
