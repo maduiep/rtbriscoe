@@ -3,40 +3,71 @@ import { Link } from "react-router-dom";
 /* Inline SVG Briscoe logo for footer */
 function BriscoeLogo({ height = 32 }) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" height={height} aria-label="R.T. Briscoe" role="img" style={{ display: "block" }}>
-      <rect width="240" height="80" fill="#1F3172" rx="3"/>
-      <rect x="10" y="8"  width="220" height="4" fill="white"/>
-      <rect x="10" y="14" width="220" height="2" fill="white"/>
-      <rect x="10" y="64" width="220" height="2" fill="white"/>
-      <rect x="10" y="68" width="220" height="4" fill="white"/>
-      <text x="120" y="50" fontFamily="Arial,Helvetica,sans-serif" fontSize="28" fontWeight="700" fill="white" textAnchor="middle" letterSpacing="6" dominantBaseline="middle">BRISCOE</text>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 240 80"
+      height={height}
+      aria-label="R.T. Briscoe"
+      role="img"
+      style={{ display: "block" }}
+    >
+      <rect width="240" height="80" fill="#1F3172" rx="3" />
+      <rect x="10" y="8" width="220" height="4" fill="white" />
+      <rect x="10" y="14" width="220" height="2" fill="white" />
+      <rect x="10" y="64" width="220" height="2" fill="white" />
+      <rect x="10" y="68" width="220" height="4" fill="white" />
+      <text
+        x="120"
+        y="50"
+        fontFamily="Arial,Helvetica,sans-serif"
+        fontSize="28"
+        fontWeight="700"
+        fill="white"
+        textAnchor="middle"
+        letterSpacing="6"
+        dominantBaseline="middle"
+      >
+        BRISCOE
+      </text>
     </svg>
   );
 }
 
 const BUSINESSES = [
-  { label: "R.T. Briscoe Group",   href: "/",                  desc: "Corporate holding group" },
-  { label: "Briscoe Motors",       href: "/motors",             desc: "Toyota Franchise Dealer" },
-  { label: "Briscoe MHE",          href: "/material-handling",  desc: "Material Handling Equipment" },
-  { label: "Briscoe Elgi",         href: "/technical-services", desc: "ELGi Air Compressors" },
-  { label: "Briscoe Properties",   href: "/properties",         desc: "Property Development & FM" },
+  { label: "R.T. Briscoe Group", href: "/", desc: "Corporate holding group" },
+  { label: "Briscoe Motors", href: "/motors", desc: "Toyota Franchise Dealer" },
+  {
+    label: "Briscoe MHE",
+    href: "/material-handling",
+    desc: "Material Handling Equipment",
+  },
+  {
+    label: "Briscoe Elgi",
+    href: "/technical-services",
+    desc: "ELGi Air Compressors",
+  },
+  {
+    label: "Briscoe Properties",
+    href: "/properties",
+    desc: "Property Development & FM",
+  },
 ];
 
 const LINKS = {
   Company: [
-    { to: "/about",          label: "About Us" },
-    { to: "/businesses",     label: "Our Businesses" },
+    { to: "/about", label: "About Us" },
+    { to: "/businesses", label: "Our Businesses" },
     { to: "/sustainability", label: "Sustainability" },
-    { to: "/investors",      label: "Investor Relations" },
-    { to: "/news",           label: "News & Media" },
+    { to: "/investors", label: "Investor Relations" },
+    { to: "/news", label: "News & Media" },
   ],
   Services: [
-    { to: "/motors",             label: "Briscoe Motors" },
-    { to: "/material-handling",  label: "Briscoe MHE" },
+    { to: "/motors", label: "Briscoe Motors" },
+    { to: "/material-handling", label: "Briscoe MHE" },
     { to: "/technical-services", label: "Briscoe Elgi" },
-    { to: "/properties",         label: "Briscoe Properties" },
-    { to: "/contact",            label: "Book a Service" },
-    { to: "/contact",            label: "Request a Quote" },
+    { to: "/properties", label: "Briscoe Properties" },
+    { to: "/contact", label: "Book a Service" },
+    { to: "/contact", label: "Request a Quote" },
   ],
   Legal: [
     { to: "/contact", label: "Privacy Policy" },
@@ -158,18 +189,38 @@ export default function Footer() {
         <div style={s.top}>
           {/* Brand col */}
           <div>
-            <div style={{ marginBottom: '1.25rem' }}>
+            <div style={{ marginBottom: "1.25rem" }}>
               <BriscoeLogo height={36} />
             </div>
             <strong style={s.brandName}>R.T. Briscoe Nigeria Plc</strong>
             <span style={s.tagline}>Diversified. Trusted. Since 1957.</span>
             <p style={s.desc}>
-              A leading Nigerian conglomerate with four business units: Briscoe Motors (Toyota), Briscoe MHE, Briscoe Elgi and Briscoe Properties.
+              A leading Nigerian conglomerate with four business units: Briscoe
+              Motors (Toyota), Briscoe MHE, Briscoe Elgi and Briscoe Properties.
             </p>
-            <p style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.55)', marginBottom: '1rem', lineHeight: 1.7 }}>
-              📍 18 Fatai Atere Way, Matori, Oshodi, Lagos<br/>
-              📞 <a href="tel:+2348093936657" style={{ color: 'var(--gold)' }}>+234 809 393 6657</a><br/>
-              ✉️ <a href="mailto:briscoemail@rtbriscoe.com" style={{ color: 'var(--gold)' }}>briscoemail@rtbriscoe.com</a><br/>
+            <p
+              style={{
+                fontSize: "0.82rem",
+                color: "rgba(255,255,255,0.55)",
+                marginBottom: "1rem",
+                lineHeight: 1.7,
+              }}
+            >
+              📍 18 Fatai Atere Way, Matori, Oshodi, Lagos
+              <br />
+              📞{" "}
+              <a href="tel:+2348093936657" style={{ color: "var(--gold)" }}>
+                +234 809 393 6657
+              </a>
+              <br />
+              ✉️{" "}
+              <a
+                href="mailto:briscoemail@rtbriscoe.com"
+                style={{ color: "var(--gold)" }}
+              >
+                briscoemail@rtbriscoe.com
+              </a>
+              <br />
               🕐 Mon – Fri: 8:00am – 5:00pm
             </p>
             {/* Newsletter */}

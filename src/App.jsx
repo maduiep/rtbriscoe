@@ -36,31 +36,43 @@ export default function App() {
       <ScrollTop />
       <Navbar />
       {/* Skip-to-content link for keyboard / screen reader users */}
-      <a href="#main-content" style={{
-        position: "fixed", top: "-100%", left: "1rem", zIndex: 9999,
-        background: "#1F3172", color: "#fff", padding: "0.6rem 1.25rem",
-        borderRadius: 6, fontWeight: 700, fontSize: "0.9rem",
-        textDecoration: "none",
-        transition: "top 0.2s",
-      }}
-        onFocus={e => e.target.style.top = "1rem"}
-        onBlur={e => e.target.style.top = "-100%"}
+      <a
+        href="#main-content"
+        style={{
+          position: "fixed",
+          top: "-100%",
+          left: "1rem",
+          zIndex: 9999,
+          background: "#1F3172",
+          color: "#fff",
+          padding: "0.6rem 1.25rem",
+          borderRadius: 6,
+          fontWeight: 700,
+          fontSize: "0.9rem",
+          textDecoration: "none",
+          transition: "top 0.2s",
+        }}
+        onFocus={(e) => (e.target.style.top = "1rem")}
+        onBlur={(e) => (e.target.style.top = "-100%")}
       >
         Skip to main content
       </a>
       <main id="main-content" style={{ flex: 1 }} tabIndex={-1}>
         <Routes>
-          <Route path="/"                    element={<HomePage />} />
-          <Route path="/about"               element={<AboutPage />} />
-          <Route path="/businesses"          element={<BusinessesPage />} />
-          <Route path="/motors"              element={<MotorsPage />} />
-          <Route path="/material-handling"   element={<MaterialHandlingPage />} />
-          <Route path="/technical-services"  element={<TechnicalServicesPage />} />
-          <Route path="/properties"          element={<PropertiesPage />} />
-          <Route path="/sustainability"      element={<SustainabilityPage />} />
-          <Route path="/news"                element={<NewsPage />} />
-          <Route path="/investors"           element={<InvestorPage />} />
-          <Route path="/contact"             element={<ContactPage />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/businesses" element={<BusinessesPage />} />
+          <Route path="/motors" element={<MotorsPage />} />
+          <Route path="/material-handling" element={<MaterialHandlingPage />} />
+          <Route
+            path="/technical-services"
+            element={<TechnicalServicesPage />}
+          />
+          <Route path="/properties" element={<PropertiesPage />} />
+          <Route path="/sustainability" element={<SustainabilityPage />} />
+          <Route path="/news" element={<NewsPage />} />
+          <Route path="/investors" element={<InvestorPage />} />
+          <Route path="/contact" element={<ContactPage />} />
         </Routes>
       </main>
       <Footer />

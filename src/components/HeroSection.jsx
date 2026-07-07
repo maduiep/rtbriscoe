@@ -19,8 +19,8 @@ const SLIDES = [
     title: "Raising Productivity",
     subtitle: "Across Every Sector",
     desc: "Toyota Forklift and MHE solutions — forklifts, stackers, pallet trucks, order pickers and racking systems delivering safe, productive warehousing and logistics.",
-    cta1: { label: "View Equipment",   to: "/material-handling" },
-    cta2: { label: "Request a Quote",  to: "/contact" },
+    cta1: { label: "View Equipment", to: "/material-handling" },
+    cta2: { label: "Request a Quote", to: "/contact" },
   },
   {
     img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=85",
@@ -28,7 +28,7 @@ const SLIDES = [
     title: "Drive Excellence",
     subtitle: "With Toyota",
     desc: "Nigeria's authorised Toyota dealer. Hilux, Land Cruiser, Prado, Corolla, Camry, Hiace and more — backed by certified workshop service and genuine OEM parts.",
-    cta1: { label: "View Vehicles",     to: "/motors" },
+    cta1: { label: "View Vehicles", to: "/motors" },
     cta2: { label: "Book a Test Drive", to: "/contact" },
   },
   {
@@ -37,14 +37,14 @@ const SLIDES = [
     title: "Precision Compressed Air",
     subtitle: "Trusted by Industry",
     desc: "Authorised ELGi distributor — 2 million+ installations across 70+ countries. Oil-lubricated, oil-free, and portable compressors with full technical support.",
-    cta1: { label: "View Products",  to: "/technical-services" },
+    cta1: { label: "View Products", to: "/technical-services" },
     cta2: { label: "Book a Service", to: "/contact" },
   },
 ];
 
 const STATS = [
   { num: "67+", label: "Years in Business" },
-  { num: "4",   label: "Business Units" },
+  { num: "4", label: "Business Units" },
   { num: "400K+", label: "Customers Served" },
   { num: "250+", label: "Employees" },
 ];
@@ -68,7 +68,8 @@ export default function HeroSection() {
       style={{
         position: "relative",
         minHeight: "100vh",
-        background: "linear-gradient(150deg, var(--navy-dark) 0%, var(--navy) 55%, var(--navy-light) 100%)",
+        background:
+          "linear-gradient(150deg, var(--navy-dark) 0%, var(--navy) 55%, var(--navy-light) 100%)",
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
@@ -99,11 +100,17 @@ export default function HeroSection() {
       />
 
       {/* Gold left accent bar */}
-      <div style={{
-        position: "absolute", left: 0, top: "20%", bottom: "20%",
-        width: 3, background: "var(--gold)",
-        borderRadius: "0 2px 2px 0",
-      }} />
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: "20%",
+          bottom: "20%",
+          width: 3,
+          background: "var(--gold)",
+          borderRadius: "0 2px 2px 0",
+        }}
+      />
 
       {/* Content — 68px top padding for fixed navbar */}
       <div
@@ -120,17 +127,24 @@ export default function HeroSection() {
         }}
       >
         <div style={{ maxWidth: 720 }}>
-          <span style={{
-              display: "inline-block", marginBottom: "1rem",
-              fontSize: "0.72rem", fontWeight: 700,
-              letterSpacing: "0.18em", textTransform: "uppercase",
+          <span
+            style={{
+              display: "inline-block",
+              marginBottom: "1rem",
+              fontSize: "0.72rem",
+              fontWeight: 700,
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
               color: "var(--gold-light)",
-            }}>◆ {slide.tag}</span>
+            }}
+          >
+            ◆ {slide.tag}
+          </span>
 
           <h1
             style={{
-              fontSize: "clamp(1.75rem, 5vw, 3rem)", /* 48px = 3rem max */
-              fontWeight: 600,                        /* semibold */
+              fontSize: "clamp(1.75rem, 5vw, 3rem)" /* 48px = 3rem max */,
+              fontWeight: 600 /* semibold */,
               lineHeight: 1.12,
               color: "#fff",
               marginBottom: "1.25rem",
@@ -174,7 +188,8 @@ export default function HeroSection() {
                 borderRadius: 2,
                 border: "none",
                 cursor: "pointer",
-                background: i === active ? "var(--gold)" : "rgba(255,255,255,0.25)",
+                background:
+                  i === active ? "var(--gold)" : "rgba(255,255,255,0.25)",
                 transition: "all 0.4s ease",
               }}
             />
