@@ -403,11 +403,12 @@ export default function NewsPage() {
               fontWeight: 600,
               fontSize: "1.5rem",
               marginBottom: "0.75rem",
+              color: "#fff",
             }}
           >
             Media & Press Enquiries
           </h3>
-          <p style={{ opacity: 0.72, marginBottom: "1.5rem" }}>
+          <p style={{ opacity: 0.72, marginBottom: "1.5rem", color: "#fff" }}>
             For press interviews, media releases or corporate communications,
             contact our communications team.
           </p>

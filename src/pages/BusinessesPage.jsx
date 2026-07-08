@@ -317,11 +317,19 @@ export default function BusinessesPage() {
               fontSize: "clamp(1.5rem,3vw,2.25rem)",
               fontWeight: 600,
               marginBottom: "1rem",
+              color: "#fff",
             }}
           >
             Find the Right Business Unit for Your Needs
           </h2>
-          <p style={{ opacity: 0.7, marginBottom: "2rem", fontSize: "1rem" }}>
+          <p
+            style={{
+              opacity: 0.7,
+              marginBottom: "2rem",
+              fontSize: "1rem",
+              color: "#fff",
+            }}
+          >
             Not sure where to start? Our team will guide you to the right
             solution.
           </p>

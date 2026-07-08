@@ -624,6 +624,7 @@ export default function ProductsPage() {
                   fontWeight: 600,
                   fontSize: "1.25rem",
                   marginBottom: "0.5rem",
+                  color: "#fff",
                 }}
               >
                 Can't find what you need?

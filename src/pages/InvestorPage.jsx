@@ -381,11 +381,12 @@ export default function InvestorPage() {
               fontWeight: 600,
               fontSize: "clamp(1.5rem,3vw,2rem)",
               marginBottom: "1rem",
+              color: "#fff",
             }}
           >
             Investor & Shareholder Enquiries
           </h2>
-          <p style={{ opacity: 0.72, marginBottom: "2rem" }}>
+          <p style={{ opacity: 0.72, marginBottom: "2rem", color: "#fff" }}>
             For investor relations, share information, financial queries or
             analyst briefings, contact our IR team.
           </p>
