@@ -3,12 +3,12 @@ import { Link } from "react-router-dom";
 
 const SLIDES = [
   {
-    img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80",
-    tag: "Established 1957 · Lagos, Nigeria",
-    title: "Engineering Nigeria's Future Since 1957",
-    desc: "Four world-class business units — Automotive, Material Handling, Air Compression and Property — trusted by 400,000+ customers across Nigeria and West Africa.",
-    cta1: { label: "Explore Our Businesses", to: "/businesses" },
-    cta2: { label: "Contact Us", to: "/contact" },
+    img: "https://source.unsplash.com/1920x1080/?toyota,sedan,dealership",
+    tag: "Briscoe Motors — Authorised Toyota Dealer",
+    title: "Drive Home a New Toyota Today",
+    desc: "Explore Toyota Hilux, Land Cruiser, Prado, Corolla, Camry and Hiace models — supplied by Briscoe Motors with genuine parts and certified after-sales support.",
+    cta1: { label: "View Toyota Models", to: "/motors" },
+    cta2: { label: "Book a Test Drive", to: "/contact" },
   },
   {
     img: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=80",
@@ -19,12 +19,12 @@ const SLIDES = [
     cta2: { label: "Request a Quote", to: "/contact" },
   },
   {
-    img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80",
-    tag: "Briscoe Motors — Authorised Toyota Dealer",
-    title: "Your Authorised Toyota Dealer in Nigeria",
-    desc: "The full Toyota range — Hilux, Land Cruiser, Prado, Corolla, Camry, Hiace and more — backed by certified workshop service and genuine OEM parts.",
-    cta1: { label: "View Vehicles", to: "/motors" },
-    cta2: { label: "Book a Test Drive", to: "/contact" },
+    img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80",
+    tag: "Established 1957 · Lagos, Nigeria",
+    title: "Engineering Nigeria's Future Since 1957",
+    desc: "Four world-class business units — Automotive, Material Handling, Air Compression and Property — trusted by 400,000+ customers across Nigeria and West Africa.",
+    cta1: { label: "Explore Our Businesses", to: "/businesses" },
+    cta2: { label: "Contact Us", to: "/contact" },
   },
   {
     img: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1920&q=80",
@@ -92,7 +92,7 @@ export default function HeroSection() {
           inset: 0,
           zIndex: 1,
           background:
-            "linear-gradient(100deg, rgba(10,18,40,0.95) 0%, rgba(10,18,40,0.82) 38%, rgba(10,18,40,0.5) 60%, rgba(10,18,40,0.15) 100%)",
+            "linear-gradient(100deg, rgba(8,15,34,0.96) 0%, rgba(8,15,34,0.86) 40%, rgba(8,15,34,0.58) 65%, rgba(8,15,34,0.2) 100%)",
         }}
       />
 
@@ -129,7 +129,17 @@ export default function HeroSection() {
           boxSizing: "border-box",
         }}
       >
-        <div style={{ maxWidth: 520, width: "100%" }}>
+        <div
+          style={{
+            maxWidth: 560,
+            width: "100%",
+            padding: "1.5rem 1.25rem",
+            borderRadius: 12,
+            background: "rgba(8,15,34,0.32)",
+            border: "1px solid rgba(255,255,255,0.14)",
+            backdropFilter: "blur(6px)",
+          }}
+        >
           <span
             style={{
               display: "inline-flex",
