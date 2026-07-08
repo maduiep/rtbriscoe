@@ -8,7 +8,7 @@ import { fadeUp, stagger, viewport } from "../utils/motion";
 /* Carefully chosen Unsplash images — industrial/Nigerian business */
 const IMGS = {
   about:
-    "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&fit=crop&w=900&q=80",
   motors:
     "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=700&q=80",
   mhe: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80",
@@ -364,7 +364,10 @@ export default function HomePage() {
                 key={u.to}
                 to={u.to}
                 variants={fadeUp}
-                whileHover={{ y: -6, boxShadow: "0 16px 48px rgba(15,30,74,0.22)" }}
+                whileHover={{
+                  y: -6,
+                  boxShadow: "0 16px 48px rgba(15,30,74,0.22)",
+                }}
                 whileTap={{ scale: 0.99 }}
                 style={{
                   textDecoration: "none",
@@ -553,7 +556,10 @@ export default function HomePage() {
                 key={to}
                 to={to}
                 variants={fadeUp}
-                whileHover={{ y: -6, boxShadow: "0 16px 48px rgba(15,30,74,0.22)" }}
+                whileHover={{
+                  y: -6,
+                  boxShadow: "0 16px 48px rgba(15,30,74,0.22)",
+                }}
                 whileTap={{ scale: 0.99 }}
                 style={{
                   position: "relative",
@@ -689,7 +695,10 @@ export default function HomePage() {
               <MotionDiv
                 key={n}
                 variants={fadeUp}
-                whileHover={{ y: -4, boxShadow: "0 12px 32px rgba(15,30,74,0.12)" }}
+                whileHover={{
+                  y: -4,
+                  boxShadow: "0 12px 32px rgba(15,30,74,0.12)",
+                }}
                 style={{
                   background: "#fff",
                   borderRadius: 6,
