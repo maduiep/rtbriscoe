@@ -81,21 +81,37 @@ const PROCESS = [
   {
     n: "01",
     title: "Get in Touch",
+    img: "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=900&q=80",
+    alt: "Customer speaking with a support specialist",
+    cue: "A real specialist responds",
+    eta: "Within 24 hours",
     desc: "Call us, email or fill in the online enquiry form. Our specialists respond within 24 hours.",
   },
   {
     n: "02",
     title: "Free Consultation",
+    img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80",
+    alt: "Consultant and client in a planning meeting",
+    cue: "We listen before we recommend",
+    eta: "No-cost assessment",
     desc: "We assess your exact needs and recommend the right product or service — at no charge.",
   },
   {
     n: "03",
     title: "Quote & Delivery",
+    img: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=900&q=80",
+    alt: "Team coordinating delivery logistics",
+    cue: "Clear pricing, clear timeline",
+    eta: "Fast coordinated delivery",
     desc: "You receive a clear, competitive quotation. On approval, we deliver and install professionally.",
   },
   {
     n: "04",
     title: "After-Sales Support",
+    img: "https://images.unsplash.com/photo-1581092580497-de400765c5cd?auto=format&fit=crop&w=900&q=80",
+    alt: "Engineer carrying out technical support",
+    cue: "People you can call anytime",
+    eta: "24/7 emergency support",
     desc: "Ongoing maintenance, genuine spare parts and 24/7 emergency breakdown response.",
   },
 ];
@@ -638,68 +654,148 @@ export default function HomePage() {
           >
             A Simple Four-Step Process
           </h2>
+          <p
+            style={{
+              fontSize: "0.96rem",
+              color: "rgba(255,255,255,0.72)",
+              lineHeight: 1.8,
+              margin: "0 0 2rem",
+              maxWidth: 760,
+            }}
+          >
+            From first contact to ongoing support, every step is handled by real
+            people with clear communication and practical timelines.
+          </p>
           <div
             style={{
               display: "grid",
               gridTemplateColumns:
-                "repeat(auto-fit, minmax(min(100%,220px),1fr))",
-              gap: "0",
+                "repeat(auto-fit, minmax(min(100%,255px),1fr))",
+              gap: "1rem",
             }}
           >
-            {PROCESS.map(({ n, title, desc }, i) => (
-              <div
+            {PROCESS.map(({ n, title, desc, img, alt, cue, eta }, i) => (
+              <MotionDiv
                 key={n}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="show"
+                viewport={viewport}
+                transition={{ duration: 0.45, delay: i * 0.06 }}
                 style={{
-                  padding: "2rem 1.5rem",
-                  borderRight:
-                    i < PROCESS.length - 1
-                      ? "1px solid rgba(255,255,255,0.08)"
-                      : "none",
+                  background: "rgba(255,255,255,0.04)",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  borderRadius: 12,
+                  overflow: "hidden",
+                  display: "flex",
+                  flexDirection: "column",
+                  minHeight: 390,
                 }}
               >
                 <div
                   style={{
-                    width: 40,
-                    height: 40,
-                    borderRadius: "50%",
-                    border: "1px solid rgba(201,146,10,0.5)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    marginBottom: "1.25rem",
+                    position: "relative",
+                    height: 170,
+                    overflow: "hidden",
                   }}
                 >
-                  <span
+                  <img
+                    src={img}
+                    alt={alt}
                     style={{
-                      fontSize: "0.68rem",
-                      fontWeight: 700,
-                      color: "var(--gold)",
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      display: "block",
+                    }}
+                  />
+                  <div
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      background:
+                        "linear-gradient(to top, rgba(10,18,40,0.72), rgba(10,18,40,0.1))",
+                    }}
+                  />
+                  <div
+                    style={{
+                      position: "absolute",
+                      left: 14,
+                      top: 14,
+                      width: 40,
+                      height: 40,
+                      borderRadius: "50%",
+                      border: "1px solid rgba(201,146,10,0.9)",
+                      background: "rgba(10,18,40,0.6)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
                     }}
                   >
-                    {n}
-                  </span>
+                    <span
+                      style={{
+                        fontSize: "0.68rem",
+                        fontWeight: 700,
+                        color: "var(--gold)",
+                      }}
+                    >
+                      {n}
+                    </span>
+                  </div>
                 </div>
-                <h3
-                  style={{
-                    fontSize: "1rem",
-                    fontWeight: 600,
-                    color: "#fff",
-                    marginBottom: "0.6rem",
-                    lineHeight: 1.35,
-                  }}
-                >
-                  {title}
-                </h3>
-                <p
-                  style={{
-                    fontSize: "0.85rem",
-                    color: "rgba(255,255,255,0.65)",
-                    lineHeight: 1.75,
-                  }}
-                >
-                  {desc}
-                </p>
-              </div>
+
+                <div style={{ padding: "1.1rem 1rem 1.2rem", flex: 1 }}>
+                  <div
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      padding: "0.2rem 0.55rem",
+                      borderRadius: 999,
+                      background: "rgba(201,146,10,0.15)",
+                      color: "var(--gold)",
+                      fontSize: "0.68rem",
+                      fontWeight: 700,
+                      letterSpacing: "0.04em",
+                      textTransform: "uppercase",
+                      marginBottom: "0.75rem",
+                    }}
+                  >
+                    {eta}
+                  </div>
+                  <h3
+                    style={{
+                      fontSize: "1.02rem",
+                      fontWeight: 600,
+                      color: "#fff",
+                      marginBottom: "0.5rem",
+                      lineHeight: 1.35,
+                    }}
+                  >
+                    {title}
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: "0.8rem",
+                      color: "rgba(201,146,10,0.95)",
+                      fontWeight: 600,
+                      marginBottom: "0.55rem",
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    {cue}
+                  </p>
+                  <p
+                    style={{
+                      fontSize: "0.86rem",
+                      color: "rgba(255,255,255,0.72)",
+                      lineHeight: 1.72,
+                      margin: 0,
+                    }}
+                  >
+                    {desc}
+                  </p>
+                </div>
+              </MotionDiv>
             ))}
           </div>
         </div>
