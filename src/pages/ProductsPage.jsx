@@ -444,12 +444,6 @@ export default function ProductsPage() {
         style={{ padding: "calc(68px + 2rem) 0 3rem" }}
       >
         <div className="container">
-          <p className="page-hero__breadcrumb">
-            <Link to="/" style={{ color: "inherit" }}>
-              Home
-            </Link>{" "}
-            › Products & Services
-          </p>
           <h1 className="page-hero__title">Products & Services Catalogue</h1>
           <p className="page-hero__desc">
             Toyota vehicles, forklifts, material handling equipment and ELGi air
@@ -560,8 +554,7 @@ export default function ProductsPage() {
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns:
-                  "repeat(auto-fill, minmax(320px, 1fr))",
+                gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
                 gap: "1.5rem",
               }}
             >
