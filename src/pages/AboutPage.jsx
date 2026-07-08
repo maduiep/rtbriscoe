@@ -214,8 +214,7 @@ export default function AboutPage() {
           style={{
             display: "grid",
             gridTemplateColumns: "1fr",
-            gap: "2rem",
-            maxWidth: 1000,
+            gap: "2.5rem",
           }}
         >
           {[
@@ -241,43 +240,53 @@ export default function AboutPage() {
             <div
               key={title}
               style={{
-                borderRadius: 14,
+                borderRadius: 16,
                 border: "1px solid var(--border)",
                 borderLeft: `4px solid ${color}`,
                 background: "#fff",
                 overflow: "hidden",
                 boxShadow: "0 4px 20px rgba(15,30,74,0.06)",
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+                gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
                 alignItems: "stretch",
               }}
             >
               {/* Text — left */}
               <div
                 style={{
-                  padding: "2.5rem",
+                  padding: "3rem clamp(2rem, 4vw, 3.5rem)",
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "center",
+                  gap: "1rem",
                   order: 1,
                 }}
               >
                 <h3
                   style={{
-                    fontSize: "1.35rem",
-                    fontWeight: 600,
+                    fontSize: "1.5rem",
+                    fontWeight: 700,
                     color: "var(--navy)",
-                    marginBottom: "0.85rem",
+                    margin: 0,
                   }}
                 >
                   {title}
                 </h3>
+                <div
+                  style={{
+                    width: 42,
+                    height: 3,
+                    background: color,
+                    borderRadius: 2,
+                  }}
+                />
                 <p
                   style={{
-                    fontSize: "0.95rem",
+                    fontSize: "1rem",
                     color: "var(--grey-600)",
-                    lineHeight: 1.85,
+                    lineHeight: 1.9,
                     margin: 0,
+                    maxWidth: 560,
                   }}
                 >
                   {text}
@@ -285,11 +294,22 @@ export default function AboutPage() {
               </div>
 
               {/* Image — right */}
-              <div style={{ minHeight: 240, overflow: "hidden", order: 2 }}>
+              <div
+                style={{
+                  height: "clamp(240px, 26vw, 320px)",
+                  overflow: "hidden",
+                  order: 2,
+                }}
+              >
                 <img
                   src={icon}
                   alt={title}
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
+                  }}
                 />
               </div>
             </div>
