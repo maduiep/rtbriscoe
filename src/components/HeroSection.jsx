@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { IMG } from "../constants/images";
 
 const SLIDES = [
   {
-    img: "https://source.unsplash.com/1920x1080/?toyota,sedan,dealership",
+    img: IMG.heroMotors,
     tag: "Briscoe Motors — Authorised Toyota Dealer",
     title: "Drive Home a New Toyota Today",
     desc: "Explore Toyota Hilux, Land Cruiser, Prado, Corolla, Camry and Hiace models — supplied by Briscoe Motors with genuine parts and certified after-sales support.",
