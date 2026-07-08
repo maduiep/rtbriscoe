@@ -3,6 +3,8 @@
  * All photos are free-to-use from Unsplash (unsplash.com)
  * ============================================================ */
 
+import toyotaCarImage from "../assets/cars-parked-in-a-parking-lot-during-daytime-2026-03-25-09-40-58-utc.jpg";
+
 const U = (id, w = 1200, h = 700) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=80`;
 
@@ -12,7 +14,7 @@ export const IMG = {
   heroIndustrial: U("1565793298595-6a879b1d9492", 1600, 900), // Factory workers, safety gear
   heroHandling: U("1586528116311-ad8dd3c8310d", 1600, 900), // Warehouse with high shelves
   heroTechnical: U("1504328345606-18bbc8c9d7d1", 1600, 900), // Industrial machinery
-  heroMotors: U("1503376780353-7e6692767b70", 1600, 900), // Car on road — premium
+  heroMotors: toyotaCarImage, // Local Toyota image uploaded to project assets
   heroProperties: U("1560518883-ce09059eeffa", 1600, 900), // Modern building exterior
 
   /* ── About / People ───────────────────────────────── */
@@ -28,9 +30,9 @@ export const IMG = {
   logistics: U("1519003722824-194d4455a60c", 800, 600), // Logistics/delivery
 
   /* ── Motors / Toyota ──────────────────────────────── */
-  carShowroom: U("1503736334-44f2eac40a97", 800, 600), // Car showroom interior
-  suv: U("1568844293986-ca9aa7a3f6ad", 800, 600), // SUV close-up
-  carRow: U("1541899481282-d53bffe3c35d", 800, 600), // Row of parked cars
+  carShowroom: U("1563720223185-11003d516935", 800, 600), // Toyota Hilux
+  suv: U("1519641471654-76ce0107ad1b", 800, 600), // Toyota Land Cruiser style SUV
+  carRow: U("1503736334-44f2eac40a97", 800, 600), // Toyota model lineup
   workshop: U("1581092580497-de400765c5cd", 800, 600), // Car workshop/service
 
   /* ── Technical / ELGi ────────────────────────────── */
