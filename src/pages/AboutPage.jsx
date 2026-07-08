@@ -1,60 +1,60 @@
 import { Link } from "react-router-dom";
+import IMG from "../constants/images";
 
 const LEADERS = [
   {
-    name: "Engr. Adebayo Oluwole",
-    role: "Group Managing Director",
-    initial: "AO",
+    name: "Bukola Onajide",
+    role: "Chief Executive Officer",
+    initial: "BO",
+    bio: "Drives group strategy across the Motors, Material Handling, Technical Services and Properties divisions.",
   },
   {
-    name: "Mrs. Ngozi Adeyemi",
-    role: "Executive Director, Finance",
-    initial: "NA",
-  },
-  {
-    name: "Engr. Emeka Okonkwo",
-    role: "Director, Material Handling",
-    initial: "EO",
-  },
-  {
-    name: "Dr. Femi Adekunle",
-    role: "Director, Technical Services",
-    initial: "FA",
+    name: "Jubril Shittu",
+    role: "Chief Financial Officer",
+    initial: "JS",
+    bio: "Oversees group finance, investor relations and the pioneering RT Briscoe Savings & Investment Fund.",
   },
 ];
 
 const MILESTONES = [
-  { year: "1957", text: "R.T. Briscoe incorporated in Lagos, Nigeria." },
   {
-    year: "1965",
-    text: "Awarded first major material handling distribution contract.",
-  },
-  { year: "1978", text: "Expanded operations to Port Harcourt and Kano." },
-  {
-    year: "1992",
-    text: "Became authorised distributor for Manitou Group in Nigeria.",
+    year: "1957",
+    text: "Incorporated in Lagos on 9th March 1957 as a private limited liability company.",
   },
   {
-    year: "2005",
-    text: "Established Briscoe Technical Products as a standalone business unit.",
+    year: "1961",
+    text: "Became a wholly owned subsidiary of the East Asiatic Company (EAC) of Copenhagen, Denmark.",
   },
   {
-    year: "2012",
-    text: "Partnered with ELGi Equipments for air compressor distribution.",
+    year: "1974",
+    text: "Listed on the Nigerian Stock Exchange — today trading as NGX: RTBRISCOE.",
   },
   {
-    year: "2018",
-    text: "Opened new service centres across six additional states.",
+    year: "2002",
+    text: "EAC divested its shareholding to Nigerian investors, making Briscoe a proudly Nigerian-owned company.",
   },
   {
     year: "2024",
-    text: "Launched digital service booking and customer portal.",
+    text: "Launched Nigeria's first RT Briscoe Savings & Investment Fund and began a CNG/LPG vehicle conversion programme.",
+  },
+  {
+    year: "2025",
+    text: "Celebrated 68 years of legacy, excellence, innovation and resilience in Nigerian industry.",
   },
   {
     year: "2026",
-    text: "Modernised website and launched eCommerce transaction platform.",
+    text: "Modernised digital platform launched — online booking, payments and customer portal.",
   },
 ];
+
+const STATS = [
+  { value: "69+", label: "Years in Business" },
+  { value: "4", label: "Business Divisions" },
+  { value: "1974", label: "Listed on the NGX" },
+  { value: "190+", label: "Employees Nationwide" },
+];
+
+const PARTNERS = ["Toyota Motors", "Manitou Group", "ELGi Equipments"];
 
 export default function AboutPage() {
   return (
@@ -67,13 +67,145 @@ export default function AboutPage() {
             </Link>{" "}
             › About Us
           </p>
-          <h1 className="page-hero__title">About R.T. Briscoe Group</h1>
+          <h1 className="page-hero__title">About R.T. Briscoe (Nigeria) Plc</h1>
           <p className="page-hero__desc">
-            Over six decades of engineering excellence, trusted partnerships and
-            industrial progress across Nigeria and West Africa.
+            Incorporated in Lagos in 1957 and listed on the Nigerian Exchange
+            since 1974 — nearly seven decades of automotive, industrial and
+            property excellence across Nigeria.
           </p>
         </div>
       </div>
+
+      {/* Our Story — human-centred split section */}
+      <section className="section" style={{ background: "#fff" }}>
+        <div
+          className="container"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit,minmax(320px,1fr))",
+            gap: "3rem",
+            alignItems: "center",
+          }}
+        >
+          <div>
+            <span className="sec-tag">Our Story</span>
+            <h2 className="sec-title">
+              From Lagos, 1957 — Built by People, Powered by Partnership
+            </h2>
+            <div className="divider" />
+            <p
+              style={{
+                fontSize: "0.95rem",
+                color: "var(--grey-600)",
+                lineHeight: 1.9,
+                marginBottom: "1.25rem",
+              }}
+            >
+              R.T. Briscoe (Nigeria) Plc was incorporated on 9th March 1957 as a
+              private limited liability company, becoming a wholly owned
+              subsidiary of the East Asiatic Company (EAC) of Copenhagen,
+              Denmark in 1961. We listed on the Nigerian Stock Exchange in 1974,
+              and in 2002 EAC divested its shareholding to Nigerian investors —
+              making Briscoe a proudly Nigerian-owned enterprise.
+            </p>
+            <p
+              style={{
+                fontSize: "0.95rem",
+                color: "var(--grey-600)",
+                lineHeight: 1.9,
+                marginBottom: "1.5rem",
+              }}
+            >
+              Today we are an authorised distributor of world-leading brands —
+              Toyota Motors, Manitou forklifts and ELGi industrial compressors —
+              operating across four divisions: Motor Vehicles, Material
+              Handling, Technical Services and Property Development, all
+              supported by nationwide after-sales, logistics and facility
+              management from our headquarters at 18 Fatai Atere Way, Lagos.
+            </p>
+            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+              {PARTNERS.map((p) => (
+                <span
+                  key={p}
+                  style={{
+                    padding: "0.45rem 1rem",
+                    borderRadius: 999,
+                    border: "1px solid var(--border)",
+                    background: "var(--bg-light)",
+                    fontSize: "0.8rem",
+                    fontWeight: 600,
+                    color: "var(--navy)",
+                  }}
+                >
+                  {p}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div style={{ position: "relative" }}>
+            <img
+              src={IMG.aboutTeam}
+              alt="The RT Briscoe team"
+              style={{
+                width: "100%",
+                borderRadius: 16,
+                objectFit: "cover",
+                aspectRatio: "4/3",
+                boxShadow: "0 20px 50px rgba(15,30,74,0.18)",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                bottom: "-1.25rem",
+                left: "1.5rem",
+                background: "var(--navy)",
+                color: "#fff",
+                borderRadius: 12,
+                padding: "1rem 1.5rem",
+                boxShadow: "0 10px 30px rgba(15,30,74,0.3)",
+              }}
+            >
+              <strong style={{ fontSize: "1.4rem", color: "var(--gold)" }}>
+                Since 1957
+              </strong>
+              <div style={{ fontSize: "0.8rem", opacity: 0.85 }}>
+                NGX: RTBRISCOE
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats band */}
+      <section
+        style={{ background: "var(--navy)", padding: "3rem 0", color: "#fff" }}
+      >
+        <div
+          className="container"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit,minmax(160px,1fr))",
+            gap: "2rem",
+            textAlign: "center",
+          }}
+        >
+          {STATS.map(({ value, label }) => (
+            <div key={label}>
+              <div
+                style={{
+                  fontSize: "2.25rem",
+                  fontWeight: 800,
+                  color: "var(--gold)",
+                }}
+              >
+                {value}
+              </div>
+              <div style={{ fontSize: "0.85rem", opacity: 0.8 }}>{label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Mission & Vision */}
       <section className="section" style={{ background: "#fff" }}>
@@ -87,22 +219,22 @@ export default function AboutPage() {
         >
           {[
             {
-              icon: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=120&q=80",
+              icon: IMG.officeTeam,
               title: "Our Mission",
               color: "var(--navy)",
-              text: "To deliver world-class industrial equipment, technical products and engineering services that enable our clients to grow, compete and succeed across Nigeria and West Africa.",
+              text: "To sell and service world-class motor vehicles, industrial equipment and technical products — from Toyota vehicles to Manitou forklifts and ELGi compressors — enabling businesses across Nigeria to grow, compete and succeed.",
             },
             {
-              icon: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=120&q=80",
+              icon: IMG.teamMeeting,
               title: "Our Vision",
               color: "var(--gold)",
-              text: "To be West Africa's most trusted engineering group — known for reliability, innovation, and the exceptional quality of our products, services and people.",
+              text: "To remain Nigeria's most trusted diversified engineering group — known for reliability, innovation and the exceptional quality of our products, after-sales service and people.",
             },
             {
-              icon: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=120&q=80",
+              icon: IMG.teamHandshake,
               title: "Our Values",
               color: "var(--navy)",
-              text: "Integrity. Excellence. Partnership. Innovation. Safety. Every decision we make is guided by these five core values that have defined R.T. Briscoe Group since 1957.",
+              text: "Integrity. Excellence. Partnership. Innovation. Safety. Every decision we make is guided by these five core values that have defined R.T. Briscoe since 1957.",
             },
           ].map(({ icon, title, color, text }) => (
             <div
@@ -252,14 +384,24 @@ export default function AboutPage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
               gap: "2rem",
-              maxWidth: 900,
+              maxWidth: 760,
               margin: "0 auto",
             }}
           >
-            {LEADERS.map(({ name, role, initial }) => (
-              <div key={name} style={{ textAlign: "center" }}>
+            {LEADERS.map(({ name, role, initial, bio }) => (
+              <div
+                key={name}
+                style={{
+                  textAlign: "center",
+                  background: "#fff",
+                  border: "1px solid var(--border)",
+                  borderRadius: 14,
+                  padding: "2.25rem 1.75rem",
+                  boxShadow: "0 4px 20px rgba(15,30,74,0.05)",
+                }}
+              >
                 <div
                   style={{
                     width: 90,
@@ -274,6 +416,7 @@ export default function AboutPage() {
                     alignItems: "center",
                     justifyContent: "center",
                     margin: "0 auto 1rem",
+                    border: "3px solid var(--gold)",
                   }}
                 >
                   {initial}
@@ -287,8 +430,24 @@ export default function AboutPage() {
                 >
                   {name}
                 </h4>
-                <p style={{ fontSize: "0.85rem", color: "var(--text-light)" }}>
+                <p
+                  style={{
+                    fontSize: "0.85rem",
+                    color: "var(--gold)",
+                    fontWeight: 600,
+                    marginBottom: "0.75rem",
+                  }}
+                >
                   {role}
+                </p>
+                <p
+                  style={{
+                    fontSize: "0.85rem",
+                    color: "var(--grey-600)",
+                    lineHeight: 1.7,
+                  }}
+                >
+                  {bio}
                 </p>
               </div>
             ))}
