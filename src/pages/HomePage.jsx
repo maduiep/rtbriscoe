@@ -108,7 +108,7 @@ const PROCESS = [
   {
     n: "04",
     title: "After-Sales Support",
-    img: "https://images.unsplash.com/photo-1581092580497-de400765c5cd?auto=format&fit=crop&w=900&q=80",
+    img: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80",
     alt: "Engineer carrying out technical support",
     cue: "People you can call anytime",
     eta: "24/7 emergency support",
@@ -640,7 +640,13 @@ export default function HomePage() {
       </section>
 
       {/* ━━━━ HOW WE WORK ━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="section" style={{ background: "var(--navy)" }}>
+      <section
+        className="section"
+        style={{
+          background:
+            "linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%)",
+        }}
+      >
         <div className="container">
           <span className="sec-tag sec-tag--white">How We Work</span>
           <h2
@@ -656,9 +662,9 @@ export default function HomePage() {
           </h2>
           <p
             style={{
-              fontSize: "0.96rem",
-              color: "rgba(255,255,255,0.72)",
-              lineHeight: 1.8,
+              fontSize: "clamp(1rem, 1.3vw, 1.08rem)",
+              color: "rgba(255,255,255,0.82)",
+              lineHeight: 1.85,
               margin: "0 0 2rem",
               maxWidth: 760,
             }}
@@ -671,7 +677,7 @@ export default function HomePage() {
               display: "grid",
               gridTemplateColumns:
                 "repeat(auto-fit, minmax(min(100%,255px),1fr))",
-              gap: "1rem",
+              gap: "1.35rem",
             }}
           >
             {PROCESS.map(({ n, title, desc, img, alt, cue, eta }, i) => (
@@ -679,23 +685,30 @@ export default function HomePage() {
                 key={n}
                 variants={fadeUp}
                 initial="hidden"
-                whileInView="show"
+                whileInView="visible"
                 viewport={viewport}
                 transition={{ duration: 0.45, delay: i * 0.06 }}
+                whileHover={{
+                  y: -8,
+                  borderColor: "rgba(201,146,10,0.7)",
+                  boxShadow: "0 22px 46px rgba(6,12,28,0.36)",
+                }}
                 style={{
-                  background: "rgba(255,255,255,0.04)",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  background: "linear-gradient(180deg, #ffffff 0%, #f5f8ff 100%)",
+                  border: "1px solid rgba(255,255,255,0.28)",
                   borderRadius: 12,
                   overflow: "hidden",
                   display: "flex",
                   flexDirection: "column",
                   minHeight: 390,
+                  boxShadow: "0 14px 32px rgba(6,12,28,0.28)",
                 }}
               >
+                <div style={{ height: 3, background: "var(--gold)" }} />
                 <div
                   style={{
                     position: "relative",
-                    height: 170,
+                    height: 180,
                     overflow: "hidden",
                   }}
                 >
@@ -714,7 +727,7 @@ export default function HomePage() {
                       position: "absolute",
                       inset: 0,
                       background:
-                        "linear-gradient(to top, rgba(10,18,40,0.72), rgba(10,18,40,0.1))",
+                        "linear-gradient(to top, rgba(8,16,36,0.52), rgba(8,16,36,0.12))",
                     }}
                   />
                   <div
@@ -725,8 +738,8 @@ export default function HomePage() {
                       width: 40,
                       height: 40,
                       borderRadius: "50%",
-                      border: "1px solid rgba(201,146,10,0.9)",
-                      background: "rgba(10,18,40,0.6)",
+                      border: "1px solid rgba(10,18,40,0.1)",
+                      background: "rgba(255,255,255,0.92)",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -736,7 +749,7 @@ export default function HomePage() {
                       style={{
                         fontSize: "0.68rem",
                         fontWeight: 700,
-                        color: "var(--gold)",
+                        color: "var(--navy-dark)",
                       }}
                     >
                       {n}
@@ -751,11 +764,11 @@ export default function HomePage() {
                       alignItems: "center",
                       padding: "0.2rem 0.55rem",
                       borderRadius: 999,
-                      background: "rgba(201,146,10,0.15)",
-                      color: "var(--gold)",
-                      fontSize: "0.68rem",
+                      background: "rgba(201,146,10,0.18)",
+                      color: "var(--navy-dark)",
+                      fontSize: "0.72rem",
                       fontWeight: 700,
-                      letterSpacing: "0.04em",
+                      letterSpacing: "0.06em",
                       textTransform: "uppercase",
                       marginBottom: "0.75rem",
                     }}
@@ -764,36 +777,52 @@ export default function HomePage() {
                   </div>
                   <h3
                     style={{
-                      fontSize: "1.02rem",
-                      fontWeight: 600,
-                      color: "#fff",
+                      fontSize: "clamp(1.08rem, 1.7vw, 1.2rem)",
+                      fontWeight: 700,
+                      color: "var(--navy-dark)",
                       marginBottom: "0.5rem",
-                      lineHeight: 1.35,
+                      lineHeight: 1.32,
+                      letterSpacing: "-0.01em",
                     }}
                   >
                     {title}
                   </h3>
                   <p
                     style={{
-                      fontSize: "0.8rem",
-                      color: "rgba(201,146,10,0.95)",
+                      fontSize: "0.9rem",
+                      color: "var(--gold-dark)",
                       fontWeight: 600,
-                      marginBottom: "0.55rem",
-                      lineHeight: 1.6,
+                      marginBottom: "0.6rem",
+                      lineHeight: 1.55,
                     }}
                   >
                     {cue}
                   </p>
                   <p
                     style={{
-                      fontSize: "0.86rem",
-                      color: "rgba(255,255,255,0.72)",
-                      lineHeight: 1.72,
+                      fontSize: "0.95rem",
+                      color: "var(--grey-700)",
+                      lineHeight: 1.78,
                       margin: 0,
                     }}
                   >
                     {desc}
                   </p>
+
+                  <div
+                    style={{
+                      marginTop: "0.95rem",
+                      paddingTop: "0.8rem",
+                      borderTop: "1px solid rgba(15,30,74,0.12)",
+                      fontSize: "0.76rem",
+                      fontWeight: 700,
+                      color: "var(--navy)",
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    Step {n} of 04
+                  </div>
                 </div>
               </MotionDiv>
             ))}
