@@ -3,6 +3,7 @@ import {
   Routes,
   Route,
   useLocation,
+  Navigate,
 } from "react-router-dom";
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -31,6 +32,12 @@ function ScrollTop() {
     window.scrollTo(0, 0);
   }, [pathname]);
   return null;
+}
+
+/* Account area is restricted — only authenticated admins may view it */
+function RequireAdmin({ children }) {
+  const authed = sessionStorage.getItem("rtb_admin") === "1";
+  return authed ? children : <Navigate to="/rtb-staff-portal" replace />;
 }
 
 /* NAV_HEIGHT is 68px — used to offset fixed navbar across all pages */
@@ -66,8 +73,16 @@ function AnimatedRoutes() {
           <Route path="/payment" element={<PaymentPage />} />
           <Route path="/booking" element={<BookingPage />} />
           <Route path="/products" element={<ProductsPage />} />
-          <Route path="/admin" element={<AdminPage />} />
-          <Route path="/account" element={<AccountPage />} />
+          <Route path="/rtb-staff-portal" element={<AdminPage />} />
+          <Route path="/admin" element={<Navigate to="/" replace />} />
+          <Route
+            path="/account"
+            element={
+              <RequireAdmin>
+                <AccountPage />
+              </RequireAdmin>
+            }
+          />
         </Routes>
       </motion.div>
     </AnimatePresence>

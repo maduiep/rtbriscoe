@@ -61,7 +61,9 @@ export default function AdminPage() {
   const [authed, setAuthed] = useState(
     () => sessionStorage.getItem("rtb_admin") === "1",
   );
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState("");
   const [tab, setTab] = useState("Dashboard");
   const [bookings, setBookings] = useState([]);
@@ -103,126 +105,404 @@ export default function AdminPage() {
     setEnquiries(getEnquiries());
   };
 
-  /* ── Login screen ── */
+  /* ── Login screen — split-panel design ── */
   if (!authed) {
     return (
       <div
         style={{
           minHeight: "100vh",
-          background: "var(--navy-dark)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))",
+          background: "#fff",
         }}
       >
+        {/* ── Left branded panel ── */}
         <div
           style={{
-            background: "#fff",
-            borderRadius: 16,
-            padding: "3rem 2.5rem",
-            width: "100%",
-            maxWidth: 400,
-            boxShadow: "0 24px 60px rgba(0,0,0,0.3)",
+            background:
+              "linear-gradient(160deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-mid) 100%)",
+            color: "#fff",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            padding: "3rem",
+            position: "relative",
+            overflow: "hidden",
           }}
         >
-          <div style={{ textAlign: "center", marginBottom: "2rem" }}>
+          {/* Decorative circles */}
+          <div
+            style={{
+              position: "absolute",
+              top: "-80px",
+              right: "-80px",
+              width: 260,
+              height: 260,
+              borderRadius: "50%",
+              background: "rgba(255,255,255,0.05)",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              bottom: "-60px",
+              left: "-60px",
+              width: 220,
+              height: 220,
+              borderRadius: "50%",
+              background: "rgba(201,146,10,0.12)",
+            }}
+          />
+
+          {/* Brand */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "0.6rem",
+              position: "relative",
+            }}
+          >
             <div
               style={{
-                width: 56,
-                height: 56,
-                background: "var(--navy)",
-                borderRadius: 12,
-                margin: "0 auto 1rem",
+                width: 40,
+                height: 40,
+                borderRadius: 10,
+                background: "var(--gold)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "1.5rem",
+                fontWeight: 800,
+                fontSize: "1.1rem",
+                color: "var(--navy-dark)",
               }}
             >
-              🔒
+              RT
             </div>
-            <h1
-              style={{
-                fontSize: "1.25rem",
-                fontWeight: 700,
-                color: "var(--navy)",
-                marginBottom: "0.25rem",
-              }}
-            >
-              Admin Dashboard
-            </h1>
-            <p style={{ fontSize: "0.875rem", color: "var(--grey-400)" }}>
-              R.T. Briscoe Group — Restricted Access
-            </p>
+            <span style={{ fontWeight: 700, fontSize: "1.05rem" }}>
+              Briscoe Staff Portal
+            </span>
           </div>
-          {authError && (
+
+          {/* Middle highlight card */}
+          <div style={{ position: "relative", maxWidth: 480 }}>
             <div
               style={{
-                background: "#fef2f2",
-                border: "1px solid #fca5a5",
-                borderRadius: 8,
-                padding: "0.75rem",
-                color: "#dc2626",
-                fontSize: "0.875rem",
-                marginBottom: "1rem",
+                background: "rgba(255,255,255,0.07)",
+                border: "1px solid rgba(255,255,255,0.12)",
+                borderRadius: 14,
+                padding: "1.75rem",
+                backdropFilter: "blur(6px)",
+                marginBottom: "2.5rem",
               }}
             >
-              ⚠ {authError}
-            </div>
-          )}
-          <form onSubmit={handleLogin}>
-            <label
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "0.4rem",
-                marginBottom: "1.5rem",
-              }}
-            >
-              <span
+              <div
                 style={{
-                  fontSize: "0.82rem",
-                  fontWeight: 600,
-                  color: "var(--navy)",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.5rem",
+                  marginBottom: "0.9rem",
                 }}
               >
-                Admin Password
-              </span>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter password"
+                <span
+                  style={{
+                    width: 8,
+                    height: 8,
+                    borderRadius: "50%",
+                    background: "var(--gold)",
+                  }}
+                />
+                <span
+                  style={{
+                    fontSize: "0.72rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.12em",
+                    textTransform: "uppercase",
+                    color: "var(--gold)",
+                  }}
+                >
+                  Operations Snapshot
+                </span>
+              </div>
+              <p
                 style={{
-                  padding: "0.85rem",
-                  border: "1px solid var(--grey-200)",
-                  borderRadius: 8,
-                  fontSize: "0.9rem",
-                  outline: "none",
+                  fontSize: "0.98rem",
+                  fontWeight: 600,
+                  lineHeight: 1.7,
+                  marginBottom: "0.75rem",
                 }}
-                onFocus={(e) => (e.target.style.borderColor = "var(--navy)")}
-                onBlur={(e) => (e.target.style.borderColor = "var(--grey-200)")}
-              />
-            </label>
-            <button
-              type="submit"
-              className="btn btn--primary"
-              style={{ width: "100%", justifyContent: "center" }}
+              >
+                “Manage bookings, transactions, enquiries and customers — all
+                from one dashboard.”
+              </p>
+              <span
+                style={{ fontSize: "0.78rem", color: "rgba(255,255,255,0.55)" }}
+              >
+                — RT Briscoe Management Suite
+              </span>
+            </div>
+
+            <h2
+              style={{
+                fontSize: "clamp(1.6rem, 2.6vw, 2.2rem)",
+                fontWeight: 800,
+                lineHeight: 1.2,
+                marginBottom: "0.75rem",
+              }}
             >
-              Log In →
-            </button>
-          </form>
-          <p
+              Engineering Nigeria's future,
+              <br />
+              <span style={{ color: "var(--gold)" }}>since 1957.</span>
+            </h2>
+            <p style={{ fontSize: "0.88rem", color: "rgba(255,255,255,0.6)" }}>
+              Trusted by 400,000+ customers across Nigeria and West Africa.
+            </p>
+          </div>
+
+          <span
             style={{
               fontSize: "0.75rem",
-              color: "var(--grey-300)",
-              textAlign: "center",
-              marginTop: "1.5rem",
+              color: "rgba(255,255,255,0.4)",
+              position: "relative",
             }}
           >
-            Contact your system administrator to obtain login credentials.
-          </p>
+            © {new Date().getFullYear()} R.T. Briscoe (Nigeria) Plc —
+            Authorised personnel only
+          </span>
+        </div>
+
+        {/* ── Right form panel ── */}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            padding: "2.5rem 3rem",
+          }}
+        >
+          <Link
+            to="/"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "0.5rem",
+              fontSize: "0.875rem",
+              fontWeight: 600,
+              color: "var(--grey-600)",
+              textDecoration: "none",
+              alignSelf: "flex-start",
+            }}
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            Back to home
+          </Link>
+
+          <div
+            style={{
+              flex: 1,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              maxWidth: 440,
+              width: "100%",
+              margin: "0 auto",
+            }}
+          >
+            <h1
+              style={{
+                fontSize: "2rem",
+                fontWeight: 800,
+                color: "var(--navy)",
+                marginBottom: "0.35rem",
+                letterSpacing: "-0.02em",
+              }}
+            >
+              Welcome back
+            </h1>
+            <p
+              style={{
+                fontSize: "0.9rem",
+                color: "var(--grey-400)",
+                marginBottom: "2.25rem",
+              }}
+            >
+              Sign in to the RT Briscoe admin dashboard
+            </p>
+
+            {authError && (
+              <div
+                style={{
+                  background: "#fef2f2",
+                  border: "1px solid #fca5a5",
+                  borderRadius: 8,
+                  padding: "0.75rem",
+                  color: "#dc2626",
+                  fontSize: "0.875rem",
+                  marginBottom: "1.25rem",
+                }}
+              >
+                ⚠ {authError}
+              </div>
+            )}
+
+            <form onSubmit={handleLogin}>
+              <label
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "0.45rem",
+                  marginBottom: "1.25rem",
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: "0.85rem",
+                    fontWeight: 700,
+                    color: "var(--navy)",
+                  }}
+                >
+                  Staff Email
+                </span>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="e.g. you@rtbriscoe.com"
+                  style={{
+                    padding: "0.9rem 1rem",
+                    border: "1px solid var(--grey-200)",
+                    borderRadius: 10,
+                    fontSize: "0.9rem",
+                    outline: "none",
+                  }}
+                  onFocus={(e) => (e.target.style.borderColor = "var(--navy)")}
+                  onBlur={(e) =>
+                    (e.target.style.borderColor = "var(--grey-200)")
+                  }
+                />
+              </label>
+
+              <label
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "0.45rem",
+                  marginBottom: "1.75rem",
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: "0.85rem",
+                    fontWeight: 700,
+                    color: "var(--navy)",
+                  }}
+                >
+                  Password
+                </span>
+                <div style={{ position: "relative" }}>
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Your password"
+                    style={{
+                      padding: "0.9rem 2.75rem 0.9rem 1rem",
+                      border: "1px solid var(--grey-200)",
+                      borderRadius: 10,
+                      fontSize: "0.9rem",
+                      outline: "none",
+                      width: "100%",
+                    }}
+                    onFocus={(e) =>
+                      (e.target.style.borderColor = "var(--navy)")
+                    }
+                    onBlur={(e) =>
+                      (e.target.style.borderColor = "var(--grey-200)")
+                    }
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
+                    style={{
+                      position: "absolute",
+                      right: "0.75rem",
+                      top: "50%",
+                      transform: "translateY(-50%)",
+                      background: "none",
+                      border: "none",
+                      cursor: "pointer",
+                      color: "var(--grey-400)",
+                      display: "flex",
+                    }}
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    >
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </label>
+
+              <button
+                type="submit"
+                style={{
+                  width: "100%",
+                  padding: "1rem",
+                  borderRadius: 12,
+                  border: "none",
+                  background: "var(--navy)",
+                  color: "#fff",
+                  fontSize: "0.95rem",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                  transition: "background 0.2s",
+                }}
+                onMouseEnter={(e) =>
+                  (e.currentTarget.style.background = "var(--navy-dark)")
+                }
+                onMouseLeave={(e) =>
+                  (e.currentTarget.style.background = "var(--navy)")
+                }
+              >
+                Sign In
+              </button>
+            </form>
+
+            <p
+              style={{
+                fontSize: "0.78rem",
+                color: "var(--grey-300)",
+                textAlign: "center",
+                marginTop: "1.75rem",
+              }}
+            >
+              Restricted access — contact your system administrator to obtain
+              login credentials.
+            </p>
+          </div>
         </div>
       </div>
     );

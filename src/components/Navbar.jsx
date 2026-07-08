@@ -126,7 +126,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileBizOpen, setMobileBizOpen] = useState(false);
   const { pathname } = useLocation();
-  const dropRef = useRef(null);
+  const dropRefs = useRef({});
 
   /* Scroll listener */
   useEffect(() => {
@@ -145,8 +145,10 @@ export default function Navbar() {
   /* Close dropdown on outside click */
   useEffect(() => {
     const fn = (e) => {
-      if (dropRef.current && !dropRef.current.contains(e.target))
-        setDropOpen(null);
+      const insideAny = Object.values(dropRefs.current).some(
+        (el) => el && el.contains(e.target),
+      );
+      if (!insideAny) setDropOpen(null);
     };
     document.addEventListener("mousedown", fn);
     return () => document.removeEventListener("mousedown", fn);
@@ -228,7 +230,7 @@ export default function Navbar() {
                 /* Dropdown trigger (Businesses or Products) */
                 <div
                   key={dropdown}
-                  ref={dropRef}
+                  ref={(el) => (dropRefs.current[dropdown] = el)}
                   style={{ position: "relative" }}
                 >
                   <button
@@ -294,7 +296,6 @@ export default function Navbar() {
                           position: "absolute",
                           top: -8,
                           left: "50%",
-                          transform: "translateX(-50%)",
                           width: 14,
                           height: 14,
                           background: "#fff",
@@ -335,7 +336,6 @@ export default function Navbar() {
                             key={bTo}
                             to={bTo}
                             onClick={() => setDropOpen(null)}
-                            onClick={() => setDropOpen(false)}
                             style={{
                               display: "flex",
                               gap: "0.75rem",
@@ -530,37 +530,6 @@ export default function Navbar() {
               }}
             >
               Pay Invoice
-            </Link>
-            <Link
-              to="/account"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.3rem",
-                padding: "0.4rem 0.75rem",
-                borderRadius: 6,
-                background: transparent
-                  ? "rgba(255,255,255,0.1)"
-                  : "var(--grey-100)",
-                color: transparent ? "#fff" : "var(--navy)",
-                fontSize: "0.82rem",
-                fontWeight: 600,
-                textDecoration: "none",
-              }}
-            >
-              <svg
-                width="13"
-                height="13"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              >
-                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
-                <circle cx="12" cy="7" r="4" />
-              </svg>
-              My Account
             </Link>
             <Link
               to="/contact"

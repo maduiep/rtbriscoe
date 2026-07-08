@@ -877,11 +877,11 @@ export default function PaymentPage() {
                   🖨 Print Receipt
                 </button>
                 <Link
-                  to="/account"
+                  to="/"
                   className="btn btn--outline"
                   style={{ flex: 1, justifyContent: "center" }}
                 >
-                  View Transaction History
+                  Back to Home
                 </Link>
               </div>
             </div>
