@@ -251,7 +251,7 @@ export default function AboutPage() {
                 alignItems: "stretch",
               }}
             >
-              {/* Text — right */}
+              {/* Text — left */}
               <div
                 style={{
                   padding: "3rem clamp(2rem, 4vw, 3.5rem)",
@@ -259,7 +259,7 @@ export default function AboutPage() {
                   flexDirection: "column",
                   justifyContent: "center",
                   gap: "1rem",
-                  order: 2,
+                  order: 1,
                 }}
               >
                 <h3
@@ -293,12 +293,12 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              {/* Image — left */}
+              {/* Image — right */}
               <div
                 style={{
                   height: "clamp(240px, 26vw, 320px)",
                   overflow: "hidden",
-                  order: 1,
+                  order: 2,
                 }}
               >
                 <img

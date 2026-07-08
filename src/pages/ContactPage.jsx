@@ -477,7 +477,9 @@ export default function ContactPage() {
                 padding: "1.5rem",
               }}
             >
-              <h4 style={{ fontWeight: 700, marginBottom: "1rem" }}>
+              <h4
+                style={{ fontWeight: 700, marginBottom: "1rem", color: "#fff" }}
+              >
                 Emergency & After-Hours Service
               </h4>
               <p
@@ -485,6 +487,7 @@ export default function ContactPage() {
                   fontSize: "0.88rem",
                   opacity: 0.72,
                   marginBottom: "0.75rem",
+                  color: "#fff",
                 }}
               >
                 For urgent equipment breakdowns or emergency service calls:
@@ -504,6 +507,7 @@ export default function ContactPage() {
                   fontSize: "0.78rem",
                   opacity: 0.55,
                   marginTop: "0.35rem",
+                  color: "#fff",
                 }}
               >
                 Available 24/7 for clients with active service contracts
