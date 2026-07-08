@@ -160,16 +160,20 @@ export default function AboutPage() {
               margin: "0 auto 3.5rem",
             }}
           >
-            <span className="sec-tag" style={{ justifyContent: "center" }}>Our History</span>
-            <h2 className="sec-title" style={{ textAlign: "center" }}>A Legacy Built Over Decades</h2>
+            <span className="sec-tag" style={{ justifyContent: "center" }}>
+              Our History
+            </span>
+            <h2 className="sec-title" style={{ textAlign: "center" }}>
+              A Legacy Built Over Decades
+            </h2>
             <div className="divider divider--center" />
           </div>
-          
+
           <div
-            style={{ 
-              display: "grid", 
-              gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", 
-              gap: "2rem" 
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+              gap: "2rem",
             }}
           >
             {MILESTONES.map(({ year, text }, i) => (
@@ -183,44 +187,52 @@ export default function AboutPage() {
                   position: "relative",
                   boxShadow: "0 4px 20px rgba(15,30,74,0.04)",
                   transition: "transform 0.3s ease, box-shadow 0.3s ease",
-                  overflow: "hidden"
+                  overflow: "hidden",
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = "translateY(-5px)";
-                  e.currentTarget.style.boxShadow = "0 12px 32px rgba(15,30,74,0.08)";
+                  e.currentTarget.style.boxShadow =
+                    "0 12px 32px rgba(15,30,74,0.08)";
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = "translateY(0)";
-                  e.currentTarget.style.boxShadow = "0 4px 20px rgba(15,30,74,0.04)";
+                  e.currentTarget.style.boxShadow =
+                    "0 4px 20px rgba(15,30,74,0.04)";
                 }}
               >
                 {/* Year Accent Mark */}
-                <div style={{
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: 4,
-                  background: "var(--navy)"
-                }} />
-                
-                <h3 style={{
-                  fontSize: "2.5rem",
-                  fontWeight: 800,
-                  color: "var(--gold)",
-                  opacity: 0.8,
-                  marginBottom: "1rem",
-                  lineHeight: 1
-                }}>
+                <div
+                  style={{
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: 4,
+                    background: "var(--navy)",
+                  }}
+                />
+
+                <h3
+                  style={{
+                    fontSize: "2.5rem",
+                    fontWeight: 800,
+                    color: "var(--gold)",
+                    opacity: 0.8,
+                    marginBottom: "1rem",
+                    lineHeight: 1,
+                  }}
+                >
                   {year}
                 </h3>
-                
-                <p style={{
-                  fontSize: "0.95rem",
-                  color: "var(--grey-600)",
-                  lineHeight: 1.7,
-                  margin: 0
-                }}>
+
+                <p
+                  style={{
+                    fontSize: "0.95rem",
+                    color: "var(--grey-600)",
+                    lineHeight: 1.7,
+                    margin: 0,
+                  }}
+                >
                   {text}
                 </p>
               </div>
