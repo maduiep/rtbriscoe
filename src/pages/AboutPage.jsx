@@ -236,7 +236,7 @@ export default function AboutPage() {
               color: "var(--navy)",
               text: "Integrity. Excellence. Partnership. Innovation. Safety. Every decision we make is guided by these five core values that have defined R.T. Briscoe since 1957.",
             },
-          ].map(({ icon, title, color, text }) => (
+          ].map(({ icon, title, color, text }, i) => (
             <div
               key={title}
               style={{
@@ -251,7 +251,7 @@ export default function AboutPage() {
                 alignItems: "stretch",
               }}
             >
-              {/* Text — left */}
+              {/* Text — alternates sides */}
               <div
                 style={{
                   padding: "3rem clamp(2rem, 4vw, 3.5rem)",
@@ -259,7 +259,7 @@ export default function AboutPage() {
                   flexDirection: "column",
                   justifyContent: "center",
                   gap: "1rem",
-                  order: 1,
+                  order: i % 2 === 0 ? 1 : 2,
                 }}
               >
                 <h3
@@ -293,12 +293,12 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              {/* Image — right */}
+              {/* Image — alternates sides */}
               <div
                 style={{
                   height: "clamp(240px, 26vw, 320px)",
                   overflow: "hidden",
-                  order: 2,
+                  order: i % 2 === 0 ? 2 : 1,
                 }}
               >
                 <img
