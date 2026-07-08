@@ -5,6 +5,7 @@ import {
   useLocation,
 } from "react-router-dom";
 import { useEffect } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
@@ -35,6 +36,44 @@ function ScrollTop() {
 /* NAV_HEIGHT is 68px — used to offset fixed navbar across all pages */
 export const NAV_HEIGHT = 68;
 
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={location.pathname}
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -12 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <Routes location={location}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/businesses" element={<BusinessesPage />} />
+          <Route path="/motors" element={<MotorsPage />} />
+          <Route path="/material-handling" element={<MaterialHandlingPage />} />
+          <Route
+            path="/technical-services"
+            element={<TechnicalServicesPage />}
+          />
+          <Route path="/properties" element={<PropertiesPage />} />
+          <Route path="/sustainability" element={<SustainabilityPage />} />
+          <Route path="/news" element={<NewsPage />} />
+          <Route path="/investors" element={<InvestorPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/payment" element={<PaymentPage />} />
+          <Route path="/booking" element={<BookingPage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/account" element={<AccountPage />} />
+        </Routes>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
 export default function App() {
   return (
     <Router>
@@ -63,27 +102,7 @@ export default function App() {
         Skip to main content
       </a>
       <main id="main-content" style={{ flex: 1 }} tabIndex={-1}>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/businesses" element={<BusinessesPage />} />
-          <Route path="/motors" element={<MotorsPage />} />
-          <Route path="/material-handling" element={<MaterialHandlingPage />} />
-          <Route
-            path="/technical-services"
-            element={<TechnicalServicesPage />}
-          />
-          <Route path="/properties" element={<PropertiesPage />} />
-          <Route path="/sustainability" element={<SustainabilityPage />} />
-          <Route path="/news" element={<NewsPage />} />
-          <Route path="/investors" element={<InvestorPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/payment" element={<PaymentPage />} />
-          <Route path="/booking" element={<BookingPage />} />
-          <Route path="/products" element={<ProductsPage />} />
-          <Route path="/admin" element={<AdminPage />} />
-          <Route path="/account" element={<AccountPage />} />
-        </Routes>
+        <AnimatedRoutes />
       </main>
       <Footer />
     </Router>

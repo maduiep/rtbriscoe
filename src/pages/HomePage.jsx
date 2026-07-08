@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import HeroSection from "../components/HeroSection";
 import StatsSection from "../components/StatsSection";
 import NewsSection from "../components/NewsSection";
+import { fadeUp, stagger, viewport } from "../utils/motion";
 
 /* Carefully chosen Unsplash images — industrial/Nigerian business */
 const IMGS = {
@@ -97,6 +99,9 @@ const PROCESS = [
     desc: "Ongoing maintenance, genuine spare parts and 24/7 emergency breakdown response.",
   },
 ];
+
+const MotionLink = motion(Link);
+const MotionDiv = motion.div;
 
 export default function HomePage() {
   return (
@@ -342,18 +347,25 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div
+          <MotionDiv
             style={{
               display: "grid",
               gridTemplateColumns:
                 "repeat(auto-fit, minmax(min(100%,280px),1fr))",
               gap: "1.25rem",
             }}
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
           >
             {UNITS.map((u) => (
-              <Link
+              <MotionLink
                 key={u.to}
                 to={u.to}
+                variants={fadeUp}
+                whileHover={{ y: -6, boxShadow: "0 16px 48px rgba(15,30,74,0.22)" }}
+                whileTap={{ scale: 0.99 }}
                 style={{
                   textDecoration: "none",
                   display: "block",
@@ -362,17 +374,6 @@ export default function HomePage() {
                   borderRadius: 6,
                   overflow: "hidden",
                   boxShadow: "0 4px 20px rgba(15,30,74,0.12)",
-                  transition: "transform 0.3s ease, box-shadow 0.3s ease",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = "translateY(-6px)";
-                  e.currentTarget.style.boxShadow =
-                    "0 16px 48px rgba(15,30,74,0.22)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = "translateY(0)";
-                  e.currentTarget.style.boxShadow =
-                    "0 4px 20px rgba(15,30,74,0.12)";
                 }}
               >
                 {/* Photo */}
@@ -476,9 +477,9 @@ export default function HomePage() {
                     </svg>
                   </span>
                 </div>
-              </Link>
+              </MotionLink>
             ))}
-          </div>
+          </MotionDiv>
         </div>
       </section>
 
@@ -503,12 +504,16 @@ export default function HomePage() {
               What Would You Like to Do?
             </h2>
           </div>
-          <div
+          <MotionDiv
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(2, 1fr)",
               gap: "1.25rem",
             }}
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
           >
             {[
               {
@@ -544,9 +549,12 @@ export default function HomePage() {
                 cta: "Sign In",
               },
             ].map(({ img, label, desc, to, cta }) => (
-              <Link
+              <MotionLink
                 key={to}
                 to={to}
+                variants={fadeUp}
+                whileHover={{ y: -6, boxShadow: "0 16px 48px rgba(15,30,74,0.22)" }}
+                whileTap={{ scale: 0.99 }}
                 style={{
                   position: "relative",
                   height: 240,
@@ -555,17 +563,6 @@ export default function HomePage() {
                   display: "block",
                   textDecoration: "none",
                   boxShadow: "0 4px 20px rgba(15,30,74,0.12)",
-                  transition: "transform 0.3s ease, box-shadow 0.3s ease",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = "translateY(-6px)";
-                  e.currentTarget.style.boxShadow =
-                    "0 16px 48px rgba(15,30,74,0.22)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = "translateY(0)";
-                  e.currentTarget.style.boxShadow =
-                    "0 4px 20px rgba(15,30,74,0.12)";
                 }}
               >
                 {/* Background photo */}
@@ -655,9 +652,9 @@ export default function HomePage() {
                     {cta} →
                   </span>
                 </div>
-              </Link>
+              </MotionLink>
             ))}
-          </div>
+          </MotionDiv>
         </div>
       </section>
 
@@ -676,33 +673,28 @@ export default function HomePage() {
           >
             Four Reasons Nigeria Trusts RT Briscoe
           </h2>
-          <div
+          <MotionDiv
             style={{
               display: "grid",
               gridTemplateColumns:
                 "repeat(auto-fit, minmax(min(100%,220px),1fr))",
               gap: "1.25rem",
             }}
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
           >
             {WHY.map(({ n, label, img, desc }) => (
-              <div
+              <MotionDiv
                 key={n}
+                variants={fadeUp}
+                whileHover={{ y: -4, boxShadow: "0 12px 32px rgba(15,30,74,0.12)" }}
                 style={{
                   background: "#fff",
                   borderRadius: 6,
                   overflow: "hidden",
                   boxShadow: "0 2px 12px rgba(15,30,74,0.06)",
-                  transition: "transform 0.25s, box-shadow 0.25s",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = "translateY(-4px)";
-                  e.currentTarget.style.boxShadow =
-                    "0 12px 32px rgba(15,30,74,0.12)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = "translateY(0)";
-                  e.currentTarget.style.boxShadow =
-                    "0 2px 12px rgba(15,30,74,0.06)";
                 }}
               >
                 {/* Photo header */}
@@ -785,9 +777,9 @@ export default function HomePage() {
                     {desc}
                   </p>
                 </div>
-              </div>
+              </MotionDiv>
             ))}
-          </div>
+          </MotionDiv>
         </div>
       </section>
 
