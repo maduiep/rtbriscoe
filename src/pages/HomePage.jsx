@@ -3,14 +3,14 @@ import { motion } from "framer-motion";
 import HeroSection from "../components/HeroSection";
 import StatsSection from "../components/StatsSection";
 import NewsSection from "../components/NewsSection";
+import { IMG } from "../constants/images";
 import { fadeUp, stagger, viewport } from "../utils/motion";
 
 /* Carefully chosen Unsplash images — industrial/Nigerian business */
 const IMGS = {
   about:
     "https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&fit=crop&w=900&q=80",
-  motors:
-    "https://source.unsplash.com/1400x900/?toyota,land-cruiser,dealership",
+  motors: IMG.heroMotors,
   mhe: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80",
   elgi: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80",
   properties:
