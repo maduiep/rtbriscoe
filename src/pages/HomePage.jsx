@@ -10,7 +10,7 @@ const IMGS = {
   about:
     "https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&fit=crop&w=900&q=80",
   motors:
-    "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=700&q=80",
+    "https://source.unsplash.com/1400x900/?toyota,land-cruiser,dealership",
   mhe: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80",
   elgi: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80",
   properties:
@@ -397,7 +397,7 @@ export default function HomePage() {
                     position: "absolute",
                     inset: 0,
                     background:
-                      "linear-gradient(to top, rgba(10,18,40,0.92) 0%, rgba(10,18,40,0.55) 50%, rgba(10,18,40,0.15) 100%)",
+                      "linear-gradient(to top, rgba(6,12,28,0.97) 0%, rgba(8,15,34,0.78) 52%, rgba(8,15,34,0.42) 100%)",
                   }}
                 />
                 {/* Gold top accent */}
@@ -419,6 +419,8 @@ export default function HomePage() {
                     left: 0,
                     right: 0,
                     padding: "1.5rem",
+                    background:
+                      "linear-gradient(to top, rgba(6,12,28,0.92) 0%, rgba(6,12,28,0.48) 55%, rgba(6,12,28,0) 100%)",
                   }}
                 >
                   <span
@@ -430,6 +432,7 @@ export default function HomePage() {
                       color: "var(--gold)",
                       display: "block",
                       marginBottom: "0.35rem",
+                      textShadow: "0 2px 8px rgba(0,0,0,0.55)",
                     }}
                   >
                     {u.tag}
@@ -441,6 +444,7 @@ export default function HomePage() {
                       color: "#fff",
                       marginBottom: "0.5rem",
                       lineHeight: 1.25,
+                      textShadow: "0 2px 10px rgba(0,0,0,0.55)",
                     }}
                   >
                     {u.title}
@@ -448,9 +452,10 @@ export default function HomePage() {
                   <p
                     style={{
                       fontSize: "0.82rem",
-                      color: "rgba(255,255,255,0.72)",
+                      color: "rgba(255,255,255,0.9)",
                       lineHeight: 1.6,
                       marginBottom: "1rem",
+                      textShadow: "0 1px 8px rgba(0,0,0,0.5)",
                     }}
                   >
                     {u.desc}
@@ -463,6 +468,7 @@ export default function HomePage() {
                       fontSize: "0.8rem",
                       fontWeight: 700,
                       color: "var(--gold)",
+                      textShadow: "0 2px 8px rgba(0,0,0,0.55)",
                     }}
                   >
                     Explore
@@ -488,181 +494,6 @@ export default function HomePage() {
 
       {/* ━━━━ STATS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <StatsSection />
-
-      {/* ━━━━ QUICK LINKS — Photo cards, centered content ━ */}
-      <section style={{ background: "var(--grey-50)", padding: "4rem 0" }}>
-        <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
-            <span className="sec-tag" style={{ justifyContent: "center" }}>
-              Quick Access
-            </span>
-            <h2
-              style={{
-                fontSize: "clamp(1.375rem, 2.5vw, 2rem)",
-                fontWeight: 600,
-                color: "var(--navy)",
-                marginTop: "0.5rem",
-              }}
-            >
-              What Would You Like to Do?
-            </h2>
-          </div>
-          <MotionDiv
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(2, 1fr)",
-              gap: "1.25rem",
-            }}
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewport}
-          >
-            {[
-              {
-                // Fleet of Toyota vehicles (relevant to Briscoe Motors)
-                img: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=600&q=80",
-                label: "Products Catalogue",
-                desc: "Browse Toyota vehicles, forklifts, MHE & ELGi compressors",
-                to: "/products",
-                cta: "Browse Products",
-              },
-              {
-                // Clear shot of credit card and point of service / payment terminal
-                img: "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=600&q=80",
-                label: "Pay Invoice Online",
-                desc: "Securely pay for products, services and invoices via Paystack",
-                to: "/payment",
-                cta: "Make Payment",
-              },
-              {
-                // Close up of hands scheduling using a calendar app/diary
-                img: "https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=600&q=80",
-                label: "Book Appointment",
-                desc: "Schedule a service, consultation or product demonstration",
-                to: "/booking",
-                cta: "Book Now",
-              },
-              {
-                // Customer logging in / accessing secure portal on device
-                img: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=600&q=80",
-                label: "My Account",
-                desc: "View your bookings, transactions and download receipts",
-                to: "/account",
-                cta: "Sign In",
-              },
-            ].map(({ img, label, desc, to, cta }) => (
-              <MotionLink
-                key={to}
-                to={to}
-                variants={fadeUp}
-                whileHover={{
-                  y: -6,
-                  boxShadow: "0 16px 48px rgba(15,30,74,0.22)",
-                }}
-                whileTap={{ scale: 0.99 }}
-                style={{
-                  position: "relative",
-                  height: 240,
-                  borderRadius: 10,
-                  overflow: "hidden",
-                  display: "block",
-                  textDecoration: "none",
-                  boxShadow: "0 4px 20px rgba(15,30,74,0.12)",
-                }}
-              >
-                {/* Background photo */}
-                <img
-                  src={img}
-                  alt={label}
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    display: "block",
-                  }}
-                />
-                {/* Navy gradient overlay */}
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    background:
-                      "linear-gradient(135deg, rgba(10,18,40,0.88) 0%, rgba(10,18,40,0.65) 60%, rgba(10,18,40,0.45) 100%)",
-                  }}
-                />
-                {/* Gold top bar */}
-                <div
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: 3,
-                    background: "var(--gold)",
-                  }}
-                />
-                {/* Centred content */}
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    textAlign: "center",
-                    padding: "1.75rem",
-                  }}
-                >
-                  <h3
-                    style={{
-                      fontSize: "1.125rem",
-                      fontWeight: 600,
-                      color: "#fff",
-                      marginBottom: "0.5rem",
-                      lineHeight: 1.3,
-                    }}
-                  >
-                    {label}
-                  </h3>
-                  <p
-                    style={{
-                      fontSize: "0.82rem",
-                      color: "rgba(255,255,255,0.72)",
-                      lineHeight: 1.6,
-                      marginBottom: "1.25rem",
-                      maxWidth: 260,
-                    }}
-                  >
-                    {desc}
-                  </p>
-                  <span
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "0.4rem",
-                      padding: "0.75rem 1.75rem",
-                      borderRadius: 6,
-                      background: "rgba(255,255,255,0.12)",
-                      border: "1px solid rgba(255,255,255,0.3)",
-                      fontSize: "0.9rem",
-                      fontWeight: 700,
-                      color: "#ffffff",
-                      backdropFilter: "blur(4px)",
-                      transition: "background 0.2s",
-                    }}
-                  >
-                    {cta} →
-                  </span>
-                </div>
-              </MotionLink>
-            ))}
-          </MotionDiv>
-        </div>
-      </section>
 
       {/* ━━━━ WHY CHOOSE BRISCOE ━━━━━━━━━━━━━━━━━━ */}
       <section className="section" style={{ background: "var(--grey-50)" }}>
