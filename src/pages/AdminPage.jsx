@@ -221,8 +221,7 @@ export default function AdminPage() {
               marginTop: "1.5rem",
             }}
           >
-            Default password: <code>briscoe2026</code> — change in{" "}
-            <code>src/config.js</code>
+            Contact your system administrator to obtain login credentials.
           </p>
         </div>
       </div>

@@ -106,8 +106,8 @@ export default function StatsSection() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-            gap: "0",
+            gridTemplateColumns: "repeat(3, 1fr)",
+            gap: "1rem",
           }}
         >
           {STATS.map(({ num, suffix, label, desc }, i) => (
@@ -116,11 +116,16 @@ export default function StatsSection() {
               style={{
                 padding: "2rem 1.5rem",
                 textAlign: "left",
-                borderRight:
-                  i < STATS.length - 1
-                    ? "1px solid rgba(255,255,255,0.07)"
-                    : "none",
-                borderBottom: "1px solid rgba(255,255,255,0.07)",
+                borderRadius: "8px",
+                transition: "all 0.2s ease-in-out",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = "rgba(255, 255, 255, 0.05)";
+                e.currentTarget.style.transform = "translateY(-4px)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "transparent";
+                e.currentTarget.style.transform = "translateY(0)";
               }}
             >
               <div
@@ -150,7 +155,7 @@ export default function StatsSection() {
               <div
                 style={{
                   fontSize: "0.8rem",
-                  color: "rgba(255,255,255,0.45)",
+                  color: "rgba(255,255,255,0.65)",
                   lineHeight: 1.6,
                 }}
               >

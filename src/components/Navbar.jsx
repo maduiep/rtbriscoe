@@ -61,10 +61,38 @@ const BUSINESSES = [
   },
 ];
 
+/* ─── Products for dropdown ──────────────────────────── */
+const PRODUCTS = [
+  {
+    to: "/motors",
+    icon: "🚙",
+    label: "Toyota Vehicles",
+    sub: "Cars, SUVs, Trucks & Buses",
+  },
+  {
+    to: "/material-handling",
+    icon: "🏗️",
+    label: "Forklifts & MHE",
+    sub: "Manitou & Logitrans",
+  },
+  {
+    to: "/technical-services",
+    icon: "🔧",
+    label: "Air Compressors",
+    sub: "ELGi industrial equipment",
+  },
+  {
+    to: "/properties",
+    icon: "🏘️",
+    label: "Properties",
+    sub: "Residential & Commercial",
+  },
+];
+
 const PRIMARY_NAV = [
   { to: "/about", label: "About" },
-  { to: "dropdown", label: "Businesses", dropdown: true },
-  { to: "/products", label: "Products" },
+  { to: "businesses-dropdown", label: "Businesses", dropdown: "businesses" },
+  { to: "products-dropdown", label: "Products", dropdown: "products" },
   { to: "/news", label: "News" },
   { to: "/investors", label: "Investors" },
 ];
@@ -94,7 +122,7 @@ function ChevronDown({ open }) {
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [dropOpen, setDropOpen] = useState(false);
+  const [dropOpen, setDropOpen] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileBizOpen, setMobileBizOpen] = useState(false);
   const { pathname } = useLocation();
@@ -111,14 +139,14 @@ export default function Navbar() {
   /* Close on route change */
   useEffect(() => {
     setMobileOpen(false);
-    setDropOpen(false);
+    setDropOpen(null);
   }, [pathname]);
 
   /* Close dropdown on outside click */
   useEffect(() => {
     const fn = (e) => {
       if (dropRef.current && !dropRef.current.contains(e.target))
-        setDropOpen(false);
+        setDropOpen(null);
     };
     document.addEventListener("mousedown", fn);
     return () => document.removeEventListener("mousedown", fn);
@@ -197,14 +225,16 @@ export default function Navbar() {
           >
             {PRIMARY_NAV.map(({ to, label, dropdown }) =>
               dropdown ? (
-                /* Businesses dropdown trigger */
+                /* Dropdown trigger (Businesses or Products) */
                 <div
-                  key="dropdown"
+                  key={dropdown}
                   ref={dropRef}
                   style={{ position: "relative" }}
                 >
                   <button
-                    onClick={() => setDropOpen((o) => !o)}
+                    onClick={() =>
+                      setDropOpen(dropOpen === dropdown ? null : dropdown)
+                    }
                     style={{
                       display: "flex",
                       alignItems: "center",
@@ -215,11 +245,12 @@ export default function Navbar() {
                       fontSize: "0.9rem",
                       fontWeight: 500,
                       cursor: "pointer",
-                      color: dropOpen
-                        ? transparent
-                          ? "#fff"
-                          : "#1F3172"
-                        : textColor,
+                      color:
+                        dropOpen === dropdown
+                          ? transparent
+                            ? "#fff"
+                            : "#1F3172"
+                          : textColor,
                       borderRadius: 8,
                       transition: "color 0.15s",
                     }}
@@ -227,19 +258,20 @@ export default function Navbar() {
                       (e.currentTarget.style.color = textHover)
                     }
                     onMouseLeave={(e) =>
-                      (e.currentTarget.style.color = dropOpen
-                        ? transparent
-                          ? "#fff"
-                          : "#1F3172"
-                        : textColor)
+                      (e.currentTarget.style.color =
+                        dropOpen === dropdown
+                          ? transparent
+                            ? "#fff"
+                            : "#1F3172"
+                          : textColor)
                     }
                   >
                     {label}
-                    <ChevronDown open={dropOpen} />
+                    <ChevronDown open={dropOpen === dropdown} />
                   </button>
 
                   {/* ── Mega Dropdown ── */}
-                  {dropOpen && (
+                  {dropOpen === dropdown && (
                     <div
                       style={{
                         position: "absolute",
@@ -283,7 +315,9 @@ export default function Navbar() {
                           padding: "0.25rem 0.5rem 0.75rem",
                         }}
                       >
-                        Our Business Units
+                        {dropdown === "businesses"
+                          ? "Our Business Units"
+                          : "Our Products"}
                       </p>
 
                       <div
@@ -293,67 +327,68 @@ export default function Navbar() {
                           gap: "0.5rem",
                         }}
                       >
-                        {BUSINESSES.map(
-                          ({ to: bTo, icon, label: bLabel, sub }) => (
-                            <Link
-                              key={bTo}
-                              to={bTo}
-                              onClick={() => setDropOpen(false)}
+                        {(dropdown === "businesses"
+                          ? BUSINESSES
+                          : PRODUCTS
+                        ).map(({ to: bTo, icon, label: bLabel, sub }) => (
+                          <Link
+                            key={bTo}
+                            to={bTo}
+                            onClick={() => setDropOpen(null)}
+                            onClick={() => setDropOpen(false)}
+                            style={{
+                              display: "flex",
+                              gap: "0.75rem",
+                              alignItems: "flex-start",
+                              padding: "0.875rem",
+                              borderRadius: 10,
+                              background: "#f8fafc",
+                              border: "1px solid transparent",
+                              textDecoration: "none",
+                              transition: "all 0.15s ease",
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.background = "#eff6ff";
+                              e.currentTarget.style.borderColor = "#bfdbfe";
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.background = "#f8fafc";
+                              e.currentTarget.style.borderColor = "transparent";
+                            }}
+                          >
+                            <span
                               style={{
-                                display: "flex",
-                                gap: "0.75rem",
-                                alignItems: "flex-start",
-                                padding: "0.875rem",
-                                borderRadius: 10,
-                                background: "#f8fafc",
-                                border: "1px solid transparent",
-                                textDecoration: "none",
-                                transition: "all 0.15s ease",
-                              }}
-                              onMouseEnter={(e) => {
-                                e.currentTarget.style.background = "#eff6ff";
-                                e.currentTarget.style.borderColor = "#bfdbfe";
-                              }}
-                              onMouseLeave={(e) => {
-                                e.currentTarget.style.background = "#f8fafc";
-                                e.currentTarget.style.borderColor =
-                                  "transparent";
+                                fontSize: "1.4rem",
+                                lineHeight: 1,
+                                flexShrink: 0,
+                                marginTop: 1,
                               }}
                             >
-                              <span
+                              {icon}
+                            </span>
+                            <div>
+                              <div
                                 style={{
-                                  fontSize: "1.4rem",
-                                  lineHeight: 1,
-                                  flexShrink: 0,
-                                  marginTop: 1,
+                                  fontSize: "0.875rem",
+                                  fontWeight: 600,
+                                  color: "#0f172a",
+                                  marginBottom: 2,
                                 }}
                               >
-                                {icon}
-                              </span>
-                              <div>
-                                <div
-                                  style={{
-                                    fontSize: "0.875rem",
-                                    fontWeight: 600,
-                                    color: "#0f172a",
-                                    marginBottom: 2,
-                                  }}
-                                >
-                                  {bLabel}
-                                </div>
-                                <div
-                                  style={{
-                                    fontSize: "0.75rem",
-                                    color: "#64748b",
-                                    lineHeight: 1.4,
-                                  }}
-                                >
-                                  {sub}
-                                </div>
+                                {bLabel}
                               </div>
-                            </Link>
-                          ),
-                        )}
+                              <div
+                                style={{
+                                  fontSize: "0.75rem",
+                                  color: "#64748b",
+                                  lineHeight: 1.4,
+                                }}
+                              >
+                                {sub}
+                              </div>
+                            </div>
+                          </Link>
+                        ))}
                       </div>
 
                       <div
@@ -364,8 +399,12 @@ export default function Navbar() {
                         }}
                       >
                         <Link
-                          to="/businesses"
-                          onClick={() => setDropOpen(false)}
+                          to={
+                            dropdown === "businesses"
+                              ? "/businesses"
+                              : "/products"
+                          }
+                          onClick={() => setDropOpen(null)}
                           style={{
                             display: "flex",
                             alignItems: "center",
@@ -385,7 +424,11 @@ export default function Navbar() {
                             (e.currentTarget.style.background = "transparent")
                           }
                         >
-                          <span>View all businesses</span>
+                          <span>
+                            {dropdown === "businesses"
+                              ? "View all businesses"
+                              : "View all products"}
+                          </span>
                           <svg
                             width="16"
                             height="16"
@@ -460,20 +503,6 @@ export default function Navbar() {
             }}
             className="nav-desktop-cta"
           >
-            <Link
-              to="/products"
-              style={{
-                fontSize: "0.82rem",
-                fontWeight: 600,
-                color: transparent ? "rgba(255,255,255,0.75)" : "#64748b",
-                textDecoration: "none",
-                padding: "0.4rem 0.6rem",
-                borderRadius: 6,
-                whiteSpace: "nowrap",
-              }}
-            >
-              Products
-            </Link>
             <Link
               to="/booking"
               style={{

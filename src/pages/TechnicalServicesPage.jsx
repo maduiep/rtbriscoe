@@ -68,7 +68,7 @@ export default function TechnicalServicesPage() {
         className="page-hero"
         style={{
           background:
-            "linear-gradient(135deg, #1a1000 0%, #3d2a00 50%, #5a3d00 100%)",
+            "linear-gradient(135deg, #0f1e4a 0%, #1F3172 55%, #2d4b9e 100%)",
         }}
       >
         <div className="container">

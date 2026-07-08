@@ -55,7 +55,7 @@ export default function NewsSection() {
             <div className="divider" />
           </div>
           <Link to="/news" className="btn btn--outline">
-            View All News â†’
+            View All News
           </Link>
         </div>
 
@@ -67,7 +67,7 @@ export default function NewsSection() {
             gap: "1.5rem",
           }}
         >
-          {NEWS.map(({ tag, date, img, title, desc }) => (
+          {NEWS.slice(0, 2).map(({ tag, date, img, title, desc }) => (
             <article
               key={title}
               style={{

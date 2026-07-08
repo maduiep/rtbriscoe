@@ -8,8 +8,8 @@ import { fadeUp, stagger, viewport } from "../utils/motion";
 
 /* Carefully chosen Unsplash images — industrial/Nigerian business */
 const IMGS = {
-  about:
-    "https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&fit=crop&w=900&q=80",
+  about: IMG.aboutTeam,
+  cta: IMG.ctaTeam,
   motors: IMG.heroMotors,
   mhe: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80",
   elgi: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80",
@@ -26,20 +26,24 @@ const UNITS = [
     tag: "Toyota Franchise Dealer",
     title: "Briscoe Motors",
     desc: "Authorised Toyota dealer. Hilux, Land Cruiser, Prado, Camry, Hiace and more — with certified workshop service.",
+    partner: "Toyota",
   },
   {
     img: "mhe",
-    to: "/material-handling",
+    external: "https://www.manitou.com/en-NG",
     tag: "Material Handling Equipment",
     title: "Briscoe MHE",
     desc: "Toyota Forklifts, stackers, pallet trucks and warehouse racking systems — delivering productive logistics.",
+    partner: "Manitou & Logitrans",
+    partnerUrl2: "https://logitrans.com/",
   },
   {
     img: "elgi",
-    to: "/technical-services",
+    external: "https://www.elgi.com/in/",
     tag: "ELGi Air Compressors",
     title: "Briscoe Elgi",
     desc: "Authorised ELGi distributor — oil-lubricated, oil-free and portable compressors. 2 million+ installations worldwide.",
+    partner: "ELGi Equipments",
   },
   {
     img: "properties",
@@ -375,135 +379,160 @@ export default function HomePage() {
             whileInView="visible"
             viewport={viewport}
           >
-            {UNITS.map((u) => (
-              <MotionLink
-                key={u.to}
-                to={u.to}
-                variants={fadeUp}
-                whileHover={{
-                  y: -6,
-                  boxShadow: "0 16px 48px rgba(15,30,74,0.22)",
-                }}
-                whileTap={{ scale: 0.99 }}
-                style={{
-                  textDecoration: "none",
-                  display: "block",
-                  position: "relative",
-                  height: 340,
-                  borderRadius: 6,
-                  overflow: "hidden",
-                  boxShadow: "0 4px 20px rgba(15,30,74,0.12)",
-                }}
-              >
-                {/* Photo */}
-                <img
-                  src={IMGS[u.img]}
-                  alt={u.title}
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
+            {UNITS.map((u) => {
+              const CardWrapper = u.external ? motion.a : MotionLink;
+              const linkProps = u.external
+                ? {
+                    href: u.external,
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                  }
+                : { to: u.to };
+
+              return (
+                <CardWrapper
+                  key={u.to || u.external}
+                  {...linkProps}
+                  variants={fadeUp}
+                  whileHover={{
+                    y: -6,
+                    boxShadow: "0 16px 48px rgba(15,30,74,0.22)",
                   }}
-                />
-                {/* Gradient overlay */}
-                <div
+                  whileTap={{ scale: 0.99 }}
                   style={{
-                    position: "absolute",
-                    inset: 0,
-                    background:
-                      "linear-gradient(to top, rgba(6,12,28,0.97) 0%, rgba(8,15,34,0.78) 52%, rgba(8,15,34,0.42) 100%)",
-                  }}
-                />
-                {/* Gold top accent */}
-                <div
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: 3,
-                    background: "var(--gold)",
-                  }}
-                />
-                {/* Content */}
-                <div
-                  style={{
-                    position: "absolute",
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    padding: "1.5rem",
-                    background:
-                      "linear-gradient(to top, rgba(6,12,28,0.92) 0%, rgba(6,12,28,0.48) 55%, rgba(6,12,28,0) 100%)",
+                    textDecoration: "none",
+                    display: "block",
+                    position: "relative",
+                    height: 340,
+                    borderRadius: 6,
+                    overflow: "hidden",
+                    boxShadow: "0 4px 20px rgba(15,30,74,0.12)",
                   }}
                 >
-                  <span
+                  {/* Photo */}
+                  <img
+                    src={IMGS[u.img]}
+                    alt={u.title}
                     style={{
-                      fontSize: "0.65rem",
-                      fontWeight: 700,
-                      textTransform: "uppercase",
-                      letterSpacing: "0.14em",
-                      color: "var(--gold)",
-                      display: "block",
-                      marginBottom: "0.35rem",
-                      textShadow: "0 2px 8px rgba(0,0,0,0.55)",
+                      position: "absolute",
+                      inset: 0,
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                    }}
+                  />
+                  {/* Gradient overlay */}
+                  <div
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      background:
+                        "linear-gradient(to top, rgba(6,12,28,0.97) 0%, rgba(8,15,34,0.78) 52%, rgba(8,15,34,0.42) 100%)",
+                    }}
+                  />
+                  {/* Gold top accent */}
+                  <div
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: 3,
+                      background: "var(--gold)",
+                    }}
+                  />
+                  {/* Content */}
+                  <div
+                    style={{
+                      position: "absolute",
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      padding: "1.5rem",
+                      background:
+                        "linear-gradient(to top, rgba(6,12,28,0.92) 0%, rgba(6,12,28,0.48) 55%, rgba(6,12,28,0) 100%)",
                     }}
                   >
-                    {u.tag}
-                  </span>
-                  <h3
-                    style={{
-                      fontSize: "1.25rem",
-                      fontWeight: 600,
-                      color: "#fff",
-                      marginBottom: "0.5rem",
-                      lineHeight: 1.25,
-                      textShadow: "0 2px 10px rgba(0,0,0,0.55)",
-                    }}
-                  >
-                    {u.title}
-                  </h3>
-                  <p
-                    style={{
-                      fontSize: "0.82rem",
-                      color: "rgba(255,255,255,0.9)",
-                      lineHeight: 1.6,
-                      marginBottom: "1rem",
-                      textShadow: "0 1px 8px rgba(0,0,0,0.5)",
-                    }}
-                  >
-                    {u.desc}
-                  </p>
-                  <span
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "0.4rem",
-                      fontSize: "0.8rem",
-                      fontWeight: 700,
-                      color: "var(--gold)",
-                      textShadow: "0 2px 8px rgba(0,0,0,0.55)",
-                    }}
-                  >
-                    Explore
-                    <svg
-                      width="13"
-                      height="13"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
+                    <span
+                      style={{
+                        fontSize: "0.65rem",
+                        fontWeight: 700,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.14em",
+                        color: "var(--gold)",
+                        display: "block",
+                        marginBottom: "0.35rem",
+                        textShadow: "0 2px 8px rgba(0,0,0,0.55)",
+                      }}
                     >
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
-                  </span>
-                </div>
-              </MotionLink>
-            ))}
+                      {u.tag}
+                    </span>
+                    <h3
+                      style={{
+                        fontSize: "1.25rem",
+                        fontWeight: 600,
+                        color: "#fff",
+                        marginBottom: "0.5rem",
+                        lineHeight: 1.25,
+                        textShadow: "0 2px 10px rgba(0,0,0,0.55)",
+                      }}
+                    >
+                      {u.title}
+                    </h3>
+                    <p
+                      style={{
+                        fontSize: "0.82rem",
+                        color: "rgba(255,255,255,0.9)",
+                        lineHeight: 1.6,
+                        marginBottom: "1rem",
+                        textShadow: "0 1px 8px rgba(0,0,0,0.5)",
+                      }}
+                    >
+                      {u.desc}
+                    </p>
+                    <span
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "0.4rem",
+                        fontSize: "0.8rem",
+                        fontWeight: 700,
+                        color: "var(--gold)",
+                        textShadow: "0 2px 8px rgba(0,0,0,0.55)",
+                      }}
+                    >
+                      {u.external ? "Visit Partner Site" : "Explore"}
+                      <svg
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                      >
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </span>
+                    {u.partner && (
+                      <div
+                        style={{
+                          marginTop: "0.75rem",
+                          paddingTop: "0.75rem",
+                          borderTop: "1px solid rgba(255,255,255,0.15)",
+                          fontSize: "0.7rem",
+                          color: "rgba(255,255,255,0.6)",
+                          fontWeight: 600,
+                        }}
+                      >
+                        Partner: {u.partner}
+                      </div>
+                    )}
+                  </div>
+                </CardWrapper>
+              );
+            })}
           </MotionDiv>
         </div>
       </section>
@@ -694,7 +723,8 @@ export default function HomePage() {
                   boxShadow: "0 22px 46px rgba(6,12,28,0.36)",
                 }}
                 style={{
-                  background: "linear-gradient(180deg, #ffffff 0%, #f5f8ff 100%)",
+                  background:
+                    "linear-gradient(180deg, #ffffff 0%, #f5f8ff 100%)",
                   border: "1px solid rgba(255,255,255,0.28)",
                   borderRadius: 12,
                   overflow: "hidden",
@@ -1045,41 +1075,70 @@ export default function HomePage() {
           }}
         />
         <div className="container" style={{ position: "relative" }}>
-          <span className="sec-tag sec-tag--white">Ready to Start?</span>
-          <h2
+          <div
             style={{
-              fontSize: "clamp(1.5rem, 4vw, 2.5rem)",
-              fontWeight: 600,
-              color: "#fff",
-              margin: "0.75rem 0 1.25rem",
-              letterSpacing: "-0.01em",
-              maxWidth: 560,
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+              alignItems: "center",
+              gap: "2rem",
             }}
           >
-            Get World-Class Equipment & Service Today
-          </h2>
-          <p
-            style={{
-              fontSize: "1rem",
-              color: "rgba(255,255,255,0.65)",
-              maxWidth: 500,
-              lineHeight: 1.75,
-              marginBottom: "2.5rem",
-            }}
-          >
-            Talk to our specialists for a free consultation on your automotive,
-            material handling, compressed air or property needs.
-          </p>
-          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-            <Link to="/contact" className="btn btn--gold btn--lg">
-              Request a Quote
-            </Link>
-            <Link to="/booking" className="btn btn--outline-white btn--lg">
-              Book Appointment
-            </Link>
-            <Link to="/payment" className="btn btn--outline-white btn--lg">
-              Pay Invoice
-            </Link>
+            <div>
+              <span className="sec-tag sec-tag--white">Ready to Start?</span>
+              <h2
+                style={{
+                  fontSize: "clamp(1.5rem, 4vw, 2.5rem)",
+                  fontWeight: 600,
+                  color: "#fff",
+                  margin: "0.75rem 0 1.25rem",
+                  letterSpacing: "-0.01em",
+                  maxWidth: 560,
+                }}
+              >
+                Get World-Class Equipment & Service Today
+              </h2>
+              <p
+                style={{
+                  fontSize: "1rem",
+                  color: "rgba(255,255,255,0.65)",
+                  maxWidth: 500,
+                  lineHeight: 1.75,
+                  marginBottom: "2.5rem",
+                }}
+              >
+                Talk to our specialists for a free consultation on your
+                automotive, material handling, compressed air or property needs.
+              </p>
+              <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+                <Link to="/contact" className="btn btn--gold btn--lg">
+                  Request a Quote
+                </Link>
+                <Link to="/booking" className="btn btn--outline-white btn--lg">
+                  Book Appointment
+                </Link>
+              </div>
+            </div>
+            <div
+              style={{
+                width: "100%",
+                minHeight: "400px",
+                borderRadius: "8px",
+                overflow: "hidden",
+                boxShadow: "0 8px 24px rgba(0, 0, 0, 0.15)",
+              }}
+            >
+              <img
+                src={IMGS.cta}
+                alt="Team discussion"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  minHeight: "400px",
+                  objectFit: "cover",
+                  display: "block",
+                }}
+              />
+            </div>
           </div>
         </div>
       </section>
