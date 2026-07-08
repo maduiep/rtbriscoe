@@ -87,196 +87,142 @@ export default function AboutPage() {
         >
           {[
             {
-              icon: "🎯",
+              icon: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=120&q=80",
               title: "Our Mission",
-              color: "var(--red)",
+              color: "var(--navy)",
               text: "To deliver world-class industrial equipment, technical products and engineering services that enable our clients to grow, compete and succeed across Nigeria and West Africa.",
             },
             {
-              icon: "🔭",
+              icon: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=120&q=80",
               title: "Our Vision",
-              color: "var(--blue)",
+              color: "var(--gold)",
               text: "To be West Africa's most trusted engineering group — known for reliability, innovation, and the exceptional quality of our products, services and people.",
             },
             {
-              icon: "⚖️",
+              icon: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=120&q=80",
               title: "Our Values",
-              color: "var(--gold)",
+              color: "var(--navy)",
               text: "Integrity. Excellence. Partnership. Innovation. Safety. Every decision we make is guided by these five core values that have defined R.T. Briscoe Group since 1957.",
             },
           ].map(({ icon, title, color, text }) => (
             <div
               key={title}
               style={{
-                padding: "2.5rem",
                 borderRadius: 14,
                 border: "1px solid var(--border)",
                 borderTop: `4px solid ${color}`,
                 background: "#fff",
+                overflow: "hidden",
+                boxShadow: "0 4px 20px rgba(15,30,74,0.06)",
               }}
             >
-              <div style={{ fontSize: "2rem", marginBottom: "1rem" }}>
-                {icon}
+              {/* Contextual image header replacing the emoji */}
+              <div style={{ height: 160, overflow: "hidden" }}>
+                <img
+                  src={icon}
+                  alt={title}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
               </div>
-              <h3
-                style={{
-                  fontSize: "1.25rem",
-                  fontWeight: 600,
-                  color: "var(--navy)",
-                  marginBottom: "0.85rem",
-                }}
-              >
-                {title}
-              </h3>
-              <p
-                style={{
-                  fontSize: "0.92rem",
-                  color: "var(--text-mid)",
-                  lineHeight: 1.8,
-                }}
-              >
-                {text}
-              </p>
+              <div style={{ padding: "2rem" }}>
+                <h3
+                  style={{
+                    fontSize: "1.25rem",
+                    fontWeight: 600,
+                    color: "var(--navy)",
+                    marginBottom: "0.85rem",
+                  }}
+                >
+                  {title}
+                </h3>
+                <p
+                  style={{
+                    fontSize: "0.92rem",
+                    color: "var(--grey-600)",
+                    lineHeight: 1.8,
+                  }}
+                >
+                  {text}
+                </p>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* History Timeline */}
+      {/* History Timeline - Grid Layout */}
       <section className="section" style={{ background: "var(--bg-light)" }}>
         <div className="container">
           <div
             style={{
               textAlign: "center",
               maxWidth: 600,
-              margin: "0 auto 3rem",
+              margin: "0 auto 3.5rem",
             }}
           >
-            <span className="sec-tag">Our History</span>
-            <h2 className="sec-title">A Legacy Built Over Decades</h2>
+            <span className="sec-tag" style={{ justifyContent: "center" }}>Our History</span>
+            <h2 className="sec-title" style={{ textAlign: "center" }}>A Legacy Built Over Decades</h2>
             <div className="divider divider--center" />
           </div>
+          
           <div
-            style={{ maxWidth: 760, margin: "0 auto", position: "relative" }}
+            style={{ 
+              display: "grid", 
+              gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", 
+              gap: "2rem" 
+            }}
           >
-            {/* Centre line */}
-            <div
-              style={{
-                position: "absolute",
-                left: "50%",
-                top: 0,
-                bottom: 0,
-                width: 2,
-                background: "var(--border)",
-                transform: "translateX(-50%)",
-              }}
-            />
             {MILESTONES.map(({ year, text }, i) => (
               <div
                 key={year}
                 style={{
-                  display: "grid",
-                  gridTemplateColumns:
-                    i % 2 === 0 ? "1fr 40px 1fr" : "1fr 40px 1fr",
-                  gap: "1rem",
-                  marginBottom: "2rem",
-                  alignItems: "center",
+                  background: "#fff",
+                  border: "1px solid var(--border)",
+                  borderRadius: 12,
+                  padding: "2rem",
+                  position: "relative",
+                  boxShadow: "0 4px 20px rgba(15,30,74,0.04)",
+                  transition: "transform 0.3s ease, box-shadow 0.3s ease",
+                  overflow: "hidden"
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = "translateY(-5px)";
+                  e.currentTarget.style.boxShadow = "0 12px 32px rgba(15,30,74,0.08)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = "translateY(0)";
+                  e.currentTarget.style.boxShadow = "0 4px 20px rgba(15,30,74,0.04)";
                 }}
               >
-                {i % 2 === 0 ? (
-                  <>
-                    <div style={{ textAlign: "right" }}>
-                      <div
-                        style={{
-                          background: "#fff",
-                          border: "1px solid var(--border)",
-                          borderRadius: 10,
-                          padding: "1rem 1.25rem",
-                          display: "inline-block",
-                          textAlign: "left",
-                          maxWidth: 280,
-                        }}
-                      >
-                        <p
-                          style={{
-                            fontSize: "0.88rem",
-                            color: "var(--text-mid)",
-                            lineHeight: 1.65,
-                          }}
-                        >
-                          {text}
-                        </p>
-                      </div>
-                    </div>
-                    <div style={{ display: "flex", justifyContent: "center" }}>
-                      <div
-                        style={{
-                          width: 40,
-                          height: 40,
-                          borderRadius: "50%",
-                          background: "var(--navy)",
-                          color: "#fff",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          fontWeight: 600,
-                          fontSize: "0.72rem",
-                          zIndex: 1,
-                          flexShrink: 0,
-                        }}
-                      >
-                        {year}
-                      </div>
-                    </div>
-                    <div />
-                  </>
-                ) : (
-                  <>
-                    <div />
-                    <div style={{ display: "flex", justifyContent: "center" }}>
-                      <div
-                        style={{
-                          width: 40,
-                          height: 40,
-                          borderRadius: "50%",
-                          background: "var(--red)",
-                          color: "#fff",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          fontWeight: 600,
-                          fontSize: "0.72rem",
-                          zIndex: 1,
-                          flexShrink: 0,
-                        }}
-                      >
-                        {year}
-                      </div>
-                    </div>
-                    <div>
-                      <div
-                        style={{
-                          background: "#fff",
-                          border: "1px solid var(--border)",
-                          borderRadius: 10,
-                          padding: "1rem 1.25rem",
-                          display: "inline-block",
-                          maxWidth: 280,
-                        }}
-                      >
-                        <p
-                          style={{
-                            fontSize: "0.88rem",
-                            color: "var(--text-mid)",
-                            lineHeight: 1.65,
-                          }}
-                        >
-                          {text}
-                        </p>
-                      </div>
-                    </div>
-                  </>
-                )}
+                {/* Year Accent Mark */}
+                <div style={{
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  height: 4,
+                  background: "var(--navy)"
+                }} />
+                
+                <h3 style={{
+                  fontSize: "2.5rem",
+                  fontWeight: 800,
+                  color: "var(--gold)",
+                  opacity: 0.8,
+                  marginBottom: "1rem",
+                  lineHeight: 1
+                }}>
+                  {year}
+                </h3>
+                
+                <p style={{
+                  fontSize: "0.95rem",
+                  color: "var(--grey-600)",
+                  lineHeight: 1.7,
+                  margin: 0
+                }}>
+                  {text}
+                </p>
               </div>
             ))}
           </div>

@@ -410,26 +410,38 @@ export default function Navbar() {
                   to={to}
                   style={({ isActive }) => ({
                     display: "block",
-                    padding: "0.45rem 0.75rem",
+                    padding: "0.4rem 0.9rem",
                     fontSize: "0.9rem",
                     fontWeight: isActive ? 600 : 500,
                     color: isActive
                       ? transparent
-                        ? "#fff"
-                        : "#1F3172"
+                        ? "#C9920A"
+                        : "#fff"
                       : textColor,
                     textDecoration: "none",
-                    borderRadius: 8,
-                    borderBottom: isActive
-                      ? `2px solid ${transparent ? "#fff" : "#1F3172"}`
-                      : "2px solid transparent",
-                    transition: "color 0.15s",
+                    borderRadius: 20,
+                    background: isActive
+                      ? transparent
+                        ? "rgba(201,146,10,0.18)"
+                        : "#1F3172"
+                      : "transparent",
+                    border:
+                      isActive && transparent
+                        ? "1px solid rgba(201,146,10,0.4)"
+                        : "1px solid transparent",
+                    transition: "all 0.2s ease",
+                    letterSpacing: isActive ? "0.01em" : 0,
                   })}
-                  onMouseEnter={(e) =>
-                    (e.currentTarget.style.color = textHover)
-                  }
+                  onMouseEnter={(e) => {
+                    if (!e.currentTarget.getAttribute("aria-current")) {
+                      e.currentTarget.style.color = textHover;
+                      e.currentTarget.style.background = transparent
+                        ? "rgba(255,255,255,0.08)"
+                        : "rgba(31,49,114,0.06)";
+                    }
+                  }}
                   onMouseLeave={(e) => {
-                    /* NavLink manages active color */
+                    /* NavLink re-applies active style on re-render */
                   }}
                 >
                   {label}
