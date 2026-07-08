@@ -37,13 +37,6 @@ const SLIDES = [
   },
 ];
 
-const STATS = [
-  { num: "67+", label: "Years in Business" },
-  { num: "4", label: "Business Units" },
-  { num: "400K+", label: "Customers Served" },
-  { num: "250+", label: "Employees" },
-];
-
 export default function HeroSection() {
   const [active, setActive] = useState(0);
 
@@ -227,66 +220,6 @@ export default function HeroSection() {
               />
             ))}
           </div>
-        </div>
-      </div>
-
-      {/* Stats bar */}
-      <div
-        style={{
-          position: "relative",
-          zIndex: 3,
-          background: "rgba(10,18,40,0.85)",
-          backdropFilter: "blur(12px)",
-          borderTop: "1px solid rgba(255,255,255,0.08)",
-        }}
-      >
-        <div
-          style={{
-            maxWidth: 1280,
-            margin: "0 auto",
-            paddingLeft: "1.5rem",
-            paddingRight: "1.5rem",
-            display: "grid",
-            gridTemplateColumns: "repeat(4, 1fr)",
-            padding: "1.25rem 1.5rem",
-            width: "100%",
-            boxSizing: "border-box",
-          }}
-        >
-          {STATS.map(({ num, label }) => (
-            <div
-              key={label}
-              style={{
-                textAlign: "center",
-                borderRight: "1px solid rgba(255,255,255,0.07)",
-                padding: "0.4rem 0.5rem",
-              }}
-            >
-              <div
-                style={{
-                  fontSize: "clamp(1.25rem, 2.5vw, 1.875rem)",
-                  fontWeight: 700,
-                  color: "#fff",
-                  lineHeight: 1,
-                  letterSpacing: "-0.01em",
-                }}
-              >
-                {num}
-              </div>
-              <div
-                style={{
-                  fontSize: "0.68rem",
-                  fontWeight: 500,
-                  color: "rgba(255,255,255,0.5)",
-                  marginTop: "0.25rem",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                }}
-              >
-                {label}
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useState } from "react";
 import HeroSection from "../components/HeroSection";
 import StatsSection from "../components/StatsSection";
 import NewsSection from "../components/NewsSection";
@@ -124,6 +125,8 @@ const MotionLink = motion(Link);
 const MotionDiv = motion.div;
 
 export default function HomePage() {
+  const [activeUnit, setActiveUnit] = useState(null);
+
   return (
     <>
       {/* ━━━━ HERO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
@@ -368,18 +371,18 @@ export default function HomePage() {
           </div>
 
           <MotionDiv
+            className="units-expander"
             style={{
-              display: "grid",
-              gridTemplateColumns:
-                "repeat(auto-fit, minmax(min(100%,280px),1fr))",
-              gap: "1.25rem",
+              display: "flex",
+              gap: "0.75rem",
+              height: 520,
             }}
             variants={stagger}
             initial="hidden"
             whileInView="visible"
             viewport={viewport}
           >
-            {UNITS.map((u) => {
+            {UNITS.map((u, i) => {
               const CardWrapper = u.external ? motion.a : MotionLink;
               const linkProps = u.external
                 ? {
@@ -388,25 +391,27 @@ export default function HomePage() {
                     rel: "noopener noreferrer",
                   }
                 : { to: u.to };
+              const isActive = activeUnit === i;
+              const isIdle = activeUnit === null;
 
               return (
                 <CardWrapper
                   key={u.to || u.external}
                   {...linkProps}
                   variants={fadeUp}
-                  whileHover={{
-                    y: -6,
-                    boxShadow: "0 16px 48px rgba(15,30,74,0.22)",
-                  }}
-                  whileTap={{ scale: 0.99 }}
+                  onMouseEnter={() => setActiveUnit(i)}
+                  onMouseLeave={() => setActiveUnit(null)}
                   style={{
                     textDecoration: "none",
-                    display: "block",
                     position: "relative",
-                    height: 340,
-                    borderRadius: 6,
+                    borderRadius: 10,
                     overflow: "hidden",
-                    boxShadow: "0 4px 20px rgba(15,30,74,0.12)",
+                    flex: isActive ? 3.2 : 1,
+                    transition: "flex 0.75s cubic-bezier(0.4, 0, 0.2, 1)",
+                    boxShadow: isActive
+                      ? "0 20px 56px rgba(15,30,74,0.3)"
+                      : "0 4px 20px rgba(15,30,74,0.12)",
+                    minWidth: 0,
                   }}
                 >
                   {/* Photo */}
@@ -419,6 +424,13 @@ export default function HomePage() {
                       width: "100%",
                       height: "100%",
                       objectFit: "cover",
+                      transition:
+                        "transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), filter 0.5s ease",
+                      transform: isActive ? "scale(1.06)" : "scale(1)",
+                      filter:
+                        isActive || isIdle
+                          ? "grayscale(0) brightness(1)"
+                          : "grayscale(0.6) brightness(0.75)",
                     }}
                   />
                   {/* Gradient overlay */}
@@ -426,8 +438,10 @@ export default function HomePage() {
                     style={{
                       position: "absolute",
                       inset: 0,
-                      background:
-                        "linear-gradient(to top, rgba(6,12,28,0.97) 0%, rgba(8,15,34,0.78) 52%, rgba(8,15,34,0.42) 100%)",
+                      background: isActive
+                        ? "linear-gradient(to top, rgba(6,12,28,0.95) 0%, rgba(8,15,34,0.45) 55%, rgba(8,15,34,0.15) 100%)"
+                        : "linear-gradient(to top, rgba(6,12,28,0.92) 0%, rgba(8,15,34,0.6) 55%, rgba(8,15,34,0.3) 100%)",
+                      transition: "background 0.5s ease",
                     }}
                   />
                   {/* Gold top accent */}
@@ -436,21 +450,59 @@ export default function HomePage() {
                       position: "absolute",
                       top: 0,
                       left: 0,
-                      right: 0,
                       height: 3,
+                      width: isActive ? "100%" : "0%",
                       background: "var(--gold)",
+                      transition: "width 0.6s ease",
                     }}
                   />
-                  {/* Content */}
+
+                  {/* Collapsed label — vertical, Terranova style */}
+                  <div
+                    style={{
+                      position: "absolute",
+                      bottom: "1.5rem",
+                      left: 0,
+                      right: 0,
+                      display: "flex",
+                      justifyContent: "center",
+                      opacity: isActive ? 0 : 1,
+                      transition: "opacity 0.3s ease",
+                      pointerEvents: "none",
+                    }}
+                  >
+                    <span
+                      style={{
+                        writingMode: "vertical-rl",
+                        transform: "rotate(180deg)",
+                        fontSize: "1rem",
+                        fontWeight: 600,
+                        color: "#fff",
+                        letterSpacing: "0.08em",
+                        textTransform: "uppercase",
+                        textShadow: "0 2px 10px rgba(0,0,0,0.6)",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {u.title}
+                    </span>
+                  </div>
+
+                  {/* Expanded content */}
                   <div
                     style={{
                       position: "absolute",
                       bottom: 0,
                       left: 0,
                       right: 0,
-                      padding: "1.5rem",
-                      background:
-                        "linear-gradient(to top, rgba(6,12,28,0.92) 0%, rgba(6,12,28,0.48) 55%, rgba(6,12,28,0) 100%)",
+                      padding: "1.75rem",
+                      opacity: isActive ? 1 : 0,
+                      transform: isActive
+                        ? "translateY(0)"
+                        : "translateY(24px)",
+                      transition:
+                        "opacity 0.45s ease 0.2s, transform 0.45s ease 0.2s",
+                      pointerEvents: isActive ? "auto" : "none",
                     }}
                   >
                     <span
@@ -461,30 +513,33 @@ export default function HomePage() {
                         letterSpacing: "0.14em",
                         color: "var(--gold)",
                         display: "block",
-                        marginBottom: "0.35rem",
+                        marginBottom: "0.4rem",
                         textShadow: "0 2px 8px rgba(0,0,0,0.55)",
+                        whiteSpace: "nowrap",
                       }}
                     >
                       {u.tag}
                     </span>
                     <h3
                       style={{
-                        fontSize: "1.25rem",
+                        fontSize: "1.5rem",
                         fontWeight: 600,
                         color: "#fff",
-                        marginBottom: "0.5rem",
-                        lineHeight: 1.25,
+                        marginBottom: "0.6rem",
+                        lineHeight: 1.2,
                         textShadow: "0 2px 10px rgba(0,0,0,0.55)",
+                        whiteSpace: "nowrap",
                       }}
                     >
                       {u.title}
                     </h3>
                     <p
                       style={{
-                        fontSize: "0.82rem",
+                        fontSize: "0.85rem",
                         color: "rgba(255,255,255,0.9)",
-                        lineHeight: 1.6,
-                        marginBottom: "1rem",
+                        lineHeight: 1.65,
+                        marginBottom: "1.1rem",
+                        maxWidth: 420,
                         textShadow: "0 1px 8px rgba(0,0,0,0.5)",
                       }}
                     >
@@ -495,10 +550,11 @@ export default function HomePage() {
                         display: "inline-flex",
                         alignItems: "center",
                         gap: "0.4rem",
-                        fontSize: "0.8rem",
+                        fontSize: "0.82rem",
                         fontWeight: 700,
                         color: "var(--gold)",
                         textShadow: "0 2px 8px rgba(0,0,0,0.55)",
+                        whiteSpace: "nowrap",
                       }}
                     >
                       {u.external ? "Visit Partner Site" : "Explore"}
@@ -524,6 +580,7 @@ export default function HomePage() {
                           fontSize: "0.7rem",
                           color: "rgba(255,255,255,0.6)",
                           fontWeight: 600,
+                          whiteSpace: "nowrap",
                         }}
                       >
                         Partner: {u.partner}
@@ -534,6 +591,20 @@ export default function HomePage() {
               );
             })}
           </MotionDiv>
+
+          {/* Responsive fallback for the expander */}
+          <style>{`
+            @media (max-width: 768px) {
+              .units-expander {
+                flex-direction: column;
+                height: auto !important;
+              }
+              .units-expander > a {
+                flex: none !important;
+                height: 220px;
+              }
+            }
+          `}</style>
         </div>
       </section>
 

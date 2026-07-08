@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import logoImg from "../assets/r-t-briscoe-plc--600.png";
+import logoImg from "../assets/briscoe-logo.png";
 
 /* ─── Briscoe Logo — uses the actual brand PNG ───────── */
 function BriscoeLogo({ transparent = false }) {

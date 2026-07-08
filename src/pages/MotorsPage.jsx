@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import financingImage from "../assets/salesman-giving-key-to-happy-customers-standing-in-2026-03-24-02-23-48-utc.jpg";
 
 const TOYOTA_MODELS = [
   {
@@ -151,7 +152,7 @@ const CATEGORIES = [
 const SERVICES = [
   {
     image:
-      "https://images.unsplash.com/photo-1560472355-536de3962603?auto=format&fit=crop&w=800&q=80",
+      "https://tmna.aemassets.toyota.com/is/image/toyota/toyota/electrified/new/hero/MUL_MY26_0012_V001.png?fmt=jpeg&fit=crop&wid=1200",
     title: "New Vehicle Sales",
     description:
       "Complete range of brand-new Toyota vehicles with official warranty and genuine parts.",
@@ -177,8 +178,7 @@ const SERVICES = [
     link: "/contact",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80",
+    image: financingImage,
     title: "Vehicle Financing",
     description:
       "Flexible payment plans and financing options for individuals and businesses.",
