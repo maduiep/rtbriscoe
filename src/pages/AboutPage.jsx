@@ -485,11 +485,18 @@ export default function AboutPage() {
               fontSize: "clamp(1.5rem,3vw,2.25rem)",
               fontWeight: 600,
               marginBottom: "1rem",
+              color: "#fff",
             }}
           >
             Partner with RT Briscoe Today
           </h2>
-          <p style={{ fontSize: "1rem", opacity: 0.72, marginBottom: "2rem" }}>
+          <p
+            style={{
+              fontSize: "1rem",
+              color: "rgba(255,255,255,0.85)",
+              marginBottom: "2rem",
+            }}
+          >
             Contact our team for product enquiries, service bookings or business
             partnership discussions.
           </p>
@@ -501,7 +508,7 @@ export default function AboutPage() {
               flexWrap: "wrap",
             }}
           >
-            <Link to="/contact" className="btn btn--primary btn--lg">
+            <Link to="/contact" className="btn btn--gold btn--lg">
               Get In Touch
             </Link>
             <Link to="/businesses" className="btn btn--outline-white btn--lg">

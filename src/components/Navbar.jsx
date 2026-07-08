@@ -42,13 +42,13 @@ const BUSINESSES = [
     sub: "Toyota franchise dealer",
   },
   {
-    to: "/material-handling",
+    external: "https://www.manitou.com/en-NG",
     icon: "🏗️",
     label: "Briscoe MHE",
     sub: "Material handling equipment",
   },
   {
-    to: "/technical-services",
+    external: "https://www.elgi.com/in/",
     icon: "⚙️",
     label: "Briscoe Elgi",
     sub: "ELGi air compressors",
@@ -127,6 +127,17 @@ export default function Navbar() {
   const [mobileBizOpen, setMobileBizOpen] = useState(false);
   const { pathname } = useLocation();
   const dropRefs = useRef({});
+  const closeTimer = useRef(null);
+
+  /* Hover helpers — open instantly, close with a small delay */
+  const openDrop = (d) => {
+    clearTimeout(closeTimer.current);
+    setDropOpen(d);
+  };
+  const scheduleCloseDrop = () => {
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setDropOpen(null), 180);
+  };
 
   /* Scroll listener */
   useEffect(() => {
@@ -232,6 +243,8 @@ export default function Navbar() {
                   key={dropdown}
                   ref={(el) => (dropRefs.current[dropdown] = el)}
                   style={{ position: "relative" }}
+                  onMouseEnter={() => openDrop(dropdown)}
+                  onMouseLeave={scheduleCloseDrop}
                 >
                   <button
                     onClick={() =>
@@ -331,88 +344,91 @@ export default function Navbar() {
                         {(dropdown === "businesses"
                           ? BUSINESSES
                           : PRODUCTS
-                        ).map(({ to: bTo, external, icon, label: bLabel, sub }) => {
-                          const isExternal = Boolean(external);
-                          const ItemTag = isExternal ? "a" : Link;
-                          const itemProps = isExternal
-                            ? {
-                                href: external,
-                                target: "_blank",
-                                rel: "noopener noreferrer",
-                              }
-                            : { to: bTo };
+                        ).map(
+                          ({ to: bTo, external, icon, label: bLabel, sub }) => {
+                            const isExternal = Boolean(external);
+                            const ItemTag = isExternal ? "a" : Link;
+                            const itemProps = isExternal
+                              ? {
+                                  href: external,
+                                  target: "_blank",
+                                  rel: "noopener noreferrer",
+                                }
+                              : { to: bTo };
 
-                          return (
-                          <ItemTag
-                            key={bLabel}
-                            {...itemProps}
-                            onClick={() => setDropOpen(null)}
-                            style={{
-                              display: "flex",
-                              gap: "0.75rem",
-                              alignItems: "flex-start",
-                              padding: "0.875rem",
-                              borderRadius: 10,
-                              background: "#f8fafc",
-                              border: "1px solid transparent",
-                              textDecoration: "none",
-                              transition: "all 0.15s ease",
-                              cursor: "pointer",
-                            }}
-                            onMouseEnter={(e) => {
-                              e.currentTarget.style.background = "#eff6ff";
-                              e.currentTarget.style.borderColor = "#bfdbfe";
-                            }}
-                            onMouseLeave={(e) => {
-                              e.currentTarget.style.background = "#f8fafc";
-                              e.currentTarget.style.borderColor = "transparent";
-                            }}
-                          >
-                            <span
-                              style={{
-                                fontSize: "1.4rem",
-                                lineHeight: 1,
-                                flexShrink: 0,
-                                marginTop: 1,
-                              }}
-                            >
-                              {icon}
-                            </span>
-                            <div>
-                              <div
+                            return (
+                              <ItemTag
+                                key={bLabel}
+                                {...itemProps}
+                                onClick={() => setDropOpen(null)}
                                 style={{
-                                  fontSize: "0.875rem",
-                                  fontWeight: 600,
-                                  color: "#0f172a",
-                                  marginBottom: 2,
+                                  display: "flex",
+                                  gap: "0.75rem",
+                                  alignItems: "flex-start",
+                                  padding: "0.875rem",
+                                  borderRadius: 10,
+                                  background: "#f8fafc",
+                                  border: "1px solid transparent",
+                                  textDecoration: "none",
+                                  transition: "all 0.15s ease",
+                                  cursor: "pointer",
+                                }}
+                                onMouseEnter={(e) => {
+                                  e.currentTarget.style.background = "#eff6ff";
+                                  e.currentTarget.style.borderColor = "#bfdbfe";
+                                }}
+                                onMouseLeave={(e) => {
+                                  e.currentTarget.style.background = "#f8fafc";
+                                  e.currentTarget.style.borderColor =
+                                    "transparent";
                                 }}
                               >
-                                {bLabel}
-                                {isExternal && (
-                                  <span
+                                <span
+                                  style={{
+                                    fontSize: "1.4rem",
+                                    lineHeight: 1,
+                                    flexShrink: 0,
+                                    marginTop: 1,
+                                  }}
+                                >
+                                  {icon}
+                                </span>
+                                <div>
+                                  <div
                                     style={{
-                                      fontSize: "0.7rem",
-                                      marginLeft: 4,
-                                      color: "#94a3b8",
+                                      fontSize: "0.875rem",
+                                      fontWeight: 600,
+                                      color: "#0f172a",
+                                      marginBottom: 2,
                                     }}
                                   >
-                                    ↗
-                                  </span>
-                                )}
-                              </div>
-                              <div
-                                style={{
-                                  fontSize: "0.75rem",
-                                  color: "#64748b",
-                                  lineHeight: 1.4,
-                                }}
-                              >
-                                {sub}
-                              </div>
-                            </div>
-                          </ItemTag>
-                          );
-                        })}
+                                    {bLabel}
+                                    {isExternal && (
+                                      <span
+                                        style={{
+                                          fontSize: "0.7rem",
+                                          marginLeft: 4,
+                                          color: "#94a3b8",
+                                        }}
+                                      >
+                                        ↗
+                                      </span>
+                                    )}
+                                  </div>
+                                  <div
+                                    style={{
+                                      fontSize: "0.75rem",
+                                      color: "#64748b",
+                                      lineHeight: 1.4,
+                                    }}
+                                  >
+                                    {sub}
+                                  </div>
+                                </div>
+                              </ItemTag>
+                            );
+                          },
+                        )}
                       </div>
 
                       <div

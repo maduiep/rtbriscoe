@@ -112,7 +112,8 @@ export default function AdminPage() {
         style={{
           minHeight: "100vh",
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))",
+          gridTemplateColumns:
+            "repeat(auto-fit, minmax(min(100%, 420px), 1fr))",
           background: "#fff",
         }}
       >
@@ -266,8 +267,8 @@ export default function AdminPage() {
               position: "relative",
             }}
           >
-            © {new Date().getFullYear()} R.T. Briscoe (Nigeria) Plc —
-            Authorised personnel only
+            © {new Date().getFullYear()} R.T. Briscoe (Nigeria) Plc — Authorised
+            personnel only
           </span>
         </div>
 

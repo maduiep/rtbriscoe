@@ -3,37 +3,43 @@ import { Link } from "react-router-dom";
 const PRODUCTS = [
   {
     name: "ELGi Oil-Lubricated Compressors",
-    icon: "⚙️",
+    image:
+      "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80",
     desc: "Cost-effective, long-lasting compressed air solutions for light to heavy-duty industrial applications.",
     brand: "ELGi",
   },
   {
     name: "ELGi Oil-Free Compressors",
-    icon: "💨",
+    image:
+      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80",
     desc: "High-reliability oil-free air for pharmaceutical, food & beverage, electronics and other critical industries.",
     brand: "ELGi",
   },
   {
     name: "ELGi Portable Compressors",
-    icon: "🔋",
+    image:
+      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80",
     desc: "Robust trolley and skid compressors for remote and rugged construction, mining and utilities environments.",
     brand: "ELGi",
   },
   {
     name: "Industrial Power Tools",
-    icon: "🔩",
+    image:
+      "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=800&q=80",
     desc: "Professional-grade pneumatic and electric tools for manufacturing, maintenance and production lines.",
     brand: "Multiple",
   },
   {
     name: "Air Treatment Systems",
-    icon: "🌬️",
+    image:
+      "https://images.unsplash.com/photo-1473986592855-32b239b40c75?auto=format&fit=crop&w=800&q=80",
     desc: "Dryers, filters and condensate management for clean, dry compressed air in all conditions.",
     brand: "ELGi / Partner",
   },
   {
     name: "Generator & Power Solutions",
-    icon: "⚡",
+    image:
+      "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=80",
     desc: "Reliable industrial generator sets and power solutions for uninterrupted operations.",
     brand: "Partner Brands",
   },
@@ -67,8 +73,10 @@ export default function TechnicalServicesPage() {
       <div
         className="page-hero"
         style={{
-          background:
-            "linear-gradient(135deg, #0f1e4a 0%, #1F3172 55%, #2d4b9e 100%)",
+          backgroundImage:
+            "linear-gradient(to right, rgba(15,30,74,0.95) 0%, rgba(31,49,114,0.85) 50%, rgba(15,30,74,0.55) 100%), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=80')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
         }}
       >
         <div className="container">
@@ -175,68 +183,118 @@ export default function TechnicalServicesPage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(260px,1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(280px,1fr))",
               gap: "1.5rem",
             }}
           >
-            {PRODUCTS.map(({ name, icon, desc, brand }) => (
+            {PRODUCTS.map(({ name, image, desc, brand }) => (
               <div
                 key={name}
                 style={{
-                  padding: "2rem",
                   border: "1px solid var(--border)",
                   borderRadius: 12,
                   background: "#fff",
+                  overflow: "hidden",
                   transition: "all 0.3s ease",
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.borderColor = "var(--gold)";
                   e.currentTarget.style.boxShadow =
-                    "0 8px 32px rgba(201,146,10,0.12)";
-                  e.currentTarget.style.transform = "translateY(-4px)";
+                    "0 12px 40px rgba(201,146,10,0.16)";
+                  e.currentTarget.style.transform = "translateY(-6px)";
+                  const img = e.currentTarget.querySelector("img");
+                  if (img) img.style.transform = "scale(1.08)";
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.borderColor = "var(--border)";
                   e.currentTarget.style.boxShadow = "none";
                   e.currentTarget.style.transform = "translateY(0)";
+                  const img = e.currentTarget.querySelector("img");
+                  if (img) img.style.transform = "scale(1)";
                 }}
               >
-                <div style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>
-                  {icon}
+                {/* Photo header */}
+                <div
+                  style={{
+                    position: "relative",
+                    height: 190,
+                    overflow: "hidden",
+                  }}
+                >
+                  <img
+                    src={image}
+                    alt={name}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      display: "block",
+                      transition: "transform 0.6s cubic-bezier(0.4,0,0.2,1)",
+                    }}
+                  />
+                  <div
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      background:
+                        "linear-gradient(to top, rgba(10,18,40,0.45) 0%, rgba(10,18,40,0.05) 60%)",
+                    }}
+                  />
+                  <span
+                    style={{
+                      position: "absolute",
+                      top: "0.9rem",
+                      left: "0.9rem",
+                      fontSize: "0.68rem",
+                      fontWeight: 700,
+                      textTransform: "uppercase",
+                      letterSpacing: "0.1em",
+                      color: "#fff",
+                      background: "var(--gold)",
+                      padding: "0.25rem 0.7rem",
+                      borderRadius: 100,
+                    }}
+                  >
+                    {brand}
+                  </span>
                 </div>
-                <span
-                  style={{
-                    fontSize: "0.68rem",
-                    fontWeight: 700,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.1em",
-                    color: "var(--gold)",
-                    background: "rgba(201,146,10,0.1)",
-                    padding: "0.2rem 0.6rem",
-                    borderRadius: 100,
-                  }}
-                >
-                  {brand}
-                </span>
-                <h3
-                  style={{
-                    fontSize: "1.05rem",
-                    fontWeight: 700,
-                    color: "var(--navy)",
-                    margin: "0.75rem 0 0.5rem",
-                  }}
-                >
-                  {name}
-                </h3>
-                <p
-                  style={{
-                    fontSize: "0.88rem",
-                    color: "var(--text-light)",
-                    lineHeight: 1.7,
-                  }}
-                >
-                  {desc}
-                </p>
+                {/* Body */}
+                <div style={{ padding: "1.5rem" }}>
+                  <h3
+                    style={{
+                      fontSize: "1.05rem",
+                      fontWeight: 700,
+                      color: "var(--navy)",
+                      marginBottom: "0.5rem",
+                    }}
+                  >
+                    {name}
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: "0.88rem",
+                      color: "var(--text-light)",
+                      lineHeight: 1.7,
+                      marginBottom: "1rem",
+                    }}
+                  >
+                    {desc}
+                  </p>
+                  <Link
+                    to="/contact"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "0.4rem",
+                      fontSize: "0.85rem",
+                      fontWeight: 700,
+                      color: "var(--gold)",
+                      textDecoration: "none",
+                    }}
+                  >
+                    Request a Quote →
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
