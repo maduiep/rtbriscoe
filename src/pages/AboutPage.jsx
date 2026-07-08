@@ -213,8 +213,9 @@ export default function AboutPage() {
           className="container"
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))",
+            gridTemplateColumns: "1fr",
             gap: "2rem",
+            maxWidth: 1000,
           }}
         >
           {[
@@ -242,24 +243,28 @@ export default function AboutPage() {
               style={{
                 borderRadius: 14,
                 border: "1px solid var(--border)",
-                borderTop: `4px solid ${color}`,
+                borderLeft: `4px solid ${color}`,
                 background: "#fff",
                 overflow: "hidden",
                 boxShadow: "0 4px 20px rgba(15,30,74,0.06)",
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+                alignItems: "stretch",
               }}
             >
-              {/* Contextual image header replacing the emoji */}
-              <div style={{ height: 160, overflow: "hidden" }}>
-                <img
-                  src={icon}
-                  alt={title}
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                />
-              </div>
-              <div style={{ padding: "2rem" }}>
+              {/* Text — left */}
+              <div
+                style={{
+                  padding: "2.5rem",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  order: 1,
+                }}
+              >
                 <h3
                   style={{
-                    fontSize: "1.25rem",
+                    fontSize: "1.35rem",
                     fontWeight: 600,
                     color: "var(--navy)",
                     marginBottom: "0.85rem",
@@ -269,13 +274,23 @@ export default function AboutPage() {
                 </h3>
                 <p
                   style={{
-                    fontSize: "0.92rem",
+                    fontSize: "0.95rem",
                     color: "var(--grey-600)",
-                    lineHeight: 1.8,
+                    lineHeight: 1.85,
+                    margin: 0,
                   }}
                 >
                   {text}
                 </p>
+              </div>
+
+              {/* Image — right */}
+              <div style={{ minHeight: 240, overflow: "hidden", order: 2 }}>
+                <img
+                  src={icon}
+                  alt={title}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
               </div>
             </div>
           ))}

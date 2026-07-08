@@ -331,10 +331,21 @@ export default function Navbar() {
                         {(dropdown === "businesses"
                           ? BUSINESSES
                           : PRODUCTS
-                        ).map(({ to: bTo, icon, label: bLabel, sub }) => (
-                          <Link
-                            key={bTo}
-                            to={bTo}
+                        ).map(({ to: bTo, external, icon, label: bLabel, sub }) => {
+                          const isExternal = Boolean(external);
+                          const ItemTag = isExternal ? "a" : Link;
+                          const itemProps = isExternal
+                            ? {
+                                href: external,
+                                target: "_blank",
+                                rel: "noopener noreferrer",
+                              }
+                            : { to: bTo };
+
+                          return (
+                          <ItemTag
+                            key={bLabel}
+                            {...itemProps}
                             onClick={() => setDropOpen(null)}
                             style={{
                               display: "flex",
@@ -346,6 +357,7 @@ export default function Navbar() {
                               border: "1px solid transparent",
                               textDecoration: "none",
                               transition: "all 0.15s ease",
+                              cursor: "pointer",
                             }}
                             onMouseEnter={(e) => {
                               e.currentTarget.style.background = "#eff6ff";
@@ -376,6 +388,17 @@ export default function Navbar() {
                                 }}
                               >
                                 {bLabel}
+                                {isExternal && (
+                                  <span
+                                    style={{
+                                      fontSize: "0.7rem",
+                                      marginLeft: 4,
+                                      color: "#94a3b8",
+                                    }}
+                                  >
+                                    ↗
+                                  </span>
+                                )}
                               </div>
                               <div
                                 style={{
@@ -387,8 +410,9 @@ export default function Navbar() {
                                 {sub}
                               </div>
                             </div>
-                          </Link>
-                        ))}
+                          </ItemTag>
+                          );
+                        })}
                       </div>
 
                       <div
