@@ -457,15 +457,13 @@ export default function HomePage() {
                     }}
                   />
 
-                  {/* Collapsed label — vertical, Terranova style */}
+                  {/* Collapsed label — horizontal, readable */}
                   <div
                     style={{
                       position: "absolute",
                       bottom: "1.5rem",
-                      left: 0,
-                      right: 0,
-                      display: "flex",
-                      justifyContent: "center",
+                      left: "1.25rem",
+                      right: "1.25rem",
                       opacity: isActive ? 0 : 1,
                       transition: "opacity 0.3s ease",
                       pointerEvents: "none",
@@ -473,19 +471,28 @@ export default function HomePage() {
                   >
                     <span
                       style={{
-                        writingMode: "vertical-rl",
-                        transform: "rotate(180deg)",
-                        fontSize: "1rem",
+                        display: "block",
+                        fontSize: "1.05rem",
                         fontWeight: 600,
                         color: "#fff",
-                        letterSpacing: "0.08em",
+                        letterSpacing: "0.04em",
                         textTransform: "uppercase",
-                        textShadow: "0 2px 10px rgba(0,0,0,0.6)",
-                        whiteSpace: "nowrap",
+                        textShadow: "0 2px 12px rgba(0,0,0,0.8)",
+                        lineHeight: 1.3,
                       }}
                     >
                       {u.title}
                     </span>
+                    <span
+                      style={{
+                        display: "block",
+                        marginTop: "0.35rem",
+                        width: 34,
+                        height: 3,
+                        background: "var(--gold)",
+                        borderRadius: 2,
+                      }}
+                    />
                   </div>
 
                   {/* Expanded content */}
