@@ -3,16 +3,28 @@ import IMG from "../constants/images";
 
 const LEADERS = [
   {
-    name: "Bukola Onajide",
-    role: "Chief Executive Officer",
-    initial: "BO",
+    role: "Chairman",
+    bio: "Provides non-executive leadership of the Board, safeguarding shareholder interests and long-term corporate direction.",
+  },
+  {
+    role: "Group Managing Director / CEO",
     bio: "Drives group strategy across the Motors, Material Handling, Technical Services and Properties divisions.",
   },
   {
-    name: "Jubril Shittu",
     role: "Chief Financial Officer",
-    initial: "JS",
     bio: "Oversees group finance, investor relations and the pioneering RT Briscoe Savings & Investment Fund.",
+  },
+  {
+    role: "Board of Directors",
+    bio: "Responsible for oversight, governance and strategy across all business units of the group.",
+  },
+  {
+    role: "Audit Committee",
+    bio: "Ensures financial integrity, robust internal controls and compliance with statutory reporting standards.",
+  },
+  {
+    role: "Risk Committee",
+    bio: "Leads enterprise risk management, identifying and mitigating operational and financial risks group-wide.",
   },
 ];
 
@@ -368,13 +380,13 @@ export default function AboutPage() {
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
               gap: "2rem",
-              maxWidth: 760,
+              maxWidth: 1100,
               margin: "0 auto",
             }}
           >
-            {LEADERS.map(({ name, role, initial, bio }) => (
+            {LEADERS.map(({ role, bio }) => (
               <div
-                key={name}
+                key={role}
                 style={{
                   textAlign: "center",
                   background: "#fff",
@@ -384,44 +396,15 @@ export default function AboutPage() {
                   boxShadow: "0 4px 20px rgba(15,30,74,0.05)",
                 }}
               >
-                <div
-                  style={{
-                    width: 90,
-                    height: 90,
-                    borderRadius: "50%",
-                    background:
-                      "linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%)",
-                    color: "#fff",
-                    fontWeight: 600,
-                    fontSize: "1.5rem",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    margin: "0 auto 1rem",
-                    border: "3px solid var(--gold)",
-                  }}
-                >
-                  {initial}
-                </div>
                 <h4
                   style={{
                     fontWeight: 700,
                     color: "var(--navy)",
-                    marginBottom: "0.25rem",
-                  }}
-                >
-                  {name}
-                </h4>
-                <p
-                  style={{
-                    fontSize: "0.85rem",
-                    color: "var(--gold)",
-                    fontWeight: 600,
                     marginBottom: "0.75rem",
                   }}
                 >
                   {role}
-                </p>
+                </h4>
                 <p
                   style={{
                     fontSize: "0.85rem",
