@@ -6,6 +6,8 @@
 import toyotaCarImage from "../assets/cars-parked-in-a-parking-lot-during-daytime-2026-03-25-09-40-58-utc.jpg";
 import aboutTeamImage from "../assets/Nigeria's Most Trusted Industrial.jpg";
 import ctaTeamImage from "../assets/Get World-Class Equipment & Service Today.jpg";
+import aboutHeroImage from "../assets/businessmen-working-together-on-laptop-and-tablet-2026-01-09-08-20-35-utc.jpg";
+import aboutStoryImage from "../assets/closeup-side-view-of-early-30-s-male-employee-at-a-2026-01-07-07-28-08-utc.jpg";
 
 const U = (id, w = 1200, h = 700) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=80`;
@@ -20,7 +22,9 @@ export const IMG = {
   heroProperties: U("1560518883-ce09059eeffa", 1600, 900), // Modern building exterior
 
   /* ── About / People ───────────────────────────────── */
+  aboutHero: aboutHeroImage, // Businessmen in suits — About page hero background
   aboutTeam: aboutTeamImage, // Local team image for About section
+  aboutStory: aboutStoryImage, // Male employee closeup — Our Story section
   ctaTeam: ctaTeamImage, // Local team image for CTA section
   teamMeeting: U("1600880292203-757bb62b4baf", 800, 600), // Business team meeting
   officeTeam: U("1521737604893-d14cc237f11d", 800, 600), // Office workers collaborating

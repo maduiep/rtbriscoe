@@ -95,7 +95,7 @@ export default function InvestorPage() {
       <section
         style={{
           background: "#fff",
-          padding: "2.5rem 0",
+          padding: "3rem 0",
           borderBottom: "1px solid var(--border)",
         }}
       >
@@ -103,28 +103,91 @@ export default function InvestorPage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit,minmax(160px,1fr))",
-              gap: "0",
+              gridTemplateColumns: "repeat(auto-fit,minmax(170px,1fr))",
+              gap: "1.25rem",
             }}
           >
             {[
-              { label: "Listed Exchange", value: "NGX (Nigeria)", icon: "🏦" },
-              { label: "Ticker Symbol", value: "RTBRISCOE", icon: "📊" },
-              { label: "FY Revenue", value: "₦8.4B+", icon: "💰" },
-              { label: "Market Cap", value: "Est. ₦12B+", icon: "📈" },
-              { label: "Incorporated", value: "1957", icon: "📅" },
-              { label: "Employees", value: "800+", icon: "👷" },
-            ].map(({ label, value, icon }, i) => (
+              {
+                label: "Listed Exchange",
+                value: "NGX (Nigeria)",
+                img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&h=400&q=80",
+              },
+              {
+                label: "Ticker Symbol",
+                value: "RTBRISCOE",
+                img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=400&h=400&q=80",
+              },
+              {
+                label: "FY Revenue",
+                value: "₦8.4B+",
+                img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=400&h=400&q=80",
+              },
+              {
+                label: "Market Cap",
+                value: "Est. ₦12B+",
+                img: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=400&h=400&q=80",
+              },
+              {
+                label: "Incorporated",
+                value: "1957",
+                img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=400&h=400&q=80",
+              },
+              {
+                label: "Employees",
+                value: "800+",
+                img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&h=400&q=80",
+              },
+            ].map(({ label, value, img }) => (
               <div
                 key={label}
                 style={{
                   textAlign: "center",
-                  padding: "1.5rem 1rem",
-                  borderRight: "1px solid var(--border)",
+                  padding: "1.75rem 1rem",
+                  background: "#fff",
+                  border: "1px solid var(--border)",
+                  borderRadius: 14,
+                  transition: "all 0.35s cubic-bezier(0.4,0,0.2,1)",
+                  cursor: "default",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = "translateY(-6px)";
+                  e.currentTarget.style.borderColor = "var(--gold)";
+                  e.currentTarget.style.boxShadow =
+                    "0 14px 30px rgba(15,30,74,0.12)";
+                  const photo = e.currentTarget.querySelector("img");
+                  if (photo) photo.style.transform = "scale(1.1)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = "translateY(0)";
+                  e.currentTarget.style.borderColor = "var(--border)";
+                  e.currentTarget.style.boxShadow = "none";
+                  const photo = e.currentTarget.querySelector("img");
+                  if (photo) photo.style.transform = "scale(1)";
                 }}
               >
-                <div style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>
-                  {icon}
+                <div
+                  style={{
+                    width: 74,
+                    height: 74,
+                    borderRadius: "50%",
+                    overflow: "hidden",
+                    margin: "0 auto 0.9rem",
+                    border: "3px solid var(--gold)",
+                    boxShadow: "0 4px 14px rgba(15,30,74,0.15)",
+                  }}
+                >
+                  <img
+                    src={img}
+                    alt={label}
+                    loading="lazy"
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      transition: "transform 0.4s ease",
+                    }}
+                  />
                 </div>
                 <div
                   style={{

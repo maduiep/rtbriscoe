@@ -2,30 +2,12 @@ import { Link } from "react-router-dom";
 import IMG from "../constants/images";
 
 const LEADERS = [
-  {
-    role: "Chairman",
-    bio: "Provides non-executive leadership of the Board, safeguarding shareholder interests and long-term corporate direction.",
-  },
-  {
-    role: "Group Managing Director / CEO",
-    bio: "Drives group strategy across the Motors, Material Handling, Technical Services and Properties divisions.",
-  },
-  {
-    role: "Chief Financial Officer",
-    bio: "Oversees group finance, investor relations and the pioneering RT Briscoe Savings & Investment Fund.",
-  },
-  {
-    role: "Board of Directors",
-    bio: "Responsible for oversight, governance and strategy across all business units of the group.",
-  },
-  {
-    role: "Audit Committee",
-    bio: "Ensures financial integrity, robust internal controls and compliance with statutory reporting standards.",
-  },
-  {
-    role: "Risk Committee",
-    bio: "Leads enterprise risk management, identifying and mitigating operational and financial risks group-wide.",
-  },
+  { name: "Name", description: "Description" },
+  { name: "Name", description: "Description" },
+  { name: "Name", description: "Description" },
+  { name: "Name", description: "Description" },
+  { name: "Name", description: "Description" },
+  { name: "Name", description: "Description" },
 ];
 
 const MILESTONES = [
@@ -71,7 +53,14 @@ const PARTNERS = ["Toyota Motors", "Manitou Group", "ELGi Equipments"];
 export default function AboutPage() {
   return (
     <>
-      <div className="page-hero">
+      <div
+        className="page-hero"
+        style={{
+          backgroundImage: `linear-gradient(150deg, rgba(15,30,74,0.88) 0%, rgba(20,42,110,0.82) 60%, rgba(30,58,155,0.78) 100%), url(${IMG.aboutHero})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
         <div className="container">
           <p className="page-hero__breadcrumb">
             <Link to="/" style={{ color: "inherit" }}>
@@ -156,7 +145,7 @@ export default function AboutPage() {
           </div>
           <div style={{ position: "relative" }}>
             <img
-              src={IMG.aboutTeam}
+              src={IMG.aboutStory}
               alt="The RT Briscoe team"
               style={{
                 width: "100%",
@@ -378,15 +367,15 @@ export default function AboutPage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+              gridTemplateColumns: "repeat(3, 1fr)",
               gap: "2rem",
               maxWidth: 1100,
               margin: "0 auto",
             }}
           >
-            {LEADERS.map(({ role, bio }) => (
+            {LEADERS.map(({ name, description }, i) => (
               <div
-                key={role}
+                key={i}
                 style={{
                   textAlign: "center",
                   background: "#fff",
@@ -403,7 +392,7 @@ export default function AboutPage() {
                     marginBottom: "0.75rem",
                   }}
                 >
-                  {role}
+                  {name}
                 </h4>
                 <p
                   style={{
@@ -412,7 +401,7 @@ export default function AboutPage() {
                     lineHeight: 1.7,
                   }}
                 >
-                  {bio}
+                  {description}
                 </p>
               </div>
             ))}
